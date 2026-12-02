@@ -371,6 +371,25 @@ document.getElementById('sidebar-avatar').textContent=nomRH.charAt(0).toUpperCas
 function logout(){localStorage.clear();window.location.href='login.html';}
 function authH(){return{'Authorization':'Bearer '+jwtToken,'Content-Type':'application/json'};}
 
+// === FONCTION DE TÉLÉCHARGEMENT SÉCURISÉ (avec JWT) ===
+async function downloadFile(filename) {
+    if (!filename) return;
+    try {
+        showToast('⏳ Chargement du fichier...', 'info');
+        const res = await fetch(API + '/recruteur/uploads/' + encodeURIComponent(filename), {
+            headers: { 'Authorization': 'Bearer ' + jwtToken }
+        });
+        if (!res.ok) throw new Error('Erreur ' + res.status);
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        window.open(url, '_blank');
+        setTimeout(() => window.URL.revokeObjectURL(url), 60000);
+    } catch (e) {
+        console.error(e);
+        showToast('❌ Impossible de charger le fichier', 'error');
+    }
+}
+
 function showToast(message,type){
     var container=document.getElementById('toast-container');
     if(!container)return;
@@ -774,9 +793,12 @@ function renderTable(data){
         var stars='';
         for(var j=0;j<Math.floor(score/starUnit);j++)stars+='★';
         for(var k=0;k<5-Math.floor(score/starUnit);k++)stars+='☆';
-        var cvLink=c.cv_filename?'<a href="'+API+'/recruteur/uploads/'+c.cv_filename+'" target="_blank" class="btn btn-outline btn-sm">CV</a>':'<span style="color:var(--text-muted);font-size:.78rem">–</span>';
-        var lmLink=c.lettre_filename?'<a href="'+API+'/recruteur/uploads/'+c.lettre_filename+'" target="_blank" class="btn btn-outline btn-sm">LM</a>':'';
-        var attLink=(c.attestation_filenames_parsed&&c.attestation_filenames_parsed.length)?'<a href="'+API+'/recruteur/uploads/'+c.attestation_filenames_parsed[0]+'" target="_blank" class="btn btn-outline btn-sm">📎</a>':'';
+        
+        // REMPLACEMENT DES LIENS <a> PAR DES BOUTONS AVEC downloadFile
+        var cvLink = c.cv_filename ? '<button onclick="event.stopPropagation(); downloadFile(\''+c.cv_filename+'\')" class="btn btn-outline btn-sm">CV</button>' : '<span style="color:var(--text-muted);font-size:.78rem">–</span>';
+        var lmLink = c.lettre_filename ? '<button onclick="event.stopPropagation(); downloadFile(\''+c.lettre_filename+'\')" class="btn btn-outline btn-sm">LM</button>' : '';
+        var attLink = (c.attestation_filenames_parsed&&c.attestation_filenames_parsed.length) ? '<button onclick="event.stopPropagation(); downloadFile(\''+c.attestation_filenames_parsed[0]+'\')" class="btn btn-outline btn-sm">📎</button>' : '';
+
         var statut=getDisplayStatus(c);
         var shortMotif=getShortMotif(c);
         var statutDisplay=badgePill(statut);
@@ -1044,12 +1066,12 @@ function openModal(id){
         '<div><div style="font-size:.73rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px">Date candidature</div><div>'+fmtDate(c.date_candidature)+'</div></div>';
 
     var files=[];
-    if(c.cv_filename)files.push('<a href="'+API+'/recruteur/uploads/'+c.cv_filename+'" target="_blank" class="btn btn-primary btn-sm">📄 CV</a>');
+    if(c.cv_filename)files.push('<button onclick="downloadFile(\''+c.cv_filename+'\')" class="btn btn-primary btn-sm">📄 CV</button>');
     else files.push('<span style="color:var(--text-muted);font-size:.83rem">CV non fourni</span>');
-    if(c.lettre_filename)files.push('<a href="'+API+'/recruteur/uploads/'+c.lettre_filename+'" target="_blank" class="btn btn-primary btn-sm">📝 Lettre</a>');
+    if(c.lettre_filename)files.push('<button onclick="downloadFile(\''+c.lettre_filename+'\')" class="btn btn-primary btn-sm">📝 Lettre</button>');
     if(c.attestation_filenames_parsed&&c.attestation_filenames_parsed.length){
         for(var i2=0;i2<c.attestation_filenames_parsed.length;i2++){
-            files.push('<a href="'+API+'/recruteur/uploads/'+c.attestation_filenames_parsed[i2]+'" target="_blank" class="btn btn-primary btn-sm">📎 Certificat</a>');
+            files.push('<button onclick="downloadFile(\''+c.attestation_filenames_parsed[i2]+'\')" class="btn btn-primary btn-sm">📎 Certificat</button>');
         }
     }
     document.getElementById('modal-fichiers').innerHTML=files.join(' ');
