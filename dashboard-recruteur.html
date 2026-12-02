@@ -131,6 +131,7 @@ tbody tr:last-child td{border-bottom:none}
 .badge-rejected{background:var(--danger-light);color:#991b1b}
 .badge-interview{background:var(--info-light);color:#1e40af}
 .badge-eliminatoire{background:#7f1d1d;color:white}
+.badge-mrc{display:inline-block;padding:0.1rem 0.5rem;border-radius:10px;font-size:0.6rem;font-weight:700;background:#ede9fe;color:#5b21b6;letter-spacing:0.3px;text-transform:uppercase;margin-left:0.3rem;border:1px solid #c4b5fd}
 .analysed-badge{display:inline-block;padding:0.1rem 0.5rem;border-radius:10px;font-size:0.6rem;font-weight:700;background:#7c3aed;color:white;letter-spacing:0.3px;text-transform:uppercase;margin-left:0.3rem}
 .decision-badge{display:inline-block;padding:0.2rem 0.6rem;border-radius:4px;font-size:0.68rem;font-weight:600;max-width:200px;white-space:normal;word-break:break-word;line-height:1.2}
 .decision-badge.green{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
@@ -222,6 +223,7 @@ tbody tr:last-child td{border-bottom:none}
 .profile-tag.chef{background:#1e3a5c;color:white}
 .profile-tag.gestionnaire{background:#7c3aed;color:white}
 .profile-tag.corporate{background:#059669;color:white}
+.profile-tag.mrc{background:#5b21b6;color:white}
 .modal-body-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .decision-detail{font-size:0.78rem;color:var(--text-secondary);margin-top:0.2rem;line-height:1.4}
 .decision-detail .label{font-weight:600;color:var(--text-muted);font-size:0.65rem;text-transform:uppercase;letter-spacing:0.3px}
@@ -286,42 +288,22 @@ tbody tr:last-child td{border-bottom:none}
 <div class="modal-overlay" id="modal-candidat"><div class="modal"><div class="modal-header"><h3 id="modal-title">Dossier <span class="readonly-badge">Analyse</span></h3><button class="modal-close" onclick="closeModal()">×</button></div><div class="modal-body">
 <div id="modal-infos" style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.4rem;margin-bottom:1.1rem;font-size:.87rem"></div>
 <div id="modal-fichiers" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem"></div>
-
-<!-- SECTION DECISION -->
 <div id="modal-decision-summary" style="margin-bottom:1rem;padding:0.75rem 1rem;background:var(--bg-light);border-radius:6px;border-left:4px solid var(--primary)">
-<div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px;display:flex;align-items:center;gap:0.5rem">
-    <span>🧠 Décision</span>
-    <span class="analysed-badge" style="font-size:0.55rem;">Automatique</span>
-</div>
+<div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.3px;display:flex;align-items:center;gap:0.5rem"><span>🧠 Décision</span><span class="analysed-badge" style="font-size:0.55rem;">Automatique</span></div>
 <div id="modal-decision-text" style="font-weight:600;font-size:1rem"></div>
 <div id="modal-decision-motif" style="font-size:0.85rem;color:var(--text-secondary);margin-top:0.3rem;white-space:pre-wrap;line-height:1.6"></div>
 </div>
-
-<!-- SECTION EVALUATION -->
 <div id="tab-eval">
 <div class="form-group" style="margin-bottom:1rem"><label>Score <span class="readonly-badge" style="font-size:.65rem">calculé</span></label><div id="stars-row" style="display:flex;gap:0;margin-top:.3rem"></div></div>
-
-<!-- Détail des sous-scores -->
-<div id="analyse-resume" style="margin:1rem 0;padding:1rem;background:var(--bg-light);border-radius:8px;border:1px solid var(--border)">
-    <h4 style="margin:0 0 .5rem 0;font-size:.95rem;display:flex;align-items:center;gap:.4rem">📊 Détail de l'analyse <span class="readonly-badge" style="font-size:.65rem;padding:.1rem .4rem">Automatique</span></h4>
-    <div id="analyse-content"></div>
-</div>
-
-<!-- Motifs détaillés de la décision -->
-<div id="decision-motifs-detail" style="margin:1rem 0;padding:1rem;background:var(--bg-white);border:1px solid var(--border);border-radius:8px;">
-    <h4 style="margin:0 0 .5rem 0;font-size:.95rem;display:flex;align-items:center;gap:.4rem">📋 Motifs détaillés de la décision</h4>
-    <div id="motifs-content" style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;"></div>
-</div>
-
+<div id="analyse-resume" style="margin:1rem 0;padding:1rem;background:var(--bg-light);border-radius:8px;border:1px solid var(--border)"><h4 style="margin:0 0 .5rem 0;font-size:.95rem;display:flex;align-items:center;gap:.4rem">📊 Détail de l'analyse <span class="readonly-badge" style="font-size:.65rem;padding:.1rem .4rem">Automatique</span></h4><div id="analyse-content"></div></div>
+<div id="decision-motifs-detail" style="margin:1rem 0;padding:1rem;background:var(--bg-white);border:1px solid var(--border);border-radius:8px;"><h4 style="margin:0 0 .5rem 0;font-size:.95rem;display:flex;align-items:center;gap:.4rem">📋 Motifs détaillés de la décision</h4><div id="motifs-content" style="font-size:0.85rem;color:var(--text-secondary);line-height:1.7;"></div></div>
 <div class="form-group"><label>Notes internes</label><textarea class="form-control" id="modal-note" style="min-height:90px" placeholder="Observations, points forts, réserves..."></textarea></div>
 </div>
-
-<!-- Rejet alert -->
 <div id="reject-alert" class="reject-alert"><div class="alert-title"><span class="icon">🚫</span> CANDIDAT REJETÉ</div><div class="alert-body" id="reject-reasons"></div></div>
 </div>
 <div class="modal-footer"><button class="btn btn-success btn-sm" onclick="updateStatut('retenu')">✅ Retenir</button><button class="btn btn-warning btn-sm" onclick="updateStatut('entretien')">📅 Entretien</button><button class="btn btn-danger btn-sm" onclick="updateStatut('rejete')">❌ Rejeter</button><button class="btn btn-info btn-sm" onclick="openEmailModal()">✉️ Email</button><button class="btn btn-info btn-sm" onclick="reanalyzeOne()">🔄 Réanalyser</button><button class="btn btn-danger btn-sm" onclick="deleteCandidat()">🗑️ Supprimer</button><button class="btn btn-ghost btn-sm" onclick="closeModal()">Fermer</button></div></div></div>
 
-<div class="modal-overlay" id="modal-email"><div class="modal" style="max-width:600px"><div class="modal-header"><h3>✉️ Préparer l'Email</h3><button class="modal-close" onclick="document.getElementById('modal-email').classList.remove('open')">×</button></div><div class="modal-body"><div class="alert-info">Copiez cet email ou ouvrez-le dans votre client de messagerie.</div><div class="form-group"><label>Type de message</label><select class="form-control" id="email-type" onchange="buildEmail()" style="width:100%"><optgroup label="Postes scoring /14 (Chef Division & Data Analyst)"><option value="🥇 Entretien prioritaire">Entretien prioritaire (11-14/14)</option><option value="🥈 Potentiel">Potentiel à évaluer (7-10/14)</option><option value="❌ Rejet">Rejet (<7/14)</option></optgroup><optgroup label="Postes scoring /12 (Compensation & Admin Crédit)"><option value="🥇 Entretien prioritaire">Entretien prioritaire (10-12/12)</option><option value="🥈 Entretien si besoin (vivier)">Vivier de réserve (7-9/12)</option><option value="❌ Rejet">Rejet (<7/12)</option></optgroup><optgroup label="Postes scoring /100"><option value="Shortlist">Shortlist - Prioritaire</option><option value="À considérer">À considérer</option><option value="Faible">Faible</option><option value="Rejet">Rejet</option></optgroup><optgroup label="Postes classiques (/10)"><option value="retenu">Candidature retenue</option><option value="entretien">Convocation entretien</option><option value="rejete">Email de refus</option></optgroup></select></div><div class="email-preview"><div class="ep-field"><span class="ep-label">À :</span><span id="ep-to">–</span></div><div class="ep-field"><span class="ep-label">Objet :</span><span id="ep-subject">–</span></div><textarea class="ep-body-area" id="ep-body"></textarea></div></div><div class="modal-footer"><button class="btn btn-primary btn-sm" onclick="copyEmail()">📋 Copier</button><button class="btn btn-info btn-sm" onclick="openMailClient()">📧 Ouvrir dans Mail</button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-email').classList.remove('open')">Fermer</button></div></div></div>
+<div class="modal-overlay" id="modal-email"><div class="modal" style="max-width:600px"><div class="modal-header"><h3>✉️ Préparer l'Email</h3><button class="modal-close" onclick="document.getElementById('modal-email').classList.remove('open')">×</button></div><div class="modal-body"><div class="alert-info">Copiez cet email ou ouvrez-le dans votre client de messagerie.</div><div class="form-group"><label>Type de message</label><select class="form-control" id="email-type" onchange="buildEmail()" style="width:100%"><optgroup label="Poste MRC (/14 — seuils 11/9)"><option value="🥇 Entretien prioritaire">Entretien prioritaire (11-14/14)</option><option value="🥈 Entretien si besoin (vivier)">Vivier de réserve (9-10/14)</option><option value="❌ Rejet">Rejet (&lt;9/14)</option></optgroup><optgroup label="Postes Corporate/Data (/14)"><option value="🥇 Entretien prioritaire">Entretien prioritaire (11-14/14)</option><option value="🥈 Potentiel">Potentiel à évaluer (7-10/14)</option><option value="❌ Rejet">Rejet (&lt;7/14)</option></optgroup><optgroup label="Postes scoring /12"><option value="🥇 Entretien prioritaire">Entretien prioritaire (10-12/12)</option><option value="🥈 Entretien si besoin (vivier)">Vivier de réserve (7-9/12)</option><option value="❌ Rejet">Rejet (&lt;7/12)</option></optgroup><optgroup label="Postes classiques"><option value="retenu">Candidature retenue</option><option value="entretien">Convocation entretien</option><option value="rejete">Email de refus</option></optgroup></select></div><div class="email-preview"><div class="ep-field"><span class="ep-label">À :</span><span id="ep-to">–</span></div><div class="ep-field"><span class="ep-label">Objet :</span><span id="ep-subject">–</span></div><textarea class="ep-body-area" id="ep-body"></textarea></div></div><div class="modal-footer"><button class="btn btn-primary btn-sm" onclick="copyEmail()">📋 Copier</button><button class="btn btn-info btn-sm" onclick="openMailClient()">📧 Ouvrir dans Mail</button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-email').classList.remove('open')">Fermer</button></div></div></div>
 
 <div id="floating-progress" class="floating-progress"><div class="floating-progress-header"><span><span class="icon">🔄</span> <span id="floating-progress-title">Réanalyse en cours...</span></span><span id="floating-progress-count">0/0</span></div><div class="progress-bar-bg"><div id="floating-progress-bar" class="progress-bar-fill"></div></div><div id="floating-progress-detail" class="progress-detail">Préparation...</div></div>
 <div class="toast-container" id="toast-container"></div>
@@ -336,6 +318,49 @@ var postesActifs=[];
 var zipJobId=null;
 var zipPollingInterval=null;
 var filterTimeout=null;
+
+// ========= CONFIGURATION CENTRALISÉE DES POSTES (alignée backend v13.3) =========
+var POSTES_CONFIG = {
+    "Chef de Division MRC (Multinationale et Regionale Corporate)": { max: 14, prioritaire: 11, potentiel: 9 },
+    "Chef de Division Local Corporate": { max: 14, prioritaire: 11, potentiel: 7 },
+    "Data Analyst Finance": { max: 14, prioritaire: 11, potentiel: 7 },
+    "Responsable Administration de Credit": { max: 11, prioritaire: 10, potentiel: 7 },
+    "Charge(e) d'Administration de Credit": { max: 9, prioritaire: 8, potentiel: 6 },
+    "Analyste Credit CCB": { max: 10, prioritaire: 8, potentiel: 6 },
+    "Archiviste (Administration Credit)": { max: 7, prioritaire: 6, potentiel: 4 },
+    "Senior Finance Officer": { max: 9, prioritaire: 8, potentiel: 6 },
+    "Market Risk Officer": { max: 8, prioritaire: 7, potentiel: 5 },
+    "IT Reseau & Infrastructure": { max: 9, prioritaire: 8, potentiel: 6 },
+    "Auditeur interne": { max: 9, prioritaire: 8, potentiel: 6 },
+    "Chef service controle des engagements": { max: 13, prioritaire: 10, potentiel: 7 },
+    "Chef service IT (maintenance/support)": { max: 10, prioritaire: 8, potentiel: 6 },
+    "Chef service finance": { max: 10, prioritaire: 8, potentiel: 6 },
+    "Chef service risques de marche": { max: 10, prioritaire: 8, potentiel: 6 },
+    "Chef service reporting reglementaire": { max: 10, prioritaire: 8, potentiel: 6 },
+    "Chef de Section Compensation": { max: 10, prioritaire: 8, potentiel: 6 }
+};
+
+// Configuration des sous-scores MRC (7 critères)
+var SOUS_SCORES_MRC = {
+    labels: {
+        'experience_corporate_mrc': 'Expérience Corporate / MNC',
+        'management_equipe_corporate': 'Management équipe corporate',
+        'produits_corporate': 'Produits corporate (Trade Finance, Cash Mgmt...)',
+        'coherence_parcours': 'Cohérence du parcours',
+        'anglais_atteste': 'Anglais attesté',
+        'qualite_cv': 'Qualité du CV',
+        'lettre_motivation': 'Lettre de motivation'
+    },
+    max: {
+        'experience_corporate_mrc': 3,
+        'management_equipe_corporate': 3,
+        'produits_corporate': 2,
+        'coherence_parcours': 2,
+        'anglais_atteste': 2,
+        'qualite_cv': 1,
+        'lettre_motivation': 1
+    }
+};
 
 if(!jwtToken){window.location.href='login.html';}
 var nomRH=localStorage.getItem('rh_nom')||'Recruteur';
@@ -373,25 +398,25 @@ function escHtml(s){
 
 function getScoreMax(poste){
     if(!poste)return 10;
-    var chefDivision = ["Chef de Division Local Corporate"];
-    var dataAnalyst = ["Data Analyst Finance"];
-    var scoring12 = ["Chef de Section Compensation","Chargé(e) d'Administration de Crédit"];
-    var scoring100 = ["Auditeur interne","Chef service contrôle des engagements","Chef service IT (maintenance/support)","Chef service finance","Chef service risques de marché","Chef service reporting réglementaire"];
-    if(chefDivision.indexOf(poste)!==-1 || dataAnalyst.indexOf(poste)!==-1)return 14;
-    if(scoring12.indexOf(poste)!==-1)return 12;
-    if(scoring100.indexOf(poste)!==-1)return 100;
+    if(POSTES_CONFIG[poste])return POSTES_CONFIG[poste].max;
     return 10;
 }
 
-function getDecisionFromScoreAndFlags(score, flags_elim){
+function getSeuils(poste){
+    if(!poste)return {max:10,prioritaire:8,potentiel:6};
+    return POSTES_CONFIG[poste] || {max:10,prioritaire:8,potentiel:6};
+}
+
+function getDecisionFromScoreAndFlags(score, flags_elim, poste){
     var s=parseInt(score)||0;
     var hasFlags = flags_elim && Array.isArray(flags_elim) && flags_elim.length > 0;
     if(hasFlags){
         return "Rejet - Critere(s) eliminatoire(s) non satisfait(s)";
     }
-    if(s >= 11){
+    var seuils=getSeuils(poste);
+    if(s >= seuils.prioritaire){
         return "Entretien prioritaire";
-    } else if(s >= 7){
+    } else if(s >= seuils.potentiel){
         return "Potentiel a evaluer en entretien";
     } else {
         return "Rejet";
@@ -415,12 +440,10 @@ function getDisplayStatus(candidat){
     if(hasElim){
         return "rejete";
     }
-    var scoreMax = getScoreMax(candidat.poste);
-    var seuilPrioritaire = scoreMax >= 14 ? 11 : (scoreMax >= 12 ? 10 : 8);
-    var seuilPotentiel = scoreMax >= 14 ? 7 : (scoreMax >= 12 ? 7 : 5);
-    if(score >= seuilPrioritaire){
+    var seuils=getSeuils(candidat.poste);
+    if(score >= seuils.prioritaire){
         return "retenu";
-    } else if(score >= seuilPotentiel){
+    } else if(score >= seuils.potentiel){
         return "entretien";
     } else {
         return "rejete";
@@ -432,14 +455,14 @@ function getDecisionMotifDetailed(candidat){
     var details = candidat.analyse_details_parsed || {};
     var sb = candidat.score_breakdown_parsed || {};
     var score = parseInt(candidat.score) || 0;
-    var scoreMax = getScoreMax(candidat.poste);
-    
+    var seuils = getSeuils(candidat.poste);
+    var scoreMax = seuils.max;
+
     var motifs = [];
     var pointsForts = details.points_forts || sb.points_forts || [];
     var pointsVigilance = details.points_vigilance || sb.points_vigilance || [];
     var synthese = details.synthese_recruteur || '';
-    
-    // 1. Si des critères éliminatoires sont non satisfaits
+
     if(flags && flags.length > 0){
         motifs.push({icon:"🚫", text:"CRITÈRES ÉLIMINATOIRES NON SATISFAITS", type:"danger"});
         for(var i=0;i<flags.length;i++){
@@ -448,17 +471,12 @@ function getDecisionMotifDetailed(candidat){
         motifs.push({icon:"ℹ️", text:"Le score de "+score+"/"+scoreMax+" est conservé mais le candidat est rejeté automatiquement.", type:"info"});
         return motifs;
     }
-    
-    // 2. Synthèse si disponible
+
     if(synthese){
         motifs.push({icon:"📝", text:synthese, type:"info"});
     }
-    
-    // 3. Seuils de score
-    var seuilPrioritaire = scoreMax >= 14 ? 11 : (scoreMax >= 12 ? 10 : 8);
-    var seuilPotentiel = scoreMax >= 14 ? 7 : (scoreMax >= 12 ? 7 : 5);
-    
-    if(score >= seuilPrioritaire){
+
+    if(score >= seuils.prioritaire){
         motifs.push({icon:"✅", text:"Score de "+score+"/"+scoreMax+" - Entretien prioritaire recommandé", type:"success"});
         if(pointsForts && pointsForts.length > 0){
             motifs.push({icon:"⭐", text:"Points forts identifiés:", type:"success"});
@@ -478,7 +496,7 @@ function getDecisionMotifDetailed(candidat){
                 motifs.push({icon:"  •", text:"+"+(pointsVigilance.length-2)+" autre(s) point(s) de vigilance", type:"info"});
             }
         }
-    } else if(score >= seuilPotentiel){
+    } else if(score >= seuils.potentiel){
         motifs.push({icon:"🔄", text:"Score de "+score+"/"+scoreMax+" - Potentiel à évaluer en entretien", type:"warning"});
         if(pointsVigilance && pointsVigilance.length > 0){
             motifs.push({icon:"⚠️", text:"Points à approfondir en entretien:", type:"warning"});
@@ -513,7 +531,6 @@ function getDecisionMotifDetailed(candidat){
             }
         }
     }
-    
     return motifs;
 }
 
@@ -527,13 +544,12 @@ function getShortMotif(candidat){
     var score = parseInt(candidat.score) || 0;
     var pointsForts = details.points_forts || sb.points_forts || [];
     var pointsVigilance = details.points_vigilance || sb.points_vigilance || [];
-    var scoreMax = getScoreMax(candidat.poste);
-    var seuilPrioritaire = scoreMax >= 14 ? 11 : (scoreMax >= 12 ? 10 : 8);
-    if(score >= seuilPrioritaire && pointsForts.length > 0){
+    var seuils = getSeuils(candidat.poste);
+    if(score >= seuils.prioritaire && pointsForts.length > 0){
         return "✅ "+pointsForts[0];
-    } else if(score >= 7 && pointsVigilance.length > 0){
+    } else if(score >= seuils.potentiel && pointsVigilance.length > 0){
         return "🔄 "+pointsVigilance[0];
-    } else if(score < 7 && pointsVigilance.length > 0){
+    } else if(score < seuils.potentiel && pointsVigilance.length > 0){
         return "❌ "+pointsVigilance[0];
     }
     return "";
@@ -652,7 +668,6 @@ function populateReanalyzeSelect(actifs){
         opt2.textContent=actifs[i];
         sel.appendChild(opt2);
     }
-    sel.options[0].textContent=actifs.length>1?'Tous les postes actifs':'Tous les postes actifs';
 }
 
 function updateReanalyzeInfo(actifs){
@@ -678,17 +693,12 @@ async function fetchCandidats(){
         allCandidats=await res.json();
         for(var i=0;i<allCandidats.length;i++){
             var c=allCandidats[i];
-            if(c.score_breakdown&&!c.score_breakdown_parsed){
-                c.score_breakdown_parsed=parseJSONField(c.score_breakdown);
-            }
-            if(c.flags_eliminatoires&&!c.flags_eliminatoires_parsed){
-                c.flags_eliminatoires_parsed=parseJSONField(c.flags_eliminatoires);
-            }
-            if(c.analyse_details&&!c.analyse_details_parsed){
-                c.analyse_details_parsed=parseJSONField(c.analyse_details);
-            }
-            if(c.checklist&&!c.checklist_parsed){
-                c.checklist_parsed=parseJSONField(c.checklist);
+            if(c.score_breakdown&&!c.score_breakdown_parsed){c.score_breakdown_parsed=parseJSONField(c.score_breakdown);}
+            if(c.flags_eliminatoires&&!c.flags_eliminatoires_parsed){c.flags_eliminatoires_parsed=parseJSONField(c.flags_eliminatoires);}
+            if(c.analyse_details&&!c.analyse_details_parsed){c.analyse_details_parsed=parseJSONField(c.analyse_details);}
+            if(c.checklist&&!c.checklist_parsed){c.checklist_parsed=parseJSONField(c.checklist);}
+            if(c.attestation_filenames&&!c.attestation_filenames_parsed){
+                try{c.attestation_filenames_parsed=JSON.parse(c.attestation_filenames);}catch(e){c.attestation_filenames_parsed=[];}
             }
         }
         populatePosteFilter(allCandidats);
@@ -696,7 +706,8 @@ async function fetchCandidats(){
         renderTable(allCandidats);
         renderRecent(allCandidats);
         fetchStats();
-    }catch(e){console.error('fetchCandidats:',e);showToast('❌ Erreur de connexion au serveur','error');
+    }catch(e){
+        console.error('fetchCandidats:',e);showToast('❌ Erreur de connexion au serveur','error');
         document.getElementById('candidats-tbody').innerHTML='<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--danger)">⚠️ Impossible de charger les données. Vérifiez votre connexion.</td></tr>';
     }
 }
@@ -739,7 +750,7 @@ function applyFilters(){
         var displayStatus=getDisplayStatus(c);
         if(statut&&displayStatus!==statut)continue;
         if(dateStart&&c.date_candidature){var candDate=c.date_candidature.split('T')[0];if(candDate<dateStart)continue;}
-        if(dateEnd&&c.date_candidature){var candDate=c.date_candidature.split('T')[0];if(candDate>dateEnd)continue;}
+        if(dateEnd&&c.date_candidature){var candDate2=c.date_candidature.split('T')[0];if(candDate2>dateEnd)continue;}
         if(minScore>0&&(parseInt(c.score)||0)<minScore)continue;
         result.push(c);
     }
@@ -762,7 +773,7 @@ function renderTable(data){
         var starUnit=scoreMax/5;
         var stars='';
         for(var j=0;j<Math.floor(score/starUnit);j++)stars+='★';
-        for(var j=0;j<5-Math.floor(score/starUnit);j++)stars+='☆';
+        for(var k=0;k<5-Math.floor(score/starUnit);k++)stars+='☆';
         var cvLink=c.cv_filename?'<a href="'+API+'/recruteur/uploads/'+c.cv_filename+'" target="_blank" class="btn btn-outline btn-sm">CV</a>':'<span style="color:var(--text-muted);font-size:.78rem">–</span>';
         var lmLink=c.lettre_filename?'<a href="'+API+'/recruteur/uploads/'+c.lettre_filename+'" target="_blank" class="btn btn-outline btn-sm">LM</a>':'';
         var attLink=(c.attestation_filenames_parsed&&c.attestation_filenames_parsed.length)?'<a href="'+API+'/recruteur/uploads/'+c.attestation_filenames_parsed[0]+'" target="_blank" class="btn btn-outline btn-sm">📎</a>':'';
@@ -770,11 +781,11 @@ function renderTable(data){
         var shortMotif=getShortMotif(c);
         var statutDisplay=badgePill(statut);
         if(shortMotif){statutDisplay+='<br><span class="decision-detail" style="font-size:0.7rem;display:block;max-width:200px;">'+escHtml(shortMotif)+'</span>';}
-        var flags=c.flags_eliminatoires_parsed||[];
-        var hasElim=flags&&flags.length>0;
         var analysedTag='<span class="analysed-badge">Auto</span>';
+        var isMRC = c.poste && c.poste.indexOf('MRC') !== -1;
+        var mrcBadge = isMRC ? '<span class="badge-mrc">MRC</span>' : '';
         html+='<tr>'+
-            '<td><strong>'+escHtml(c.prenom)+' '+escHtml(c.nom)+'</strong><br><span class="td-small">'+escHtml(c.email)+'</span>'+analysedTag+'</td>'+
+            '<td><strong>'+escHtml(c.prenom)+' '+escHtml(c.nom)+'</strong><br><span class="td-small">'+escHtml(c.email)+'</span>'+analysedTag+mrcBadge+'</td>'+
             '<td style="font-size:.82rem">'+escHtml(c.poste)+'</td>'+
             '<td style="font-size:.8rem;color:var(--text-muted)">'+fmtDate(c.date_candidature)+'</td>'+
             '<td>'+statutDisplay+'</td>'+
@@ -802,7 +813,7 @@ function renderRecent(data){
         var starUnit=scoreMax/5;
         var stars='';
         for(var j=0;j<Math.floor(score/starUnit);j++)stars+='★';
-        for(var j=0;j<5-Math.floor(score/starUnit);j++)stars+='☆';
+        for(var k=0;k<5-Math.floor(score/starUnit);k++)stars+='☆';
         var statut=getDisplayStatus(c);
         html+='<tr style="cursor:pointer" onclick="openModal(\''+c.id+'\')">'+
             '<td><strong>'+escHtml(c.prenom)+' '+escHtml(c.nom)+'</strong><br><small style="color:var(--text-muted)">'+escHtml(c.email)+'</small></td>'+
@@ -830,6 +841,28 @@ function renderBusinessRulesBanner(reglesMetier){
     return html;
 }
 
+function getLabelMapForPoste(poste){
+    if(poste === "Chef de Division MRC (Multinationale et Regionale Corporate)"){
+        return {labels: SOUS_SCORES_MRC.labels, max: SOUS_SCORES_MRC.max};
+    }
+    if(poste === "Chef de Division Local Corporate"){
+        return {
+            labels: {'experience_corporate':'Expérience SME/Local Corporate','management':'Capacité managériale','risque_credit':'Risque de crédit','cross_selling':'Cross-selling / Cash Management','coherence_parcours':'Cohérence du parcours','qualite_cv':'Qualité du CV','certification':'Certification / Marché'},
+            max: {'experience_corporate':3,'management':3,'risque_credit':2,'cross_selling':2,'coherence_parcours':2,'qualite_cv':1,'certification':1}
+        };
+    }
+    if(poste === "Data Analyst Finance"){
+        return {
+            labels: {'experience_finance_data':'Expérience Finance/Data','outils_bi':'Maîtrise outils BI','sql':'SQL','exposition_bancaire':'Exposition bancaire','coherence_parcours':'Cohérence du parcours','qualite_cv':'Qualité du CV','competences_avancees':'Compétences avancées'},
+            max: {'experience_finance_data':3,'outils_bi':3,'sql':2,'exposition_bancaire':2,'coherence_parcours':2,'qualite_cv':1,'competences_avancees':1}
+        };
+    }
+    return {
+        labels: {'experience_credit':'Expérience Crédit','management':'Management','risque_credit':'Risque de crédit','cross_selling':'Cross-selling','coherence_parcours':'Cohérence du parcours','qualite_cv':'Qualité du CV','certification':'Certification'},
+        max: {'experience_credit':3,'management':3,'risque_credit':2,'cross_selling':2,'coherence_parcours':2,'qualite_cv':1,'certification':1}
+    };
+}
+
 function renderAnalyseResume(c){
     var container=document.getElementById('analyse-content');
     if(!c.score_breakdown_parsed&&!c.analyse_details_parsed){
@@ -844,33 +877,17 @@ function renderAnalyseResume(c){
     var officialScore=Math.max(0,Math.min(scoreMax,parseInt(c.score)||0));
 
     var sousScores={};
-    if(sb.sous_scores&&Object.keys(sb.sous_scores).length>0){
-        sousScores=sb.sous_scores;
-    }else if(details.sous_scores&&Object.keys(details.sous_scores).length>0){
-        sousScores=details.sous_scores;
-    }
+    if(sb.sous_scores&&Object.keys(sb.sous_scores).length>0){sousScores=sb.sous_scores;}
+    else if(details.sous_scores&&Object.keys(details.sous_scores).length>0){sousScores=details.sous_scores;}
 
-    var labelMap={};
-    if(c.poste === "Chef de Division Local Corporate"){
-        labelMap={'experience_corporate':'Expérience SME/Local Corporate','management':'Capacité managériale','risque_credit':'Risque de crédit','cross_selling':'Cross-selling / Cash Management','coherence_parcours':'Cohérence du parcours','qualite_cv':'Qualité du CV','certification':'Certification / Marché'};
-    }else if(c.poste === "Data Analyst Finance"){
-        labelMap={'experience_finance_data':'Expérience Finance/Data','outils_bi':'Maîtrise outils BI','sql':'SQL','exposition_bancaire':'Exposition bancaire','coherence_parcours':'Cohérence du parcours','qualite_cv':'Qualité du CV','competences_avancees':'Compétences avancées'};
-    }else{
-        labelMap={'experience_credit':'Expérience Crédit','management':'Management','risque_credit':'Risque de crédit','cross_selling':'Cross-selling','coherence_parcours':'Cohérence du parcours','qualite_cv':'Qualité du CV','certification':'Certification'};
-    }
+    var mapping=getLabelMapForPoste(c.poste);
+    var labelMap=mapping.labels;
+    var maxMap=mapping.max;
 
     if(sousScores&&Object.keys(sousScores).length>0){
         html+='<div class="score-breakdown">';
         var displayKeys=Object.keys(sousScores);
         var displayedSum=0;
-        var maxMap = {};
-        if(c.poste === "Chef de Division Local Corporate"){
-            maxMap={'experience_corporate':3,'management':3,'risque_credit':2,'cross_selling':2,'coherence_parcours':2,'qualite_cv':1,'certification':1};
-        }else if(c.poste === "Data Analyst Finance"){
-            maxMap={'experience_finance_data':3,'outils_bi':3,'sql':2,'exposition_bancaire':2,'coherence_parcours':2,'qualite_cv':1,'competences_avancees':1};
-        }else{
-            maxMap={'experience_credit':3,'management':3,'risque_credit':2,'cross_selling':2,'coherence_parcours':2,'qualite_cv':1,'certification':1};
-        }
         for(var i=0;i<displayKeys.length;i++){
             var key=displayKeys[i];
             var label=labelMap[key]||key;
@@ -894,31 +911,24 @@ function renderAnalyseResume(c){
         html+='<div class="sb-row" style="border-top:2px solid var(--primary);margin-top:0.5rem;padding-top:0.5rem;">';
         html+='<span class="sb-label" style="font-weight:700;">Score Total (Officiel)</span>';
         html+='<span class="sb-val ok" style="font-size:1.1rem;">'+officialScore+' / '+scoreMax+'</span>';
-        html+='</div>';
-        html+='</div>';
+        html+='</div></div>';
     }
 
     if(flags&&flags.length>0){
         html+='<div class="bloc-alert elim"><strong>🚫 CRITERES ELIMINATOIRES NON SATISFAITS</strong><div style="margin-top:.4rem">';
-        for(var i=0;i<flags.length;i++){
-            html+='• '+escHtml(flags[i])+'<br>';
-        }
+        for(var i=0;i<flags.length;i++){html+='• '+escHtml(flags[i])+'<br>';}
         html+='</div></div>';
     }
 
     if(details&&typeof details==='object'){
         if(details.points_forts && details.points_forts.length){
             html+='<div class="bloc-alert signal"><strong>✅ Points forts</strong><div style="margin-top:.4rem">';
-            for(var i=0;i<details.points_forts.length;i++){
-                html+='• '+escHtml(details.points_forts[i])+'<br>';
-            }
+            for(var i2=0;i2<details.points_forts.length;i2++){html+='• '+escHtml(details.points_forts[i2])+'<br>';}
             html+='</div></div>';
         }
         if(details.points_vigilance && details.points_vigilance.length){
             html+='<div class="bloc-alert attn"><strong>⚠️ Points de vigilance</strong><div style="margin-top:.4rem">';
-            for(var i=0;i<details.points_vigilance.length;i++){
-                html+='• '+escHtml(details.points_vigilance[i])+'<br>';
-            }
+            for(var i3=0;i3<details.points_vigilance.length;i3++){html+='• '+escHtml(details.points_vigilance[i3])+'<br>';}
             html+='</div></div>';
         }
         if(details.synthese_recruteur){
@@ -935,6 +945,12 @@ function renderAnalyseResume(c){
     if(sb&&sb.gestionnaire_portefeuille_detecte){
         html+='<p style="font-size:.7rem;color:var(--text-muted);text-align:right;margin-top:.2rem">✅ Profil Gestionnaire de portefeuille détecté - Exemptions appliquées</p>';
     }
+    if(sb&&sb.mrc_corporate_detecte){
+        html+='<p style="font-size:.7rem;color:#5b21b6;text-align:right;margin-top:.2rem">✅ Profil MRC / Corporate détecté</p>';
+    }
+    if(sb&&sb.anglais_niveau){
+        html+='<p style="font-size:.7rem;color:var(--text-muted);text-align:right;margin-top:.2rem">🌐 Anglais : '+escHtml(sb.anglais_niveau)+'</p>';
+    }
 
     container.innerHTML=html||'<p style="color:var(--text-muted);font-style:italic">Aucun détail d\'analyse disponible.</p>';
 }
@@ -942,28 +958,20 @@ function renderAnalyseResume(c){
 function renderMotifsDetailed(candidat){
     var container=document.getElementById('motifs-content');
     var motifs = getDecisionMotifDetailed(candidat);
-    
     if(!motifs || motifs.length===0){
         container.innerHTML='<p style="color:var(--text-muted);font-style:italic">Aucun motif détaillé disponible.</p>';
         return;
     }
-    
     var html='';
     for(var i=0;i<motifs.length;i++){
         var m=motifs[i];
         var icon=m.icon || '•';
         var text=escHtml(m.text);
         var type=m.type || 'info';
-        var colorClass='';
-        if(type==='danger') colorClass='danger';
-        else if(type==='success') colorClass='success';
-        else if(type==='warning') colorClass='warning';
-        else colorClass='info';
-        
         if(icon === '•' || icon === '  •'){
             html+='<div class="motif-item" style="padding-left:'+(icon==='  •'?'1.5rem':'0')+';">';
             html+='<span style="color:var(--text-muted);">'+icon+'</span>';
-            html+='<span class="'+colorClass+'" style="color:'+(type==='danger'?'var(--danger)':type==='success'?'var(--success)':type==='warning'?'var(--warning)':'var(--text-secondary)')+';">'+text+'</span>';
+            html+='<span style="color:'+(type==='danger'?'var(--danger)':type==='success'?'var(--success)':type==='warning'?'var(--warning)':'var(--text-secondary)')+';">'+text+'</span>';
             html+='</div>';
         }else{
             html+='<div class="motif-item" style="font-weight:'+(type==='danger'||type==='success'?'600':'normal')+';color:'+(type==='danger'?'var(--danger)':type==='success'?'var(--success)':type==='warning'?'var(--warning)':'var(--text)')+';">';
@@ -1013,23 +1021,14 @@ function openModal(id){
         if(hasElim&&flags.length>0){
             for(var f=0;f<flags.length;f++){
                 var clean_f=flags[f].replace('❌','').replace('⚠️','').replace('★','').trim();
-                if(clean_f&&clean_f.length>5){
-                    html+='<li><span class="reason">• '+escHtml(clean_f)+'</span></li>';
-                }
+                if(clean_f&&clean_f.length>5){html+='<li><span class="reason">• '+escHtml(clean_f)+'</span></li>';}
             }
         }
-        if(note&&note.length>10 && !note.includes('Critere')){
-            html+='<li><span class="reason">• '+escHtml(note)+'</span></li>';
-        }
-        if(flags.length===0 && (!note||note.length<=10)){
-            html+='<li><span class="reason">• Rejeté par décision du recruteur</span></li>';
-        }
+        if(note&&note.length>10 && !note.includes('Critere')){html+='<li><span class="reason">• '+escHtml(note)+'</span></li>';}
+        if(flags.length===0 && (!note||note.length<=10)){html+='<li><span class="reason">• Rejeté par décision du recruteur</span></li>';}
         html+='</ul>';
-        if(hasElim){
-            html+='<div class="score-conserve">📊 Score conservé : <strong>'+score+'/'+scoreMax+'</strong> (les critères éliminatoires non satisfaits ont entraîné le rejet)</div>';
-        }else{
-            html+='<p style="margin-top:0.5rem;"><strong>Score final :</strong> '+score+'/'+scoreMax+'</p>';
-        }
+        if(hasElim){html+='<div class="score-conserve">📊 Score conservé : <strong>'+score+'/'+scoreMax+'</strong> (les critères éliminatoires non satisfaits ont entraîné le rejet)</div>';}
+        else{html+='<p style="margin-top:0.5rem;"><strong>Score final :</strong> '+score+'/'+scoreMax+'</p>';}
         rejectReasons.innerHTML=html;
     }else{
         rejectAlert.classList.remove('visible');
@@ -1049,41 +1048,38 @@ function openModal(id){
     else files.push('<span style="color:var(--text-muted);font-size:.83rem">CV non fourni</span>');
     if(c.lettre_filename)files.push('<a href="'+API+'/recruteur/uploads/'+c.lettre_filename+'" target="_blank" class="btn btn-primary btn-sm">📝 Lettre</a>');
     if(c.attestation_filenames_parsed&&c.attestation_filenames_parsed.length){
-        for(var i=0;i<c.attestation_filenames_parsed.length;i++){
-            files.push('<a href="'+API+'/recruteur/uploads/'+c.attestation_filenames_parsed[i]+'" target="_blank" class="btn btn-primary btn-sm">📎 Certificat</a>');
+        for(var i2=0;i2<c.attestation_filenames_parsed.length;i2++){
+            files.push('<a href="'+API+'/recruteur/uploads/'+c.attestation_filenames_parsed[i2]+'" target="_blank" class="btn btn-primary btn-sm">📎 Certificat</a>');
         }
     }
     document.getElementById('modal-fichiers').innerHTML=files.join(' ');
 
-    // Décision
     var decisionText=document.getElementById('modal-decision-text');
     var decisionMotif=document.getElementById('modal-decision-motif');
-    var dec=getDecisionFromScoreAndFlags(c.score, flags);
+    var dec=getDecisionFromScoreAndFlags(c.score, flags, c.poste);
     decisionText.textContent=dec;
-    
-    // Motif détaillé
+
     var motifs = getDecisionMotifDetailed(c);
     var motifHtml='';
-    for(var i=0;i<motifs.length;i++){
-        var m=motifs[i];
+    for(var i3=0;i3<motifs.length;i3++){
+        var m=motifs[i3];
         var colorClass='';
         if(m.type==='danger') colorClass='danger';
         else if(m.type==='success') colorClass='success';
         else if(m.type==='warning') colorClass='warning';
-        else colorClass='';
         var prefix = m.icon === '  •' ? '    ' : m.icon + ' ';
         motifHtml += prefix + '<span class="' + colorClass + '">' + escHtml(m.text) + '</span>\n';
     }
     decisionMotif.innerHTML = motifHtml;
 
-    // Couleur de la décision
+    var seuils=getSeuils(c.poste);
     if(flags&&flags.length>0){
         decisionText.style.color='#dc2626';
         document.getElementById('modal-decision-summary').style.borderLeftColor='#dc2626';
-    }else if(parseInt(c.score)>=11){
+    }else if(parseInt(c.score)>=seuils.prioritaire){
         decisionText.style.color='#16a34a';
         document.getElementById('modal-decision-summary').style.borderLeftColor='#16a34a';
-    }else if(parseInt(c.score)>=7){
+    }else if(parseInt(c.score)>=seuils.potentiel){
         decisionText.style.color='#d97706';
         document.getElementById('modal-decision-summary').style.borderLeftColor='#d97706';
     }else{
@@ -1097,7 +1093,6 @@ function openModal(id){
     renderAnalyseResume(c);
     renderMotifsDetailed(c);
     document.getElementById('modal-note').value=c.note||'';
-
     document.getElementById('modal-candidat').classList.add('open');
 }
 
@@ -1137,7 +1132,6 @@ async function deleteCandidat(){
     try{
         var res=await fetch(API+'/recruteur/candidats/'+currentC.id,{method:'DELETE',headers:authH()});
         if(res.ok){
-            var data=await res.json();
             showToast('🗑️ Candidat supprimé : '+nom,'success');
             closeModal();
             fetchCandidats();
@@ -1242,7 +1236,7 @@ async function downloadAllDossiers(){
                 }
             }catch(e){console.error('Polling ZIP error:',e);}
         },2000);
-        setTimeout(function(){if(zipPollingInterval){clearInterval(zipPollingInterval);zipPollingInterval=null;var progressElement=document.getElementById('floating-progress');progressElement.classList.remove('active');showToast('⏱️ Le téléchargement a pris trop de temps, veuillez réessayer','warning');}},600000);
+        setTimeout(function(){if(zipPollingInterval){clearInterval(zipPollingInterval);zipPollingInterval=null;var progressElement2=document.getElementById('floating-progress');progressElement2.classList.remove('active');showToast('⏱️ Le téléchargement a pris trop de temps, veuillez réessayer','warning');}},600000);
     }catch(error){console.error('Erreur ZIP:',error);showToast('❌ Erreur: '+error.message,'error');}
 }
 
@@ -1375,21 +1369,22 @@ function buildEmail(){
 
 function emailSubject(type,poste){
     var subjects={'retenu':'Candidature retenue – '+poste,'entretien':'Invitation à un entretien – '+poste,'rejete':'Réponse à votre candidature – '+poste,
-        'Shortlist':'Présélection prioritaire – '+poste,'À considérer':'Votre candidature – '+poste,'Faible':'Réponse à votre candidature – '+poste,
-        'Rejet':'Réponse à votre candidature – '+poste,'🥇 Entretien prioritaire':'Entretien prioritaire – '+poste,
-        '🥈 Entretien si besoin (vivier)':'Vivier de réserve – '+poste,'🥈 Potentiel':'Potentiel à évaluer – '+poste,'❌ Rejet':'Réponse à votre candidature – '+poste};
+        '🥇 Entretien prioritaire':'Entretien prioritaire – '+poste,
+        '🥈 Entretien si besoin (vivier)':'Vivier de réserve – '+poste,
+        '🥈 Potentiel':'Potentiel à évaluer – '+poste,
+        '❌ Rejet':'Réponse à votre candidature – '+poste};
     return subjects[type]||'Réponse à votre candidature – '+poste;
 }
 
 function emailBody(type,nom,poste){
     var sign='\n\nCordialement,\nL\'équipe Ressources Humaines\nRecrutBank';
-    if(type==='🥇 Entretien prioritaire'||type==='retenu'||type==='Shortlist'){
+    if(type==='🥇 Entretien prioritaire'||type==='retenu'){
         return'Madame, Monsieur '+nom+',\n\nFélicitations ! Votre candidature pour le poste de '+poste+' a été retenue en prioritaire.\n\nVotre profil correspond parfaitement aux exigences du poste selon notre analyse.\n\nNous vous contacterons dans les plus brefs délais pour convenir d\'un entretien.\n\nCordialement,'+sign;
     }
-    if(type==='🥈 Entretien si besoin (vivier)'||type==='🥈 Potentiel'||type==='entretien'||type==='À considérer'){
+    if(type==='🥈 Entretien si besoin (vivier)'||type==='🥈 Potentiel'||type==='entretien'){
         return'Madame, Monsieur '+nom+',\n\nVotre candidature pour le poste de '+poste+' a retenu notre attention.\n\nVotre profil présente des atouts intéressants et nous souhaitons vous rencontrer.\n\nNous prendrons contact avec vous prochainement pour convenir d\'un entretien.\n\nCordialement,'+sign;
     }
-    if(type==='❌ Rejet'||type==='rejete'||type==='Rejet'||type==='Faible'){
+    if(type==='❌ Rejet'||type==='rejete'){
         return'Madame, Monsieur '+nom+',\n\nNous vous remercions de l\'intérêt que vous portez à notre institution pour le poste de '+poste+'.\n\nAprès examen attentif de votre dossier, nous avons le regret de vous informer que votre candidature n\'a pas été retenue pour cette sélection.\n\nNous vous encourageons à postuler à nouveau pour toute opportunité future correspondant à votre profil.\n\nCordialement,'+sign;
     }
     return'Madame, Monsieur '+nom+',\n\nNous vous remercions de votre candidature pour le poste de '+poste+'.\n\nNous reviendrons vers vous prochainement.\n\nCordialement,'+sign;
