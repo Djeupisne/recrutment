@@ -469,7 +469,7 @@ function getDisplayStatus(candidat){
     }
 }
 
-function getDecisionMotifDetailed(candidat){
+function getDecisionMotifDetailed(candidat) {
     var flags = candidat.flags_eliminatoires_parsed || [];
     var details = candidat.analyse_details_parsed || {};
     var sb = candidat.score_breakdown_parsed || {};
@@ -481,7 +481,9 @@ function getDecisionMotifDetailed(candidat){
     var pointsForts = details.points_forts || sb.points_forts || [];
     var pointsVigilance = details.points_vigilance || sb.points_vigilance || [];
     var synthese = details.synthese_recruteur || '';
+    var checklist = candidat.checklist_parsed || {};
 
+    // 1. Si des critères éliminatoires sont non satisfaits
     if(flags && flags.length > 0){
         motifs.push({icon:"🚫", text:"CRITÈRES ÉLIMINATOIRES NON SATISFAITS", type:"danger"});
         for(var i=0;i<flags.length;i++){
@@ -490,66 +492,52 @@ function getDecisionMotifDetailed(candidat){
         motifs.push({icon:"ℹ️", text:"Le score de "+score+"/"+scoreMax+" est conservé mais le candidat est rejeté automatiquement.", type:"info"});
         return motifs;
     }
-
+    
+    // 2. Synthèse de l'IA
     if(synthese){
-        motifs.push({icon:"📝", text:synthese, type:"info"});
+        motifs.push({icon:"📝", text:"SYNTHÈSE DE L'IA", type:"info"});
+        motifs.push({icon:"•", text:synthese, type:"info"});
+    }
+    
+    // 3. Justification du Score
+    if(score >= seuils.prioritaire){
+        motifs.push({icon:"✅", text:"DÉCISION : ENTRETIEN PRIORITAIRE", type:"success"});
+        motifs.push({icon:"•", text:"Score de "+score+"/"+scoreMax+" (Seuil prioritaire : "+seuils.prioritaire+")", type:"success"});
+    } else if(score >= seuils.potentiel){
+        motifs.push({icon:"🔄", text:"DÉCISION : POTENTIEL À ÉVALUER", type:"warning"});
+        motifs.push({icon:"•", text:"Score de "+score+"/"+scoreMax+" (Seuil potentiel : "+seuils.potentiel+")", type:"warning"});
+    } else {
+        motifs.push({icon:"❌", text:"DÉCISION : REJET", type:"danger"});
+        motifs.push({icon:"•", text:"Score de "+score+"/"+scoreMax+" (Score inférieur au seuil de "+seuils.potentiel+")", type:"danger"});
     }
 
-    if(score >= seuils.prioritaire){
-        motifs.push({icon:"✅", text:"Score de "+score+"/"+scoreMax+" - Entretien prioritaire recommandé", type:"success"});
-        if(pointsForts && pointsForts.length > 0){
-            motifs.push({icon:"⭐", text:"Points forts identifiés:", type:"success"});
-            for(var i=0;i<Math.min(pointsForts.length,4);i++){
-                motifs.push({icon:"  •", text:pointsForts[i], type:"success"});
-            }
-            if(pointsForts.length > 4){
-                motifs.push({icon:"  •", text:"+"+(pointsForts.length-4)+" autre(s) point(s) fort(s)", type:"info"});
-            }
-        }
-        if(pointsVigilance && pointsVigilance.length > 0){
-            motifs.push({icon:"⚠️", text:"Points à vérifier en entretien:", type:"warning"});
-            for(var i=0;i<Math.min(pointsVigilance.length,2);i++){
-                motifs.push({icon:"  •", text:pointsVigilance[i], type:"warning"});
-            }
-            if(pointsVigilance.length > 2){
-                motifs.push({icon:"  •", text:"+"+(pointsVigilance.length-2)+" autre(s) point(s) de vigilance", type:"info"});
-            }
-        }
-    } else if(score >= seuils.potentiel){
-        motifs.push({icon:"🔄", text:"Score de "+score+"/"+scoreMax+" - Potentiel à évaluer en entretien", type:"warning"});
-        if(pointsVigilance && pointsVigilance.length > 0){
-            motifs.push({icon:"⚠️", text:"Points à approfondir en entretien:", type:"warning"});
-            for(var i=0;i<Math.min(pointsVigilance.length,3);i++){
-                motifs.push({icon:"  •", text:pointsVigilance[i], type:"warning"});
-            }
-            if(pointsVigilance.length > 3){
-                motifs.push({icon:"  •", text:"+"+(pointsVigilance.length-3)+" autre(s) point(s)", type:"info"});
-            }
-        }
-        if(pointsForts && pointsForts.length > 0){
-            motifs.push({icon:"✅", text:"Atouts à valoriser:", type:"success"});
-            for(var i=0;i<Math.min(pointsForts.length,2);i++){
-                motifs.push({icon:"  •", text:pointsForts[i], type:"success"});
-            }
-        }
-    } else {
-        motifs.push({icon:"❌", text:"Score de "+score+"/"+scoreMax+" - Profil ne correspond pas aux exigences du poste", type:"danger"});
-        if(pointsVigilance && pointsVigilance.length > 0){
-            motifs.push({icon:"⚠️", text:"Principales lacunes identifiées:", type:"danger"});
-            for(var i=0;i<Math.min(pointsVigilance.length,4);i++){
-                motifs.push({icon:"  •", text:pointsVigilance[i], type:"danger"});
-            }
-            if(pointsVigilance.length > 4){
-                motifs.push({icon:"  •", text:"+"+(pointsVigilance.length-4)+" autre(s) point(s)", type:"info"});
-            }
-        }
-        if(pointsForts && pointsForts.length > 0){
-            motifs.push({icon:"💡", text:"Points positifs à noter:", type:"info"});
-            for(var i=0;i<Math.min(pointsForts.length,2);i++){
-                motifs.push({icon:"  •", text:pointsForts[i], type:"info"});
-            }
+    // 4. Points Forts
+    if(pointsForts && pointsForts.length > 0){
+        motifs.push({icon:"⭐", text:"POINTS FORTS IDENTIFIÉS PAR L'IA", type:"success"});
+        for(var i=0;i<pointsForts.length;i++){
+            motifs.push({icon:"•", text:pointsForts[i], type:"success"});
         }
     }
+
+    // 5. Points de Vigilance
+    if(pointsVigilance && pointsVigilance.length > 0){
+        motifs.push({icon:"⚠️", text:"POINTS DE VIGILANCE", type:"warning"});
+        for(var i=0;i<pointsVigilance.length;i++){
+            motifs.push({icon:"•", text:pointsVigilance[i], type:"warning"});
+        }
+    }
+
+    // 6. Détail des sous-scores (optionnel, pour justifier le score)
+    if(details.sous_scores && Object.keys(details.sous_scores).length > 0){
+        motifs.push({icon:"📊", text:"DÉTAIL DES NOTES", type:"info"});
+        var keys = Object.keys(details.sous_scores);
+        for(var k=0; k<keys.length; k++){
+            var key = keys[k];
+            var val = details.sous_scores[key];
+            motifs.push({icon:"•", text:key + " : " + val + " points", type:"info"});
+        }
+    }
+
     return motifs;
 }
 
