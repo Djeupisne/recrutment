@@ -7,116 +7,91 @@
 <style>
 :root{--primary:#1a3a5c;--primary-hover:#152d47;--primary-light:#e8eef5;--primary-soft:#f3f7fb;--success:#16a34a;--success-light:#dcfce7;--success-soft:#f0fdf4;--warning:#d97706;--warning-light:#fef3c7;--warning-soft:#fffbeb;--danger:#dc2626;--danger-light:#fee2e2;--danger-soft:#fef2f2;--info:#2563eb;--info-light:#dbeafe;--info-soft:#eff6ff;--purple:#7c3aed;--purple-light:#ede9fe;--text:#1a2433;--text-secondary:#475569;--text-muted:#94a3b8;--border:#e2e8f0;--border-soft:#eef2f7;--bg-light:#f8fafc;--bg-white:#ffffff;--shadow-sm:0 1px 2px rgba(15,23,42,.04);--shadow:0 2px 10px rgba(15,23,42,.06);--shadow-md:0 6px 20px rgba(15,23,42,.08);--shadow-lg:0 12px 32px rgba(15,23,42,.12);--radius:10px;--radius-lg:14px;--radius-xl:18px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);color:var(--text);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
 button{font-family:inherit}
-
-/* ===== NAVBAR ===== */
 .navbar{background:linear-gradient(135deg,#1a3a5c 0%,#2563eb 130%);color:#fff;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 1.75rem;position:sticky;top:0;z-index:1000;box-shadow:0 4px 18px rgba(26,58,92,.25)}
 .brand{display:flex;align-items:center;gap:.85rem}
-.brand-icon{width:38px;height:38px;background:rgba(255,255,255,.16);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;backdrop-filter:blur(6px)}
-.brand-text{display:flex;flex-direction:column;line-height:1.15}
-.brand-text .name{font-size:1.05rem;font-weight:700;letter-spacing:.2px}
-.brand-text .tag{font-size:.68rem;font-weight:500;opacity:.75;text-transform:uppercase;letter-spacing:.8px}
+.brand-icon{width:38px;height:38px;background:rgba(255,255,255,.16);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.brand-text .name{font-size:1.05rem;font-weight:700}
+.brand-text .tag{font-size:.68rem;opacity:.75;text-transform:uppercase;letter-spacing:.8px}
 .nav-links{display:flex;align-items:center;gap:1rem}
 .nav-user{font-size:.85rem;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:.5rem}
 .nav-user .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
-
-/* ===== LAYOUT ===== */
 .dash-layout{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 64px)}
 .sidebar{background:var(--bg-white);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:64px;align-self:start}
 .sidebar-user{padding:0 1.25rem 1.4rem;border-bottom:1px solid var(--border-soft);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem}
-.avatar{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--primary),var(--info));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0;box-shadow:var(--shadow-sm)}
-.u-name{font-weight:600;font-size:.92rem;color:var(--text)}
+.avatar{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--primary),var(--info));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0}
+.u-name{font-weight:600;font-size:.92rem}
 .u-role{font-size:.74rem;color:var(--text-muted)}
 .sidebar nav{display:flex;flex-direction:column;gap:3px;padding:0 .75rem}
 .sidebar nav a{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;color:var(--text-secondary);text-decoration:none;font-size:.88rem;font-weight:500;border-radius:var(--radius);transition:all .18s}
 .sidebar nav a:hover{background:var(--bg-light);color:var(--text)}
 .sidebar nav a.active{background:var(--primary-light);color:var(--primary);font-weight:600}
-.sidebar nav a .icon{font-size:1.05rem;width:22px;text-align:center}
 .sidebar-foot{margin-top:1.5rem;padding:0 1.25rem;font-size:.72rem;color:var(--text-muted);line-height:1.6}
-.sidebar-foot .model-chip{display:inline-flex;align-items:center;gap:.3rem;background:var(--purple-light);color:var(--purple);padding:.2rem .5rem;border-radius:8px;font-weight:600;font-size:.68rem;margin-top:.4rem}
-
+.sidebar-foot .model-chip{display:inline-flex;align-items:center;background:var(--purple-light);color:var(--purple);padding:.2rem .5rem;border-radius:8px;font-weight:600;font-size:.68rem;margin-top:.4rem}
 .dash-main{padding:2rem 2.25rem;overflow-x:hidden}
 .page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.75rem;gap:1rem;flex-wrap:wrap}
-.dash-title{font-size:1.65rem;font-weight:800;color:var(--text);letter-spacing:-.4px}
+.dash-title{font-size:1.65rem;font-weight:800;letter-spacing:-.4px}
 .dash-subtitle{color:var(--text-muted);font-size:.88rem;margin-top:.25rem}
-.analysed-tag{display:inline-flex;align-items:center;gap:.35rem;background:var(--purple-light);color:var(--purple);padding:.2rem .6rem;border-radius:20px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;border:1px solid #ddd6fe}
-
-/* ===== BANNER ===== */
+.analysed-tag{display:inline-flex;align-items:center;background:var(--purple-light);color:var(--purple);padding:.2rem .6rem;border-radius:20px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;border:1px solid #ddd6fe}
 .context-banner{border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.85rem;font-size:.9rem;font-weight:500;box-shadow:var(--shadow-sm)}
 .context-banner.ok{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;color:#166534}
 .context-banner.warn{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;color:#92400e}
-.context-banner .cb-icon{font-size:1.4rem}
-
-/* ===== STATS ===== */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1.1rem;margin-bottom:1.6rem}
 .stat-card{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.3rem;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;transition:transform .22s,box-shadow .22s;cursor:pointer}
 .stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
 .stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--primary)}
 .stat-card.amber::after{background:var(--warning)}.stat-card.green::after{background:var(--success)}.stat-card.red::after{background:var(--danger)}.stat-card.purple::after{background:var(--purple)}
-.stat-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.7rem}
-.stat-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
-.stat-card .stat-icon{background:var(--primary-light);color:var(--primary)}
+.stat-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:.7rem;background:var(--primary-light);color:var(--primary)}
 .stat-card.amber .stat-icon{background:var(--warning-light);color:var(--warning)}
 .stat-card.green .stat-icon{background:var(--success-light);color:var(--success)}
 .stat-card.red .stat-icon{background:var(--danger-light);color:var(--danger)}
 .stat-card.purple .stat-icon{background:var(--purple-light);color:var(--purple)}
-.stat-value{font-size:2rem;font-weight:800;color:var(--text);line-height:1;letter-spacing:-1px}
+.stat-value{font-size:2rem;font-weight:800;letter-spacing:-1px}
 .stat-label{font-size:.74rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-top:.35rem}
 .stat-hint{font-size:.72rem;color:var(--text-muted);margin-top:.4rem}
-
-/* ===== CHARTS ===== */
 .chart-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:1.1rem;margin-bottom:1.6rem}
 @media (max-width:1024px){.chart-grid{grid-template-columns:1fr}}
 .chart-box{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem;box-shadow:var(--shadow-sm)}
-.chart-box h4{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:1.1rem;display:flex;align-items:center;gap:.5rem}
+.chart-box h4{font-size:.95rem;font-weight:700;margin-bottom:1.1rem}
 .donut-wrap{position:relative;width:190px;height:190px;margin:0 auto 1.1rem}
 .donut-wrap svg{transform:rotate(-90deg)}
 .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.donut-center .dn{font-size:2rem;font-weight:800;color:var(--text);letter-spacing:-1px}
+.donut-center .dn{font-size:2rem;font-weight:800;letter-spacing:-1px}
 .donut-center .dl{font-size:.68rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px}
 .chart-legend{display:flex;flex-wrap:wrap;gap:.55rem 1rem;justify-content:center;font-size:.78rem;color:var(--text-secondary)}
 .chart-legend span{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;padding:.25rem .5rem;border-radius:8px;transition:background .15s}
 .chart-legend span:hover{background:var(--bg-light)}
 .legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 .legend-val{font-weight:700;color:var(--text)}
-
 .bar-chart{display:flex;flex-direction:column;gap:.85rem}
 .bar-row{display:flex;align-items:center;gap:.85rem;font-size:.8rem}
 .bar-label{width:165px;min-width:165px;font-weight:600;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar-track{flex:1;height:10px;background:var(--bg-light);border-radius:6px;overflow:hidden}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--info));border-radius:6px;transition:width .6s ease;min-width:4px}
-.bar-val{width:38px;text-align:right;font-weight:800;color:var(--text);font-size:.85rem}
-
-/* ===== ACTION SECTIONS ===== */
+.bar-val{width:38px;text-align:right;font-weight:800;font-size:.85rem}
 .action-section{border-radius:var(--radius-lg);padding:1.3rem 1.4rem;margin-bottom:1.1rem;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:#fff}
 .action-section.export{background:linear-gradient(135deg,#1e3a5c 0%,#2563eb 100%)}
 .action-section.dossier{background:linear-gradient(135deg,#059669 0%,#10b981 100%)}
 .action-section.reanalyze{background:linear-gradient(135deg,#d97706 0%,#f59e0b 100%)}
-.action-section .as-head{display:flex;align-items:center;gap:.7rem}
-.action-section h3{color:#fff;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
+.action-section h3{color:#fff;font-size:1rem;font-weight:700}
 .action-section .as-sub{color:rgba(255,255,255,.85);font-size:.78rem;margin-top:.2rem;font-weight:400}
 .export-controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;justify-content:flex-end}
 .export-controls .form-control{background:rgba(255,255,255,.95);border:none;color:var(--text)}
 .export-buttons{display:flex;gap:.45rem;flex-wrap:wrap}
-.export-btn{padding:.55rem .95rem;border:none;border-radius:9px;font-weight:700;font-size:.78rem;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(8px)}
+.export-btn{padding:.55rem .95rem;border:none;border-radius:9px;font-weight:700;font-size:.78rem;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;background:rgba(255,255,255,.18);color:#fff}
 .export-btn:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
 .export-btn.solid{background:#fff;color:var(--primary)}
 .export-btn.solid:hover{background:#f1f5f9}
-
-/* ===== CHIPS ===== */
 .chips-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.1rem}
 .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:22px;font-size:.8rem;font-weight:600;border:1.5px solid var(--border);background:var(--bg-white);color:var(--text-secondary);cursor:pointer;transition:all .15s}
 .chip:hover{border-color:var(--text-muted);background:var(--bg-light)}
 .chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 .chip .chip-count{background:rgba(0,0,0,.08);padding:.05rem .45rem;border-radius:10px;font-size:.72rem}
 .chip.active .chip-count{background:rgba(255,255,255,.25)}
-
-/* ===== TABLE ===== */
 .card{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
 .card-header{padding:1.1rem 1.35rem;border-bottom:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem}
-.card-title{font-size:1rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.5rem}
+.card-title{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
 .filter-bar{display:flex;gap:.55rem;padding:1rem 1.35rem;border-bottom:1px solid var(--border-soft);flex-wrap:wrap;align-items:center;background:var(--primary-soft)}
 .form-control{padding:.5rem .75rem;border:1px solid var(--border);border-radius:9px;font-size:.83rem;color:var(--text);background:var(--bg-white);transition:border-color .15s,box-shadow .15s}
 .form-control:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,58,92,.12)}
@@ -128,7 +103,7 @@ tbody td{padding:.95rem 1rem;border-bottom:1px solid var(--border-soft);vertical
 tbody tr{transition:background .12s}
 tbody tr:hover{background:var(--primary-soft)}
 tbody tr:last-child td{border-bottom:none}
-.cand-name{font-weight:700;color:var(--text);font-size:.88rem}
+.cand-name{font-weight:700;font-size:.88rem}
 .cand-email{color:var(--text-muted);font-size:.76rem;margin-top:.15rem}
 .poste-cell{font-size:.8rem;color:var(--text-secondary);font-weight:500}
 .poste-full{font-size:.72rem;color:var(--text-muted);margin-top:.2rem}
@@ -138,22 +113,18 @@ tbody tr:last-child td{border-bottom:none}
 .badge-rejected{background:var(--danger-light);color:#991b1b}
 .badge-interview{background:var(--info-light);color:#1e40af}
 .badge-mrc{background:var(--purple-light);color:var(--purple);font-size:.62rem;padding:.15rem .5rem}
-
-/* Score bar */
 .score-wrap{display:flex;flex-direction:column;gap:.3rem;min-width:120px}
 .score-line{display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
-.score-num{font-weight:800;color:var(--text)}
+.score-num{font-weight:800}
 .score-num small{font-weight:600;color:var(--text-muted)}
 .score-bar{height:6px;background:var(--bg-light);border-radius:4px;overflow:hidden}
 .score-bar-fill{height:100%;border-radius:4px;transition:width .5s}
 .score-bar-fill.hi{background:linear-gradient(90deg,#16a34a,#4ade80)}
 .score-bar-fill.mid{background:linear-gradient(90deg,#d97706,#fbbf24)}
 .score-bar-fill.lo{background:linear-gradient(90deg,#dc2626,#f87171)}
-.model-tag{font-size:.66rem;color:var(--purple);font-weight:600;display:flex;align-items:center;gap:.25rem}
-
+.model-tag{font-size:.66rem;color:var(--purple);font-weight:600;margin-top:.6rem}
 .synth-cell{max-width:280px;font-size:.78rem;color:var(--text-secondary);line-height:1.45}
 .synth-cell .elim{color:var(--danger);font-weight:600}
-
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.5rem 1rem;border:1px solid transparent;border-radius:9px;font-weight:600;font-size:.82rem;cursor:pointer;transition:all .15s;text-decoration:none;white-space:nowrap}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
 .btn-sm{padding:.4rem .7rem;font-size:.78rem}
@@ -165,38 +136,39 @@ tbody tr:last-child td{border-bottom:none}
 .btn-ghost{background:transparent;color:var(--text-secondary);border:none}
 .btn-ghost:hover{background:var(--bg-light);color:var(--text)}
 .td-actions{display:flex;gap:.3rem;flex-wrap:wrap}
-
 .empty-state{text-align:center;padding:3.5rem 1rem;color:var(--text-muted)}
-.empty-icon{font-size:2.6rem;margin-bottom:.6rem;opacity:.35}
-
-/* ===== MODAL ===== */
+.pagination-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;padding:1rem 1.35rem;border-top:1px solid var(--border-soft);background:var(--bg-light)}
+.page-info{font-size:.8rem;color:var(--text-secondary);font-weight:500}
+.page-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.page-controls label{font-size:.78rem;color:var(--text-muted);font-weight:600;display:flex;align-items:center;gap:.4rem}
+.page-controls select{padding:.35rem .5rem;border:1px solid var(--border);border-radius:8px;font-size:.78rem;background:#fff}
+.page-btn{padding:.4rem .85rem;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:.78rem;font-weight:600;color:var(--text-secondary);cursor:pointer;transition:all .15s}
+.page-btn:hover:not(:disabled){background:var(--primary-light);color:var(--primary);border-color:var(--primary)}
+.page-btn:disabled{opacity:.4;cursor:not-allowed}
+.page-current{font-size:.8rem;font-weight:700;color:var(--primary);min-width:70px;text-align:center}
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(5px);z-index:2000;justify-content:center;align-items:center;padding:1.25rem}
 .modal-overlay.open{display:flex}
 .modal{background:var(--bg-white);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);max-height:92vh;overflow:hidden;display:flex;flex-direction:column;animation:modalIn .25s ease-out;max-width:980px;width:100%}
 @keyframes modalIn{from{opacity:0;transform:translateY(-16px) scale(.98)}to{opacity:1;transform:none}}
 .modal-header{padding:1.3rem 1.6rem;border-bottom:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,var(--primary-soft),#fff)}
-.modal-header h3{font-size:1.15rem;font-weight:800;color:var(--text);display:flex;align-items:center;gap:.6rem}
+.modal-header h3{font-size:1.15rem;font-weight:800}
 .modal-close{background:none;border:none;font-size:1.6rem;color:var(--text-muted);cursor:pointer;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;transition:all .15s}
 .modal-close:hover{background:var(--danger-light);color:var(--danger)}
 .modal-body{padding:1.5rem 1.6rem;overflow-y:auto;flex:1}
 .modal-footer{padding:1rem 1.6rem;border-top:1px solid var(--border-soft);display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end;background:var(--bg-light)}
-
 .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem 1.4rem;margin-bottom:1.3rem}
 .info-item .lbl{font-size:.68rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.2rem}
-.info-item .val{font-size:.9rem;font-weight:600;color:var(--text)}
-
+.info-item .val{font-size:.9rem;font-weight:600}
 .decision-hero{border-radius:var(--radius-lg);padding:1.1rem 1.25rem;margin-bottom:1.2rem;border-left:5px solid var(--primary);background:var(--primary-soft)}
-.decision-hero .dh-top{display:flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem}
-.decision-hero .dh-text{font-size:1.15rem;font-weight:800;color:var(--text)}
+.decision-hero .dh-top{font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem}
+.decision-hero .dh-text{font-size:1.15rem;font-weight:800}
 .decision-hero .dh-motif{font-size:.85rem;color:var(--text-secondary);margin-top:.5rem;line-height:1.6;white-space:pre-wrap}
 .decision-hero.green{border-left-color:var(--success);background:var(--success-soft)}
 .decision-hero.amber{border-left-color:var(--warning);background:var(--warning-soft)}
 .decision-hero.red{border-left-color:var(--danger);background:var(--danger-soft)}
-
 .fichiers-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}
 .fichier-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .9rem;border-radius:10px;font-size:.8rem;font-weight:600;border:1px solid var(--border);background:#fff;color:var(--text-secondary);cursor:pointer;transition:all .15s}
 .fichier-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
-
 .score-big{display:flex;align-items:center;gap:1.2rem;background:var(--bg-light);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.1rem 1.3rem;margin-bottom:1.2rem}
 .score-big .sb-num{font-size:2.4rem;font-weight:800;letter-spacing:-1.5px;line-height:1}
 .score-big .sb-max{font-size:1rem;color:var(--text-muted);font-weight:600}
@@ -204,16 +176,14 @@ tbody tr:last-child td{border-bottom:none}
 .score-big .sb-bar{height:10px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:.5rem 0}
 .score-big .sb-bar-fill{height:100%;border-radius:6px;transition:width .6s}
 .score-big .sb-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--text-muted);font-weight:600}
-
 .sb-section{margin-bottom:1.1rem}
-.sb-section h4{font-size:.92rem;font-weight:700;color:var(--text);margin-bottom:.6rem;display:flex;align-items:center;gap:.45rem}
+.sb-section h4{font-size:.92rem;font-weight:700;margin-bottom:.6rem}
 .sb-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem .75rem;border-radius:8px;font-size:.83rem}
 .sb-row:nth-child(odd){background:var(--bg-light)}
 .sb-row .sb-label{color:var(--text-secondary);font-weight:500}
-.sb-row .sb-val{font-weight:800;color:var(--text)}
+.sb-row .sb-val{font-weight:800}
 .sb-row.total{background:var(--primary);color:#fff;font-weight:700;margin-top:.4rem}
 .sb-row.total .sb-label,.sb-row.total .sb-val{color:#fff}
-
 .alert-block{padding:.8rem 1rem;border-radius:10px;margin-bottom:.6rem;font-size:.83rem;line-height:1.6;border-left:4px solid}
 .alert-block.elim{background:var(--danger-soft);border-color:var(--danger);color:#991b1b}
 .alert-block.fort{background:var(--success-soft);border-color:var(--success);color:#166534}
@@ -222,13 +192,10 @@ tbody tr:last-child td{border-bottom:none}
 .alert-block strong{display:block;margin-bottom:.3rem;font-size:.85rem}
 .alert-block ul{margin:.3rem 0 0 1.1rem;padding:0}
 .alert-block li{margin-bottom:.2rem}
-
 .form-group{margin-bottom:1rem}
 .form-group label{display:block;font-size:.72rem;font-weight:700;color:var(--text-secondary);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.4px}
 .form-group textarea{width:100%;min-height:90px;padding:.7rem;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.85rem;resize:vertical}
 .form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,58,92,.12)}
-
-/* ===== PROGRESS FLOATING ===== */
 .floating-progress{position:fixed;bottom:24px;right:24px;width:360px;background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:1.25rem;z-index:1500;display:none;border-left:4px solid var(--warning)}
 .floating-progress.active{display:block;animation:slideUp .3s ease-out}
 .floating-progress.completed{border-left-color:var(--success)}
@@ -240,23 +207,20 @@ tbody tr:last-child td{border-bottom:none}
 .progress-bar-fill{background:linear-gradient(90deg,#d97706,#f59e0b);height:100%;width:0%;transition:width .5s;border-radius:5px}
 .floating-progress.completed .progress-bar-fill{background:linear-gradient(90deg,#16a34a,#22c55e)}
 .fp-detail{font-size:.76rem;color:var(--text-muted);line-height:1.5}
-
-/* ===== TOAST ===== */
 .toast-container{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:.5rem;align-items:center}
 .toast{background:var(--bg-white);border:1px solid var(--border);border-left:4px solid var(--primary);padding:.8rem 1.2rem;border-radius:10px;box-shadow:var(--shadow-lg);min-width:280px;max-width:440px;animation:toastIn .3s ease-out;font-size:.86rem;font-weight:500}
 .toast.success{border-left-color:var(--success)}.toast.error{border-left-color:var(--danger)}.toast.info{border-left-color:var(--info)}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-@media (max-width:992px){.dash-layout{grid-template-columns:1fr}.sidebar{display:none}.dash-main{padding:1.25rem}.action-section{flex-direction:column;align-items:stretch}.export-controls{justify-content:flex-start;width:100%}.floating-progress{width:calc(100% - 2rem);left:1rem;right:1rem;bottom:1rem}}
+@media (max-width:992px){.dash-layout{grid-template-columns:1fr}.sidebar{display:none}.dash-main{padding:1.25rem}.action-section{flex-direction:column;align-items:stretch}.export-controls{justify-content:flex-start;width:100%}.floating-progress{width:calc(100% - 2rem);left:1rem;right:1rem}}
 @media (max-width:576px){.export-buttons{flex-direction:column;width:100%}.export-btn{width:100%}.td-actions{flex-direction:column}.td-actions .btn{width:100%}.stats-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <nav class="navbar">
-  <div class="brand"><div class="brand-icon">🏦</div><div class="brand-text"><span class="name">RecrutBank</span><span class="tag">Espace Recruteur</span></div></div>
+  <div class="brand"><div class="brand-icon">🏦</div><div class="brand-text"><div class="name">RecrutBank</div><div class="tag">Espace Recruteur</div></div></div>
   <div class="nav-links">
     <span class="nav-user"><span class="dot"></span><span id="nav-nom"></span></span>
-    <button class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25)" onclick="logout()">⎋ Déconnexion</button>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25)" onclick="logout()">Déconnexion</button>
   </div>
 </nav>
 
@@ -264,167 +228,176 @@ tbody tr:last-child td{border-bottom:none}
   <aside class="sidebar">
     <div class="sidebar-user"><div class="avatar" id="sidebar-avatar">R</div><div><div class="u-name" id="sidebar-nom">Recruteur</div><div class="u-role">Responsable RH</div></div></div>
     <nav>
-      <a href="#" id="nav-overview" class="active" onclick="showSection('overview',this);return false"><span class="icon">📊</span> Vue d'ensemble</a>
-      <a href="#" id="nav-candidats" onclick="showSection('candidats',this);return false"><span class="icon">👥</span> Candidats</a>
+      <a href="#" id="nav-overview" class="active" onclick="showSection('overview',this);return false">Vue d'ensemble</a>
+      <a href="#" id="nav-candidats" onclick="showSection('candidats',this);return false">Candidats</a>
     </nav>
     <div class="sidebar-foot">
-      <div>🧠 Moteur d'analyse IA</div>
+      <div>Moteur d'analyse IA</div>
       <span class="model-chip" id="sidebar-model">Chargement…</span>
-      <div style="margin-top:.6rem;font-size:.68rem">Analyse 100% automatisée · Nemotron 3 Ultra</div>
+      <div style="margin-top:.6rem;font-size:.68rem">Analyse automatisée des dossiers</div>
     </div>
   </aside>
 
   <main class="dash-main">
     <div id="section-overview">
-      <div class="page-header"><div><h1 class="dash-title">Vue d'ensemble</h1><p class="dash-subtitle">Synthèse des candidatures et indicateurs clés <span class="analysed-tag">🧠 Analyse automatique</span></p></div><button class="btn btn-primary btn-sm" onclick="refreshAll()">🔄 Actualiser</button></div>
+      <div class="page-header"><div><h1 class="dash-title">Vue d'ensemble</h1><p class="dash-subtitle">Synthèse des candidatures et indicateurs clés <span class="analysed-tag">Analyse automatique</span></p></div><button class="btn btn-primary btn-sm" onclick="refreshAll()">Actualiser</button></div>
 
-      <div id="context-banner" class="context-banner ok"><span class="cb-icon">✅</span><span class="cb-text">Tout est à jour — aucune analyse en attente.</span></div>
+      <div id="context-banner" class="context-banner ok"><span class="cb-text">Tout est à jour - aucune analyse en attente.</span></div>
 
       <div class="stats-grid">
-        <div class="stat-card" onclick="quickFilter('')"><div class="stat-top"><div class="stat-icon">👥</div></div><div class="stat-value" id="s-total">–</div><div class="stat-label">Candidatures</div><div class="stat-hint">Tous postes confondus</div></div>
-        <div class="stat-card amber" onclick="quickFilter('en_attente')"><div class="stat-top"><div class="stat-icon">⏳</div></div><div class="stat-value" id="s-attente">–</div><div class="stat-label">En attente</div><div class="stat-hint">À analyser</div></div>
-        <div class="stat-card green" onclick="quickFilter('retenu')"><div class="stat-top"><div class="stat-icon">✅</div></div><div class="stat-value" id="s-retenu">–</div><div class="stat-label">Retenus</div><div class="stat-hint">Entretien prioritaire</div></div>
-        <div class="stat-card purple" onclick="quickFilter('entretien')"><div class="stat-top"><div class="stat-icon">📅</div></div><div class="stat-value" id="s-entretien">–</div><div class="stat-label">Entretiens</div><div class="stat-hint">Vivier à évaluer</div></div>
-        <div class="stat-card red" onclick="quickFilter('rejete')"><div class="stat-top"><div class="stat-icon">❌</div></div><div class="stat-value" id="s-rejete">–</div><div class="stat-label">Rejetés</div><div class="stat-hint">Critères non atteints</div></div>
+        <div class="stat-card" onclick="quickFilter('')"><div class="stat-icon">👥</div><div class="stat-value" id="s-total">–</div><div class="stat-label">Candidatures</div><div class="stat-hint">Tous postes confondus</div></div>
+        <div class="stat-card amber" onclick="quickFilter('en_attente')"><div class="stat-icon">⌛</div><div class="stat-value" id="s-attente">–</div><div class="stat-label">En attente</div><div class="stat-hint">À analyser</div></div>
+        <div class="stat-card green" onclick="quickFilter('retenu')"><div class="stat-icon">✔</div><div class="stat-value" id="s-retenu">–</div><div class="stat-label">Retenus</div><div class="stat-hint">Entretien prioritaire</div></div>
+        <div class="stat-card purple" onclick="quickFilter('entretien')"><div class="stat-icon">🗓</div><div class="stat-value" id="s-entretien">–</div><div class="stat-label">Entretiens</div><div class="stat-hint">Vivier à évaluer</div></div>
+        <div class="stat-card red" onclick="quickFilter('rejete')"><div class="stat-icon">✖</div><div class="stat-value" id="s-rejete">–</div><div class="stat-label">Rejetés</div><div class="stat-hint">Critères non atteints</div></div>
       </div>
 
       <div class="chart-grid">
-        <div class="chart-box"><h4>🍩 Répartition par statut</h4>
+        <div class="chart-box"><h4>Répartition par statut</h4>
           <div class="donut-wrap"><svg viewBox="0 0 36 36" width="190" height="190">
             <circle cx="18" cy="18" r="15.915" fill="none" stroke="#eef2f7" stroke-width="3.6"/>
-            <circle id="arc-attente" cx="18" cy="18" r="15.915" fill="none" stroke="#d97706" stroke-width="3.6" stroke-dasharray="0 100" stroke-dashoffset="25"/>
-            <circle id="arc-retenu" cx="18" cy="18" r="15.915" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-dasharray="0 100" stroke-dashoffset="25"/>
-            <circle id="arc-entretien" cx="18" cy="18" r="15.915" fill="none" stroke="#2563eb" stroke-width="3.6" stroke-dasharray="0 100" stroke-dashoffset="25"/>
-            <circle id="arc-rejete" cx="18" cy="18" r="15.915" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-dasharray="0 100" stroke-dashoffset="25"/>
+            <circle id="arc-attente" cx="18" cy="18" r="15.915" fill="none" stroke="#d97706" stroke-width="3.6" stroke-dasharray="0 100" stroke-dashoffset="0"/>
+            <circle id="arc-retenu" cx="18" cy="18" r="15.915" fill="none" stroke="#16a34a" stroke-width="3.6" stroke-dasharray="0 100" stroke-dashoffset="0"/>
+            <circle id="arc-entretien" cx="18" cy="18" r="15.915" fill="none" stroke="#2563eb" stroke-width="3.6" stroke-dasharray="0 100" stroke-dashoffset="0"/>
+            <circle id="arc-rejete" cx="18" cy="18" r="15.915" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-dasharray="0 100" stroke-dashoffset="0"/>
           </svg><div class="donut-center"><span class="dn" id="donut-total">0</span><span class="dl">total</span></div></div>
           <div class="chart-legend" id="donut-legend"></div>
         </div>
-        <div class="chart-box"><h4>📈 Candidatures par poste</h4><div class="bar-chart" id="bar-chart"><div class="empty-state"><p>Chargement…</p></div></div></div>
+        <div class="chart-box"><h4>Candidatures par poste</h4><div class="bar-chart" id="bar-chart"><div class="empty-state"><p>Chargement…</p></div></div></div>
       </div>
 
       <div class="action-section export">
-        <div class="as-head"><span class="as-icon">📤</span><div><h3>Exporter les rapports</h3><p class="as-sub">Téléchargez les données filtrées au format de votre choix</p></div></div>
+        <div><h3>Exporter les rapports</h3><p class="as-sub">Téléchargez les données filtrées au format de votre choix</p></div>
         <div class="export-controls">
           <select id="export-poste-select" class="form-control" style="max-width:200px"><option value="">Tous les postes</option></select>
           <select id="export-statut-select" class="form-control" style="max-width:150px"><option value="">Tous statuts</option><option value="en_attente">En attente</option><option value="retenu">Retenu</option><option value="entretien">Entretien</option><option value="rejete">Rejeté</option></select>
           <input type="date" id="export-date-start" class="form-control" style="max-width:140px"><input type="date" id="export-date-end" class="form-control" style="max-width:140px">
-          <input type="number" id="export-min-score" class="form-control" style="max-width:90px" placeholder="Score ≥">
+          <input type="number" id="export-min-score" class="form-control" style="max-width:90px" placeholder="Score min">
           <div class="export-buttons">
-            <button class="export-btn solid" onclick="exportReport('excel')">📊 Excel</button>
-            <button class="export-btn solid" onclick="exportReport('csv')">📄 CSV</button>
-            <button class="export-btn solid" onclick="exportReport('pdf')">📕 PDF</button>
-            <button class="export-btn solid" onclick="exportReport('word')">📝 Word</button>
+            <button class="export-btn solid" onclick="exportReport('excel')">Excel</button>
+            <button class="export-btn solid" onclick="exportReport('csv')">CSV</button>
+            <button class="export-btn solid" onclick="exportReport('pdf')">PDF</button>
+            <button class="export-btn solid" onclick="exportReport('word')">Word</button>
           </div>
         </div>
       </div>
 
       <div class="action-section dossier">
-        <div class="as-head"><span class="as-icon">📁</span><div><h3>Dossiers candidats</h3><p class="as-sub">Téléchargez les pièces jointes (CV, lettres, certificats) en ZIP</p></div></div>
+        <div><h3>Dossiers candidats</h3><p class="as-sub">Téléchargez les pièces jointes (CV, lettres, certificats) en ZIP</p></div>
         <div class="export-controls">
           <select id="dossier-poste-select" class="form-control" style="max-width:200px"><option value="">Tous les postes</option></select>
           <input type="date" id="dossier-date-start" class="form-control" style="max-width:140px"><input type="date" id="dossier-date-end" class="form-control" style="max-width:140px">
-          <button class="export-btn solid" style="color:#059669" onclick="downloadAllDossiers()">📦 Télécharger ZIP</button>
+          <button class="export-btn solid" style="color:#059669" onclick="downloadAllDossiers()">Télécharger ZIP</button>
         </div>
       </div>
 
       <div class="action-section reanalyze">
-        <div class="as-head"><span class="as-icon">🔄</span><div><h3>Réanalyse des postes actifs</h3><p class="as-sub" id="reanalyze-info-text">Relance l'analyse automatique uniquement pour les postes ouverts</p></div></div>
+        <div><h3>Réanalyse des postes actifs</h3><p class="as-sub" id="reanalyze-info-text">Relance l'analyse automatique uniquement pour les postes ouverts</p></div>
         <div class="export-controls">
           <select id="reanalyze-poste-select" class="form-control" style="max-width:230px"><option value="">Tous les postes actifs</option></select>
-          <button class="export-btn solid" style="color:#d97706" onclick="triggerManualReanalyze()">🚀 Lancer la réanalyse</button>
+          <button class="export-btn solid" style="color:#d97706" onclick="triggerManualReanalyze()">Lancer la réanalyse</button>
           <span id="reanalyze-status" class="export-btn solid" style="display:none;color:#d97706"></span>
         </div>
       </div>
 
       <div class="card" style="margin-top:1.4rem">
-        <div class="card-header"><h3 class="card-title">🗂️ Dernières candidatures <span class="analysed-tag">🧠 Auto</span></h3><button class="btn btn-ghost btn-sm" onclick="showSection('candidats',document.getElementById('nav-candidats'))">Voir tout →</button></div>
-        <div id="recent-table"><div class="empty-state"><div class="empty-icon">⏳</div><p>Chargement…</p></div></div>
+        <div class="card-header"><h3 class="card-title">Dernières candidatures <span class="analysed-tag">Auto</span></h3><button class="btn btn-ghost btn-sm" onclick="showSection('candidats',document.getElementById('nav-candidats'))">Voir tout →</button></div>
+        <div id="recent-table"><div class="empty-state"><p>Chargement…</p></div></div>
       </div>
     </div>
 
     <div id="section-candidats" style="display:none">
-      <div class="page-header"><div><h1 class="dash-title">Gestion des Candidats</h1><p class="dash-subtitle">Consultez, évaluez et gérez les dossiers <span class="analysed-tag">🧠 Analyse automatique</span></p></div></div>
+      <div class="page-header"><div><h1 class="dash-title">Gestion des Candidats</h1><p class="dash-subtitle">Consultez, évaluez et gérez les dossiers <span class="analysed-tag">Analyse automatique</span></p></div></div>
       <div class="card">
         <div class="filter-bar">
-          <input class="form-control" id="f-search" placeholder="🔍 Rechercher nom, email, dossier…" oninput="applyFiltersDebounced()" style="min-width:220px">
+          <input class="form-control" id="f-search" placeholder="Rechercher nom, email, dossier…" oninput="applyFiltersDebounced()" style="min-width:220px">
           <select class="form-control" id="f-poste" onchange="applyFilters()"><option value="">Tous les postes</option></select>
           <select class="form-control" id="f-statut" onchange="applyFilters()"><option value="">Tous statuts</option><option value="en_attente">En attente</option><option value="retenu">Retenu</option><option value="entretien">Entretien</option><option value="rejete">Rejeté</option></select>
           <input class="form-control" id="f-date-start" type="date" onchange="applyFilters()" style="max-width:145px">
           <input class="form-control" id="f-date-end" type="date" onchange="applyFilters()" style="max-width:145px">
-          <input class="form-control" id="f-min-score" type="number" placeholder="Score ≥" onchange="applyFilters()" style="max-width:90px">
-          <button class="btn btn-primary btn-sm" onclick="fetchCandidats()">🔄 Actualiser</button>
+          <input class="form-control" id="f-min-score" type="number" placeholder="Score min" onchange="applyFilters()" style="max-width:90px">
+          <button class="btn btn-primary btn-sm" onclick="fetchCandidats()">Actualiser</button>
         </div>
         <div class="chips-bar" id="chips-bar"></div>
         <div class="table-wrap"><table><thead><tr>
-          <th>Candidat</th><th>Poste visé</th><th>Date</th><th>Statut</th><th>Score / Décision</th><th>Synthèse IA</th><th>Actions</th>
+          <th>Candidat</th><th>Poste visé</th><th>Date</th><th>Statut</th><th>Score / Décision</th><th>Synthèse</th><th>Actions</th>
         </tr></thead><tbody id="candidats-tbody"><tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-muted)">Chargement…</td></tr></tbody></table></div>
+        <div class="pagination-bar" id="pagination-bar" style="display:none">
+          <div class="page-info" id="page-info"></div>
+          <div class="page-controls">
+            <label>Par page
+              <select id="page-size" onchange="changePageSize(this.value)"><option value="10">10</option><option value="15">15</option><option value="20" selected>20</option><option value="50">50</option><option value="100">100</option></select>
+            </label>
+            <button class="page-btn" id="btn-prev" onclick="prevPage()">Précédent</button>
+            <span class="page-current" id="page-current">Page 1</span>
+            <button class="page-btn" id="btn-next" onclick="nextPage()">Suivant</button>
+          </div>
+        </div>
       </div>
     </div>
   </main>
 </div>
 
-<!-- MODAL CANDIDAT -->
 <div class="modal-overlay" id="modal-candidat"><div class="modal">
   <div class="modal-header"><h3 id="modal-title">Dossier</h3><button class="modal-close" onclick="closeModal()">×</button></div>
   <div class="modal-body">
     <div class="info-grid" id="modal-infos"></div>
     <div class="fichiers-row" id="modal-fichiers"></div>
-    <div class="decision-hero" id="decision-hero"><div class="dh-top">🧠 Décision automatique</div><div class="dh-text" id="modal-decision-text"></div><div class="dh-motif" id="modal-decision-motif"></div></div>
+    <div class="decision-hero" id="decision-hero"><div class="dh-top">Décision automatique</div><div class="dh-text" id="modal-decision-text"></div><div class="dh-motif" id="modal-decision-motif"></div></div>
     <div class="score-big" id="score-big"></div>
-    <div class="sb-section"><h4>📊 Détail des critères</h4><div id="analyse-content"></div></div>
-    <div class="sb-section"><h4>📝 Motifs détaillés</h4><div id="motifs-content"></div></div>
+    <div class="sb-section"><h4>Détail des critères</h4><div id="analyse-content"></div></div>
+    <div class="sb-section"><h4>Motifs détaillés</h4><div id="motifs-content"></div></div>
     <div class="form-group"><label>Notes internes</label><textarea id="modal-note" placeholder="Observations, points forts, réserves…"></textarea></div>
   </div>
   <div class="modal-footer">
-    <button class="btn btn-success btn-sm" onclick="updateStatut('retenu')">✅ Retenir</button>
-    <button class="btn btn-warning btn-sm" onclick="updateStatut('entretien')">📅 Entretien</button>
-    <button class="btn btn-danger btn-sm" onclick="updateStatut('rejete')">❌ Rejeter</button>
-    <button class="btn btn-info btn-sm" onclick="openEmailModal()">✉️ Email</button>
-    <button class="btn btn-outline btn-sm" onclick="reanalyzeOne()">🔄 Réanalyser</button>
+    <button class="btn btn-success btn-sm" onclick="updateStatut('retenu')">Retenir</button>
+    <button class="btn btn-warning btn-sm" onclick="updateStatut('entretien')">Entretien</button>
+    <button class="btn btn-danger btn-sm" onclick="updateStatut('rejete')">Rejeter</button>
+    <button class="btn btn-info btn-sm" onclick="openEmailModal()">Email</button>
+    <button class="btn btn-outline btn-sm" onclick="reanalyzeOne()">Réanalyser</button>
     <button class="btn btn-ghost btn-sm" onclick="closeModal()">Fermer</button>
   </div>
 </div></div>
 
-<!-- MODAL EMAIL -->
 <div class="modal-overlay" id="modal-email"><div class="modal" style="max-width:620px">
-  <div class="modal-header"><h3>✉️ Préparer l'Email</h3><button class="modal-close" onclick="document.getElementById('modal-email').classList.remove('open')">×</button></div>
+  <div class="modal-header"><h3>Préparer l'Email</h3><button class="modal-close" onclick="document.getElementById('modal-email').classList.remove('open')">×</button></div>
   <div class="modal-body">
-    <div class="form-group"><label>Type de message</label><select class="form-control" id="email-type" onchange="buildEmail()" style="width:100%"><optgroup label="Poste MRC (/14 · seuils 11/9)"><option value="🥇 Entretien prioritaire">Entretien prioritaire (11-14/14)</option><option value="🥈 Potentiel">Vivier de réserve (9-10/14)</option><option value="❌ Rejet">Rejet (&lt;9/14)</option></optgroup><optgroup label="Postes classiques (/14)"><option value="🥇 Entretien prioritaire">Entretien prioritaire (11-14/14)</option><option value="🥈 Potentiel">Potentiel à évaluer (7-10/14)</option><option value="❌ Rejet">Rejet (&lt;7/14)</option></optgroup><optgroup label="Autres"><option value="retenu">Candidature retenue</option><option value="entretien">Convocation entretien</option><option value="rejete">Email de refus</option></optgroup></select></div>
+    <div class="form-group"><label>Type de message</label><select class="form-control" id="email-type" onchange="buildEmail()" style="width:100%"><optgroup label="Poste MRC (seuils 11/9)"><option value="prioritaire">Entretien prioritaire (11-14)</option><option value="vivier">Vivier de réserve (9-10)</option><option value="refus">Refus</option></optgroup><optgroup label="Postes classiques"><option value="prioritaire">Entretien prioritaire</option><option value="vivier">Potentiel à évaluer</option><option value="refus">Refus</option></optgroup></select></div>
     <div class="alert-block info"><strong>Destinataire</strong><div id="ep-to"></div></div>
     <div class="form-group"><label>Objet</label><input class="form-control" id="ep-subject" style="width:100%"></div>
     <div class="form-group"><label>Corps</label><textarea id="ep-body" style="min-height:200px;width:100%;padding:.7rem;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.85rem;resize:vertical"></textarea></div>
   </div>
-  <div class="modal-footer"><button class="btn btn-primary btn-sm" onclick="copyEmail()">📋 Copier</button><button class="btn btn-info btn-sm" onclick="openMailClient()">📧 Ouvrir dans Mail</button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-email').classList.remove('open')">Fermer</button></div>
+  <div class="modal-footer"><button class="btn btn-primary btn-sm" onclick="copyEmail()">Copier</button><button class="btn btn-info btn-sm" onclick="openMailClient()">Ouvrir dans Mail</button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-email').classList.remove('open')">Fermer</button></div>
 </div></div>
 
-<div id="floating-progress" class="floating-progress"><div class="fp-head"><span><span class="spin">🔄</span> <span id="floating-progress-title">Réanalyse…</span></span><span id="floating-progress-count">0/0</span></div><div class="progress-bar-bg"><div id="floating-progress-bar" class="progress-bar-fill"></div></div><div id="floating-progress-detail" class="fp-detail">Préparation…</div></div>
+<div id="floating-progress" class="floating-progress"><div class="fp-head"><span><span class="spin">⟳</span> <span id="floating-progress-title">Réanalyse…</span></span><span id="floating-progress-count">0/0</span></div><div class="progress-bar-bg"><div id="floating-progress-bar" class="progress-bar-fill"></div></div><div id="floating-progress-detail" class="fp-detail">Préparation…</div></div>
 <div class="toast-container" id="toast-container"></div>
 
 <script>
 var API=window.location.hostname==="localhost"?"http://localhost:5000/api":"https://backend1-fiq5.onrender.com/api";
 var jwtToken=localStorage.getItem('rh_token');
 var allCandidats=[],currentC=null,reanalyzePollingInterval=null,postesActifs=[],zipJobId=null,zipPollingInterval=null,filterTimeout=null;
+var filteredData=[],currentPage=1,pageSize=20;
 
-var POSTES_CONFIG = {
-    "Chef de Division MRC (Multinationale et Regionale Corporate)": { max: 14, prioritaire: 11, potentiel: 9 },
-    "Chef de Division Local Corporate": { max: 14, prioritaire: 11, potentiel: 7 },
-    "Data Analyst Finance": { max: 14, prioritaire: 11, potentiel: 7 },
-    "Responsable Administration de Credit": { max: 11, prioritaire: 10, potentiel: 7 },
-    "Charge(e) d'Administration de Credit": { max: 9, prioritaire: 8, potentiel: 6 },
-    "Analyste Credit CCB": { max: 10, prioritaire: 8, potentiel: 6 },
-    "Archiviste (Administration Credit)": { max: 7, prioritaire: 6, potentiel: 4 },
-    "Senior Finance Officer": { max: 9, prioritaire: 8, potentiel: 6 },
-    "Market Risk Officer": { max: 8, prioritaire: 7, potentiel: 5 },
-    "IT Reseau & Infrastructure": { max: 9, prioritaire: 8, potentiel: 6 },
-    "Auditeur interne": { max: 9, prioritaire: 8, potentiel: 6 },
-    "Chef service controle des engagements": { max: 13, prioritaire: 10, potentiel: 7 },
-    "Chef service IT (maintenance/support)": { max: 10, prioritaire: 8, potentiel: 6 },
-    "Chef service finance": { max: 10, prioritaire: 8, potentiel: 6 },
-    "Chef service risques de marche": { max: 10, prioritaire: 8, potentiel: 6 },
-    "Chef service reporting reglementaire": { max: 10, prioritaire: 8, potentiel: 6 },
-    "Chef de Section Compensation": { max: 10, prioritaire: 8, potentiel: 6 }
+var POSTES_CONFIG={
+  "Chef de Division MRC (Multinationale et Regionale Corporate)":{max:14,prioritaire:11,potentiel:9},
+  "Chef de Division Local Corporate":{max:14,prioritaire:11,potentiel:7},
+  "Data Analyst Finance":{max:14,prioritaire:11,potentiel:7},
+  "Responsable Administration de Credit":{max:11,prioritaire:10,potentiel:7},
+  "Charge(e) d'Administration de Credit":{max:9,prioritaire:8,potentiel:6},
+  "Analyste Credit CCB":{max:10,prioritaire:8,potentiel:6},
+  "Archiviste (Administration Credit)":{max:7,prioritaire:6,potentiel:4},
+  "Senior Finance Officer":{max:9,prioritaire:8,potentiel:6},
+  "Market Risk Officer":{max:8,prioritaire:7,potentiel:5},
+  "IT Reseau & Infrastructure":{max:9,prioritaire:8,potentiel:6},
+  "Auditeur interne":{max:9,prioritaire:8,potentiel:6},
+  "Chef service controle des engagements":{max:13,prioritaire:10,potentiel:7},
+  "Chef service IT (maintenance/support)":{max:10,prioritaire:8,potentiel:6},
+  "Chef service finance":{max:10,prioritaire:8,potentiel:6},
+  "Chef service risques de marche":{max:10,prioritaire:8,potentiel:6},
+  "Chef service reporting reglementaire":{max:10,prioritaire:8,potentiel:6},
+  "Chef de Section Compensation":{max:10,prioritaire:8,potentiel:6}
 };
-
 var SHORT_POSTE={
   "Chef de Division MRC (Multinationale et Regionale Corporate)":"Chef de Division MRC",
   "Chef de Division Local Corporate":"Chef de Division Local",
@@ -451,113 +424,196 @@ document.getElementById('sidebar-avatar').textContent=nomRH.charAt(0).toUpperCas
 function logout(){localStorage.clear();window.location.href='login.html';}
 function authH(){return{'Authorization':'Bearer '+jwtToken,'Content-Type':'application/json'};}
 
-function showToast(m,t){var c=document.getElementById('toast-container');if(!c)return;var ic={success:'✅',error:'❌',info:'ℹ️',warning:'⚠️'};var el=document.createElement('div');el.className='toast '+(t||'info');el.innerHTML=(ic[t]||'ℹ️')+' '+m;c.appendChild(el);setTimeout(function(){el.remove();},3800);}
+function showToast(m,t){var c=document.getElementById('toast-container');if(!c)return;var el=document.createElement('div');el.className='toast '+(t||'info');el.textContent=m;c.appendChild(el);setTimeout(function(){el.remove();},3800);}
 function parseJSONField(r){if(!r)return null;try{return typeof r==='string'?JSON.parse(r):r;}catch(e){return null;}}
-function fmtDate(iso){if(!iso)return '–';try{return new Date(iso).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});}catch{return '–';}}
-function fmtDateRel(iso){if(!iso)return '–';try{var d=new Date(iso),now=new Date(),diff=(now-d)/1000;if(diff<60)return 'à l\'instant';if(diff<3600)return 'il y a '+Math.floor(diff/60)+' min';if(diff<86400)return 'il y a '+Math.floor(diff/3600)+' h';if(diff<604800)return 'il y a '+Math.floor(diff/86400)+' j';return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});}catch{return '–';}}
+function fmtDate(iso){if(!iso)return '-';try{return new Date(iso).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});}catch{return '-';}}
+function fmtDateRel(iso){if(!iso)return '-';try{var d=new Date(iso),diff=(new Date()-d)/1000;if(diff<60)return "à l'instant";if(diff<3600)return 'il y a '+Math.floor(diff/60)+' min';if(diff<86400)return 'il y a '+Math.floor(diff/3600)+' h';if(diff<604800)return 'il y a '+Math.floor(diff/86400)+' j';return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});}catch{return '-';}}
 function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function getScoreMax(p){return (POSTES_CONFIG[p]||{max:10}).max;}
 function getSeuils(p){return POSTES_CONFIG[p]||{max:10,prioritaire:8,potentiel:6};}
-function getDecision(s,flags,p){var v=parseInt(s)||0;if(flags&&flags.length>0)return "Rejet — critère(s) éliminatoire(s)";var se=getSeuils(p);if(v>=se.prioritaire)return "Entretien prioritaire";if(v>=se.potentiel)return "Potentiel à évaluer";return "Rejet";}
+function getDecision(s,flags,p){var v=parseInt(s)||0;if(flags&&flags.length>0)return "Rejet : critère(s) éliminatoire(s)";var se=getSeuils(p);if(v>=se.prioritaire)return "Entretien prioritaire";if(v>=se.potentiel)return "Potentiel à évaluer";return "Rejet";}
 function getDisplayStatus(c){var st=c.statut;if(st==='retenu')return 'retenu';if(st==='entretien')return 'entretien';if(st==='rejete')return 'rejete';var f=c.flags_eliminatoires_parsed||[];if(f.length>0)return 'rejete';var v=parseInt(c.score)||0,se=getSeuils(c.poste);if(v>=se.prioritaire)return 'retenu';if(v>=se.potentiel)return 'entretien';return 'rejete';}
+function badgePill(s){var cls={en_attente:'badge-pending',retenu:'badge-retained',rejete:'badge-rejected',entretien:'badge-interview'};var lbl={en_attente:'En attente',retenu:'Retenu',rejete:'Rejeté',entretien:'Entretien'};return '<span class="badge '+(cls[s]||'badge-pending')+'">'+(lbl[s]||s)+'</span>';}
+function scoreBarHTML(score,max){var pct=Math.round(score/max*100);var cls=pct>=75?'hi':pct>=50?'mid':'lo';return '<div class="score-wrap"><div class="score-line"><span class="score-num">'+score+'<small>/'+max+'</small></span></div><div class="score-bar"><div class="score-bar-fill '+cls+'" style="width:'+pct+'%"></div></div></div>';}
 
-function badgePill(s){var cls={en_attente:'badge-pending',retenu:'badge-retained',rejete:'badge-rejected',entretien:'badge-interview'};var lbl={en_attente:'⏳ En attente',retenu:'✅ Retenu',rejete:'❌ Rejeté',entretien:'📅 Entretien'};return '<span class="badge '+(cls[s]||'badge-pending')+'">'+(lbl[s]||s)+'</span>';}
+/* ===== DONUT CORRIGÉ : offset négatif pour empiler les segments ===== */
+function renderDonut(d){
+  var total=d.total||1;
+  var segs=[{id:'arc-attente',val:d.en_attente},{id:'arc-retenu',val:d.retenu},{id:'arc-entretien',val:d.entretien},{id:'arc-rejete',val:d.rejete}];
+  var cumul=0;
+  for(var i=0;i<segs.length;i++){
+    var s=segs[i],pct=(s.val/total)*100,el=document.getElementById(s.id);
+    el.setAttribute('stroke-dasharray',pct+' '+(100-pct));
+    el.setAttribute('stroke-dashoffset',String(-cumul));
+    cumul+=pct;
+  }
+  var leg=[{c:'#d97706',l:'En attente',v:d.en_attente,k:'en_attente'},{c:'#16a34a',l:'Retenu',v:d.retenu,k:'retenu'},{c:'#2563eb',l:'Entretien',v:d.entretien,k:'entretien'},{c:'#dc2626',l:'Rejeté',v:d.rejete,k:'rejete'}];
+  var h='';for(var j=0;j<leg.length;j++)h+='<span onclick="quickFilter(\''+leg[j].k+'\')"><span class="legend-dot" style="background:'+leg[j].c+'"></span>'+leg[j].l+' <span class="legend-val">'+leg[j].v+'</span></span>';
+  document.getElementById('donut-legend').innerHTML=h;
+}
 
-function scoreBarHTML(score,max){var pct=Math.round((score/max)*100);var cls=pct>=75?'hi':pct>=50?'mid':'lo';return '<div class="score-wrap"><div class="score-line"><span class="score-num">'+score+'<small>/'+max+'</small></span></div><div class="score-bar"><div class="score-bar-fill '+cls+'" style="width:'+pct+'%"></div></div></div>';}
-
-function renderMotifs(c){var f=c.flags_eliminatoires_parsed||[],d=c.analyse_details_parsed||{},sb=c.score_breakdown_parsed||{},v=parseInt(c.score)||0,se=getSeuils(c.poste),max=se.max;var pf=d.points_forts||sb.points_forts||[],pv=d.points_vigilance||sb.points_vigilance||[],syn=d.synthese_recruteur||'';var html='';
-  if(f.length>0){html+='<div class="alert-block elim"><strong>🚫 Critères éliminatoires non satisfaits</strong><ul>';for(var i=0;i<f.length;i++)html+='<li>'+escHtml(f[i])+'</li>';html+='</ul><div style="margin-top:.4rem">📊 Score conservé : <b>'+v+'/'+max+'</b> — rejet automatique.</div></div>';}
-  else if(syn){html+='<div class="alert-block info"><strong>📝 Synthèse de l\'IA</strong>'+escHtml(syn)+'</div>';}
-  if(pf.length){html+='<div class="alert-block fort"><strong>⭐ Points forts</strong><ul>';for(var j=0;j<pf.length;j++)html+='<li>'+escHtml(pf[j])+'</li>';html+='</ul></div>';}
-  if(pv.length){html+='<div class="alert-block vigil"><strong>⚠️ Points de vigilance</strong><ul>';for(var k=0;k<pv.length;k++)html+='<li>'+escHtml(pv[k])+'</li>';html+='</ul></div>';}
+function renderMotifs(c){var f=c.flags_eliminatoires_parsed||[],d=c.analyse_details_parsed||{},sb=c.score_breakdown_parsed||{},v=parseInt(c.score)||0,se=getSeuils(c.poste),max=se.max;
+  var pf=d.points_forts||sb.points_forts||[],pv=d.points_vigilance||sb.points_vigilance||[],syn=d.synthese_recruteur||'';var html='';
+  if(f.length>0){html+='<div class="alert-block elim"><strong>Critères éliminatoires non satisfaits</strong><ul>';for(var i=0;i<f.length;i++)html+='<li>'+escHtml(f[i])+'</li>';html+='</ul><div style="margin-top:.4rem">Score conservé : <b>'+v+'/'+max+'</b> - rejet automatique.</div></div>';}
+  else if(syn){html+='<div class="alert-block info"><strong>Synthèse de l\'IA</strong>'+escHtml(syn)+'</div>';}
+  if(pf.length){html+='<div class="alert-block fort"><strong>Points forts</strong><ul>';for(var j=0;j<pf.length;j++)html+='<li>'+escHtml(pf[j])+'</li>';html+='</ul></div>';}
+  if(pv.length){html+='<div class="alert-block vigil"><strong>Points de vigilance</strong><ul>';for(var k=0;k<pv.length;k++)html+='<li>'+escHtml(pv[k])+'</li>';html+='</ul></div>';}
   if(!html)html='<div class="alert-block info">Analyse en cours ou non disponible.</div>';
   document.getElementById('motifs-content').innerHTML=html;}
 
-function renderAnalyseResume(c){var sb=c.score_breakdown_parsed||{},d=c.analyse_details_parsed||{};var sous=sb.sous_scores||d.sous_scores||{};var keys=Object.keys(sous);if(!keys.length){document.getElementById('analyse-content').innerHTML='<p style="color:var(--text-muted);font-style:italic">Aucun détail disponible.</p>';return;}
-  var html='';for(var i=0;i<keys.length;i++){var k=keys[i];var val=parseInt(sous[k])||0;html+='<div class="sb-row"><span class="sb-label">'+escHtml(k.replace(/_/g,' '))+'</span><span class="sb-val">'+val+'</span></div>';}
-  var total=parseInt(c.score)||0,max=getScoreMax(c.poste);html+='<div class="sb-row total"><span class="sb-label">Score total</span><span class="sb-val">'+total+' / '+max+'</span></div>';
-  if(sb.model_used)html+='<div class="model-tag" style="margin-top:.6rem">🧠 Modèle : '+escHtml(sb.model_used)+'</div>';
+function renderAnalyseResume(c){var sb=c.score_breakdown_parsed||{},d=c.analyse_details_parsed||{};var sous=sb.sous_scores||d.sous_scores||{};var keys=Object.keys(sous);
+  if(!keys.length){document.getElementById('analyse-content').innerHTML='<p style="color:var(--text-muted);font-style:italic">Aucun détail disponible.</p>';return;}
+  var html='';for(var i=0;i<keys.length;i++){var k=keys[i];html+='<div class="sb-row"><span class="sb-label">'+escHtml(k.replace(/_/g,' '))+'</span><span class="sb-val">'+(parseInt(sous[k])||0)+'</span></div>';}
+  var total=parseInt(c.score)||0,max=getScoreMax(c.poste);
+  html+='<div class="sb-row total"><span class="sb-label">Score total</span><span class="sb-val">'+total+' / '+max+'</span></div>';
+  if(sb.model_used)html+='<div class="model-tag">Modèle utilisé : '+escHtml(sb.model_used)+'</div>';
   document.getElementById('analyse-content').innerHTML=html;}
 
-function renderScoreBig(c){var total=parseInt(c.score)||0,max=getScoreMax(c.poste);var pct=Math.round(total/max*100);var cls=pct>=75?'hi':pct>=50?'mid':'lo';var col=pct>=75?'var(--success)':pct>=50?'var(--warning)':'var(--danger)';var se=getSeuils(c.poste);
+function renderScoreBig(c){var total=parseInt(c.score)||0,max=getScoreMax(c.poste),pct=Math.round(total/max*100);var cls=pct>=75?'hi':pct>=50?'mid':'lo';var col=pct>=75?'var(--success)':pct>=50?'var(--warning)':'var(--danger)';var se=getSeuils(c.poste);
   document.getElementById('score-big').innerHTML='<div><div class="sb-num" style="color:'+col+'">'+total+'</div><div class="sb-max">/ '+max+'</div></div><div class="sb-meta"><div style="font-size:.78rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px">Score global</div><div class="sb-bar"><div class="sb-bar-fill '+cls+'" style="width:'+pct+'%"></div></div><div class="sb-labels"><span>Rejet &lt;'+se.potentiel+'</span><span>Potentiel '+se.potentiel+'</span><span>Prioritaire ≥'+se.prioritaire+'</span></div></div>';}
 
-async function fetchStats(){try{var res=await fetch(API+'/recruteur/stats',{headers:authH()});if(res.status===401){logout();return;}if(!res.ok)return;var all=await fetch(API+'/recruteur/candidats',{headers:authH()});if(all.ok){var data=await all.json();var total=data.length;var r=0,e=0,j=0,p=0;for(var i=0;i<data.length;i++){var s=getDisplayStatus(data[i]);if(s==='retenu')r++;else if(s==='entretien')e++;else if(s==='rejete')j++;else p++;}
-    document.getElementById('s-total').textContent=total;document.getElementById('s-attente').textContent=p;document.getElementById('s-retenu').textContent=r;document.getElementById('s-rejete').textContent=j;document.getElementById('s-entretien').textContent=e;document.getElementById('donut-total').textContent=total;
-    renderDonut({total:total,en_attente:p,retenu:r,entretien:e,rejete:j});renderChips({total:total,en_attente:p,retenu:r,entretien:e,rejete:j});
-    var cb=document.getElementById('context-banner');if(p>0){cb.className='context-banner warn';cb.innerHTML='<span class="cb-icon">⏳</span><span class="cb-text"><strong>'+p+' dossier(s)</strong> en attente d\'analyse — lancez une réanalyse si besoin.</span>';}else{cb.className='context-banner ok';cb.innerHTML='<span class="cb-icon">✅</span><span class="cb-text">Tout est à jour — <strong>'+total+' dossiers</strong> analysés.</span>';}}
-    renderBarChart((await res.json()).by_poste||[]);}catch(e){console.error('fetchStats:',e);}}
+async function fetchStats(){try{var res=await fetch(API+'/recruteur/stats',{headers:authH()});if(res.status===401){logout();return;}if(!res.ok)return;var all=await fetch(API+'/recruteur/candidats',{headers:authH()});if(all.ok){var data=await all.json(),total=data.length,r=0,e=0,j=0,p=0;
+  for(var i=0;i<data.length;i++){var s=getDisplayStatus(data[i]);if(s==='retenu')r++;else if(s==='entretien')e++;else if(s==='rejete')j++;else p++;}
+  document.getElementById('s-total').textContent=total;document.getElementById('s-attente').textContent=p;document.getElementById('s-retenu').textContent=r;document.getElementById('s-rejete').textContent=j;document.getElementById('s-entretien').textContent=e;document.getElementById('donut-total').textContent=total;
+  renderDonut({total:total,en_attente:p,retenu:r,entretien:e,rejete:j});renderChips({total:total,en_attente:p,retenu:r,entretien:e,rejete:j});
+  var cb=document.getElementById('context-banner');if(p>0){cb.className='context-banner warn';cb.innerHTML='<span class="cb-text"><strong>'+p+' dossier(s)</strong> en attente d\'analyse - lancez une réanalyse si besoin.</span>';}else{cb.className='context-banner ok';cb.innerHTML='<span class="cb-text">Tout est à jour - <strong>'+total+' dossiers</strong> analysés.</span>';}}
+  renderBarChart((await res.json()).by_poste||[]);}catch(e){console.error('fetchStats:',e);}}
 
-function renderDonut(d){var total=d.total||1;var segs=[{id:'arc-attente',val:d.en_attente},{id:'arc-retenu',val:d.retenu},{id:'arc-entretien',val:d.entretien},{id:'arc-rejete',val:d.rejete}];var cumul=25;for(var i=0;i<segs.length;i++){var s=segs[i];var pct=(s.val/total)*100;var el=document.getElementById(s.id);el.setAttribute('stroke-dasharray',pct+' '+(100-pct));el.setAttribute('stroke-dashoffset',String(cumul));cumul+=pct;}
-  var leg=[{c:'#d97706',l:'En attente',v:d.en_attente,k:'en_attente'},{c:'#16a34a',l:'Retenu',v:d.retenu,k:'retenu'},{c:'#2563eb',l:'Entretien',v:d.entretien,k:'entretien'},{c:'#dc2626',l:'Rejeté',v:d.rejete,k:'rejete'}];
-  var h='';for(var j=0;j<leg.length;j++)h+='<span onclick="quickFilter(\''+leg[j].k+'\')"><span class="legend-dot" style="background:'+leg[j].c+'"></span>'+leg[j].l+' <span class="legend-val">'+leg[j].v+'</span></span>';
-  document.getElementById('donut-legend').innerHTML=h;}
-
-function renderChips(st){var c=[{k:'',l:'Tous',v:st.total},{k:'retenu',l:'✅ Retenus',v:st.retenu},{k:'entretien',l:'📅 Entretiens',v:st.entretien},{k:'en_attente',l:'⏳ En attente',v:st.en_attente},{k:'rejete',l:'❌ Rejetés',v:st.rejete}];var cur=document.getElementById('f-statut').value;var h='';for(var i=0;i<c.length;i++)h+='<span class="chip'+(c[i].k===cur?' active':'')+'" onclick="quickFilter(\''+c[i].k+'\')">'+c[i].l+' <span class="chip-count">'+c[i].v+'</span></span>';document.getElementById('chips-bar').innerHTML=h;}
-
+function renderChips(st){var c=[{k:'',l:'Tous',v:st.total},{k:'retenu',l:'Retenus',v:st.retenu},{k:'entretien',l:'Entretiens',v:st.entretien},{k:'en_attente',l:'En attente',v:st.en_attente},{k:'rejete',l:'Rejetés',v:st.rejete}];var cur=document.getElementById('f-statut').value;var h='';for(var i=0;i<c.length;i++)h+='<span class="chip'+(c[i].k===cur?' active':'')+'" onclick="quickFilter(\''+c[i].k+'\')">'+c[i].l+' <span class="chip-count">'+c[i].v+'</span></span>';document.getElementById('chips-bar').innerHTML=h;}
 function quickFilter(s){document.getElementById('f-statut').value=s;showSection('candidats',document.getElementById('nav-candidats'));applyFilters();}
+function renderBarChart(by){var el=document.getElementById('bar-chart');if(!by||!by.length){el.innerHTML='<div class="empty-state"><p>Aucune donnée</p></div>';return;}var max=1;for(var i=0;i<by.length;i++)if(by[i].n>max)max=by[i].n;var h='';for(var j=0;j<by.length;j++){var p=by[j],pct=Math.round(p.n/max*100);h+='<div class="bar-row"><div class="bar-label" title="'+escHtml(p.poste)+'">'+escHtml(shortPoste(p.poste))+'</div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div><div class="bar-val">'+p.n+'</div></div>';}el.innerHTML=h;}
 
-function renderBarChart(by){var el=document.getElementById('bar-chart');if(!by||!by.length){el.innerHTML='<div class="empty-state"><p>Aucune donnée</p></div>';return;}var max=1;for(var i=0;i<by.length;i++)if(by[i].n>max)max=by[i].n;var h='';for(var j=0;j<by.length;j++){var p=by[j];var lbl=shortPoste(p.poste);var pct=Math.round(p.n/max*100);h+='<div class="bar-row"><div class="bar-label" title="'+escHtml(p.poste)+'">'+escHtml(lbl)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div><div class="bar-val">'+p.n+'</div></div>';}el.innerHTML=h;}
+async function fetchPostesActifs(){try{var res=await fetch(API+'/postes',{headers:authH()});if(res.ok){var d=await res.json();postesActifs=d.postes_actifs||[];var sel=document.getElementById('reanalyze-poste-select');while(sel.options.length>1)sel.remove(1);for(var i=0;i<postesActifs.length;i++){var o=document.createElement('option');o.value=postesActifs[i];o.textContent=shortPoste(postesActifs[i]);sel.appendChild(o);}var it=document.getElementById('reanalyze-info-text');it.textContent=postesActifs.length===1?'1 poste actif : "'+shortPoste(postesActifs[0])+'"':(postesActifs.length>1?postesActifs.length+' postes actifs':'Aucun poste actif');}}catch(e){console.warn(e);}}
 
-async function fetchPostesActifs(){try{var res=await fetch(API+'/postes',{headers:authH()});if(res.ok){var d=await res.json();postesActifs=d.postes_actifs||[];var sel=document.getElementById('reanalyze-poste-select');while(sel.options.length>1)sel.remove(1);for(var i=0;i<postesActifs.length;i++){var o=document.createElement('option');o.value=postesActifs[i];o.textContent=shortPoste(postesActifs[i]);sel.appendChild(o);}var it=document.getElementById('reanalyze-info-text');it.textContent=postesActifs.length===1?'📌 1 poste actif : "'+shortPoste(postesActifs[0])+'"':(postesActifs.length>1?'📌 '+postesActifs.length+' postes actifs':'⚠️ Aucun poste actif');}}catch(e){console.warn(e);}}
+async function fetchCandidats(){try{var res=await fetch(API+'/recruteur/candidats',{headers:authH()});if(res.status===401){logout();return;}if(!res.ok){showToast('Erreur chargement','error');return;}allCandidats=await res.json();
+  for(var i=0;i<allCandidats.length;i++){var c=allCandidats[i];
+    if(c.score_breakdown&&!c.score_breakdown_parsed)c.score_breakdown_parsed=parseJSONField(c.score_breakdown);
+    if(c.flags_eliminatoires&&!c.flags_eliminatoires_parsed)c.flags_eliminatoires_parsed=parseJSONField(c.flags_eliminatoires);
+    if(c.analyse_details&&!c.analyse_details_parsed)c.analyse_details_parsed=parseJSONField(c.analyse_details);
+    if(c.checklist&&!c.checklist_parsed)c.checklist_parsed=parseJSONField(c.checklist);
+    if(c.attestation_filenames&&!c.attestation_filenames_parsed){try{c.attestation_filenames_parsed=JSON.parse(c.attestation_filenames);}catch(e){c.attestation_filenames_parsed=[];}}}
+  populatePosteFilter(allCandidats);populateExportSelects(allCandidats);renderRecent(allCandidats);applyFilters();fetchStats();
+  var mm=document.getElementById('sidebar-model');if(allCandidats.length){var mu=allCandidats[0].score_breakdown_parsed&&allCandidats[0].score_breakdown_parsed.model_used;mm.textContent=mu||'Nemotron 3 Ultra';}
+  }catch(e){console.error(e);showToast('Erreur de connexion au serveur','error');document.getElementById('candidats-tbody').innerHTML='<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--danger)">Impossible de charger les données.</td></tr>';}}
 
-async function fetchCandidats(){try{var res=await fetch(API+'/recruteur/candidats',{headers:authH()});if(res.status===401){logout();return;}if(!res.ok){showToast('Erreur chargement','error');return;}allCandidats=await res.json();for(var i=0;i<allCandidats.length;i++){var c=allCandidats[i];if(c.score_breakdown&&!c.score_breakdown_parsed)c.score_breakdown_parsed=parseJSONField(c.score_breakdown);if(c.flags_eliminatoires&&!c.flags_eliminatoires_parsed)c.flags_eliminatoires_parsed=parseJSONField(c.flags_eliminatoires);if(c.analyse_details&&!c.analyse_details_parsed)c.analyse_details_parsed=parseJSONField(c.analyse_details);if(c.checklist&&!c.checklist_parsed)c.checklist_parsed=parseJSONField(c.checklist);if(c.attestation_filenames&&!c.attestation_filenames_parsed){try{c.attestation_filenames_parsed=JSON.parse(c.attestation_filenames);}catch(e){c.attestation_filenames_parsed=[];}}}
-    populatePosteFilter(allCandidats);populateExportSelects(allCandidats);renderTable(allCandidats);renderRecent(allCandidats);fetchStats();
-    var mm=document.getElementById('sidebar-model');if(allCandidats.length){var mu=allCandidats[0].score_breakdown_parsed&&allCandidats[0].score_breakdown_parsed.model_used;mm.textContent=mu?('🧠 '+mu):'Nemotron 3 Ultra';}}catch(e){console.error(e);showToast('❌ Erreur de connexion','error');document.getElementById('candidats-tbody').innerHTML='<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--danger)">⚠️ Impossible de charger les données.</td></tr>';}}
-
-function populatePosteFilter(data){var sel=document.getElementById('f-poste');var ps=[];for(var i=0;i<data.length;i++)if(data[i].poste&&ps.indexOf(data[i].poste)===-1)ps.push(data[i].poste);ps.sort();while(sel.options.length>1)sel.remove(1);for(var j=0;j<ps.length;j++){var o=document.createElement('option');o.value=ps[j];o.textContent=shortPoste(ps[j]);sel.appendChild(o);}}
+function populatePosteFilter(data){var sel=document.getElementById('f-poste'),ps=[];for(var i=0;i<data.length;i++)if(data[i].poste&&ps.indexOf(data[i].poste)===-1)ps.push(data[i].poste);ps.sort();while(sel.options.length>1)sel.remove(1);for(var j=0;j<ps.length;j++){var o=document.createElement('option');o.value=ps[j];o.textContent=shortPoste(ps[j]);sel.appendChild(o);}}
 function populateExportSelects(data){var ps=[];for(var i=0;i<data.length;i++)if(data[i].poste&&ps.indexOf(data[i].poste)===-1)ps.push(data[i].poste);ps.sort();['export-poste-select','dossier-poste-select'].forEach(function(id){var sel=document.getElementById(id);if(!sel)return;while(sel.options.length>1)sel.remove(1);ps.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=shortPoste(p);sel.appendChild(o);});});}
 
-function applyFilters(){var q=document.getElementById('f-search').value.toLowerCase().trim(),p=document.getElementById('f-poste').value,st=document.getElementById('f-statut').value,ds=document.getElementById('f-date-start').value,de=document.getElementById('f-date-end').value,ms=parseInt(document.getElementById('f-min-score').value)||0;var result=[];for(var i=0;i<allCandidats.length;i++){var c=allCandidats[i];var hay=(c.nom+' '+c.prenom+' '+c.email+' '+c.numero_dossier+' '+c.poste).toLowerCase();if(q&&hay.indexOf(q)===-1)continue;if(p&&c.poste!==p)continue;if(st&&getDisplayStatus(c)!==st)continue;if(ds&&c.date_candidature&&c.date_candidature.split('T')[0]<ds)continue;if(de&&c.date_candidature&&c.date_candidature.split('T')[0]>de)continue;if(ms>0&&(parseInt(c.score)||0)<ms)continue;result.push(c);}renderTable(result);renderChipsFromFiltered(result);}
+function applyFilters(){var q=document.getElementById('f-search').value.toLowerCase().trim(),p=document.getElementById('f-poste').value,st=document.getElementById('f-statut').value,ds=document.getElementById('f-date-start').value,de=document.getElementById('f-date-end').value,ms=parseInt(document.getElementById('f-min-score').value)||0;
+  var result=[];for(var i=0;i<allCandidats.length;i++){var c=allCandidats[i];var hay=(c.nom+' '+c.prenom+' '+c.email+' '+c.numero_dossier+' '+c.poste).toLowerCase();
+    if(q&&hay.indexOf(q)===-1)continue;if(p&&c.poste!==p)continue;if(st&&getDisplayStatus(c)!==st)continue;
+    if(ds&&c.date_candidature&&c.date_candidature.split('T')[0]<ds)continue;if(de&&c.date_candidature&&c.date_candidature.split('T')[0]>de)continue;
+    if(ms>0&&(parseInt(c.score)||0)<ms)continue;result.push(c);}
+  filteredData=result.sort(function(a,b){return (parseInt(b.score)||0)-(parseInt(a.score)||0);});
+  currentPage=1;renderTable();renderChipsFromFiltered(result);}
 function renderChipsFromFiltered(r){var st={total:r.length,en_attente:0,retenu:0,entretien:0,rejete:0};for(var i=0;i<r.length;i++){var s=getDisplayStatus(r[i]);if(st[s]!==undefined)st[s]++;}renderChips(st);}
 function applyFiltersDebounced(){clearTimeout(filterTimeout);filterTimeout=setTimeout(applyFilters,300);}
 
-function renderTable(data){var tb=document.getElementById('candidats-tbody');if(!data.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:2.5rem;color:var(--text-muted)">🔍 Aucun candidat trouvé</td></tr>';return;}var sorted=data.slice(0).sort(function(a,b){return (parseInt(b.score)||0)-(parseInt(a.score)||0);});var h='';for(var i=0;i<sorted.length;i++){var c=sorted[i];var max=getScoreMax(c.poste),sc=Math.max(0,Math.min(max,parseInt(c.score)||0));var st=getDisplayStatus(c),f=c.flags_eliminatoires_parsed||[],d=c.analyse_details_parsed||{};var syn=d.synthese_recruteur||'';var motif=f.length>0?'<span class="elim">🚫 '+escHtml(f[0]).slice(0,70)+'</span>':escHtml(syn).slice(0,90)+(syn.length>90?'…':'');var mrc=isMRC(c.poste)?'<span class="badge badge-mrc">MRC</span>':'';
-  h+='<tr><td><div class="cand-name">'+escHtml(c.prenom)+' '+escHtml(c.nom)+'</div><div class="cand-email">'+escHtml(c.email)+'</div></td><td><div class="poste-cell">'+escHtml(shortPoste(c.poste))+' '+mrc+'</div><div class="poste-full">'+escHtml(c.poste)+'</div></td><td style="font-size:.78rem;color:var(--text-muted)">'+fmtDateRel(c.date_candidature)+'</td><td>'+badgePill(st)+'</td><td>'+scoreBarHTML(sc,max)+'<div style="font-size:.7rem;color:var(--text-secondary);margin-top:.25rem">'+getDecision(c.score,f,c.poste)+'</div></td><td class="synth-cell">'+motif+'</td><td class="td-actions"><button class="btn btn-primary btn-sm" onclick="openModal(\''+c.id+'\')">📂</button><button class="btn btn-info btn-sm" onclick="quickEmail(\''+c.id+'\')" title="Email">✉️</button><button class="btn btn-outline btn-sm" onclick="quickReanalyze(\''+c.id+'\')" title="Réanalyser">🔄</button></td></tr>';}tb.innerHTML=h;}
+/* ===== PAGINATION ===== */
+function totalPages(){return Math.max(1,Math.ceil(filteredData.length/pageSize));}
+function changePageSize(v){pageSize=parseInt(v)||20;currentPage=1;renderTable();}
+function prevPage(){if(currentPage>1){currentPage--;renderTable();}}
+function nextPage(){if(currentPage<totalPages()){currentPage++;renderTable();}}
 
-function renderRecent(data){var c=document.getElementById('recent-table'),sl=data.slice(0,6);if(!sl.length){c.innerHTML='<div class="empty-state"><div class="empty-icon">📭</div><p>Aucune candidature.</p></div>';return;}var h='<div class="table-wrap"><table><thead><tr><th>Candidat</th><th>Poste</th><th>Date</th><th>Statut</th><th>Score</th><th></th></tr></thead><tbody>';for(var i=0;i<sl.length;i++){var x=sl[i];var max=getScoreMax(x.poste),sc=Math.max(0,Math.min(max,parseInt(x.score)||0));h+='<tr style="cursor:pointer" onclick="openModal(\''+x.id+'\')"><td><div class="cand-name">'+escHtml(x.prenom)+' '+escHtml(x.nom)+'</div><div class="cand-email">'+escHtml(x.email)+'</div></td><td class="poste-cell">'+escHtml(shortPoste(x.poste))+'</td><td style="font-size:.78rem;color:var(--text-muted)">'+fmtDateRel(x.date_candidature)+'</td><td>'+badgePill(getDisplayStatus(x))+'</td><td>'+scoreBarHTML(sc,max)+'</td><td onclick="event.stopPropagation()"><button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openModal(\''+x.id+'\')">📂 Voir</button></td></tr>';}h+='</tbody></table></div>';c.innerHTML=h;}
+function renderTable(){var tb=document.getElementById('candidats-tbody'),pg=document.getElementById('pagination-bar');
+  if(!filteredData.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:2.5rem;color:var(--text-muted)">Aucun candidat trouvé</td></tr>';pg.style.display='none';return;}
+  var tp=totalPages();if(currentPage>tp)currentPage=tp;
+  var start=(currentPage-1)*pageSize,slice=filteredData.slice(start,start+pageSize);
+  var h='';for(var i=0;i<slice.length;i++){var c=slice[i];var max=getScoreMax(c.poste),sc=Math.max(0,Math.min(max,parseInt(c.score)||0));
+    var st=getDisplayStatus(c),f=c.flags_eliminatoires_parsed||[],d=c.analyse_details_parsed||{};var syn=d.synthese_recruteur||'';
+    var motif=f.length>0?'<span class="elim">'+escHtml(f[0]).slice(0,70)+'</span>':escHtml(syn).slice(0,90)+(syn.length>90?'…':'');
+    var mrc=isMRC(c.poste)?'<span class="badge badge-mrc">MRC</span>':'';
+    h+='<tr><td><div class="cand-name">'+escHtml(c.prenom)+' '+escHtml(c.nom)+'</div><div class="cand-email">'+escHtml(c.email)+'</div></td>'+
+      '<td><div class="poste-cell">'+escHtml(shortPoste(c.poste))+' '+mrc+'</div><div class="poste-full">'+escHtml(c.poste)+'</div></td>'+
+      '<td style="font-size:.78rem;color:var(--text-muted)">'+fmtDateRel(c.date_candidature)+'</td>'+
+      '<td>'+badgePill(st)+'</td>'+
+      '<td>'+scoreBarHTML(sc,max)+'<div style="font-size:.7rem;color:var(--text-secondary);margin-top:.25rem">'+getDecision(c.score,f,c.poste)+'</div></td>'+
+      '<td class="synth-cell">'+motif+'</td>'+
+      '<td class="td-actions"><button class="btn btn-primary btn-sm" onclick="openModal(\''+c.id+'\')">Dossier</button>'+
+      '<button class="btn btn-info btn-sm" onclick="quickEmail(\''+c.id+'\')">Email</button>'+
+      '<button class="btn btn-outline btn-sm" onclick="quickReanalyze(\''+c.id+'\')">Réanalyser</button></td></tr>';}
+  tb.innerHTML=h;
+  pg.style.display='flex';
+  document.getElementById('page-info').textContent='Affichage '+(start+1)+'-'+Math.min(start+pageSize,filteredData.length)+' sur '+filteredData.length+' candidats';
+  document.getElementById('page-current').textContent='Page '+currentPage+' / '+tp;
+  document.getElementById('btn-prev').disabled=currentPage<=1;
+  document.getElementById('btn-next').disabled=currentPage>=tp;}
+
+function renderRecent(data){var c=document.getElementById('recent-table');var sl=data.slice(0).sort(function(a,b){return (b.date_candidature||'').localeCompare(a.date_candidature||'');}).slice(0,6);
+  if(!sl.length){c.innerHTML='<div class="empty-state"><p>Aucune candidature.</p></div>';return;}
+  var h='<div class="table-wrap"><table><thead><tr><th>Candidat</th><th>Poste</th><th>Date</th><th>Statut</th><th>Score</th><th></th></tr></thead><tbody>';
+  for(var i=0;i<sl.length;i++){var x=sl[i],max=getScoreMax(x.poste),sc=Math.max(0,Math.min(max,parseInt(x.score)||0));
+    h+='<tr style="cursor:pointer" onclick="openModal(\''+x.id+'\')"><td><div class="cand-name">'+escHtml(x.prenom)+' '+escHtml(x.nom)+'</div><div class="cand-email">'+escHtml(x.email)+'</div></td>'+
+    '<td class="poste-cell">'+escHtml(shortPoste(x.poste))+'</td><td style="font-size:.78rem;color:var(--text-muted)">'+fmtDateRel(x.date_candidature)+'</td>'+
+    '<td>'+badgePill(getDisplayStatus(x))+'</td><td>'+scoreBarHTML(sc,max)+'</td>'+
+    '<td onclick="event.stopPropagation()"><button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openModal(\''+x.id+'\')">Voir</button></td></tr>';}
+  h+='</tbody></table></div>';c.innerHTML=h;}
 
 function refreshAll(){fetchStats();fetchCandidats();checkReanalyzeStatus();}
 function closeModal(){document.getElementById('modal-candidat').classList.remove('open');currentC=null;}
+function showSection(name,el){document.getElementById('section-overview').style.display=name==='overview'?'block':'none';document.getElementById('section-candidats').style.display=name==='candidats'?'block':'none';var links=document.querySelectorAll('.sidebar nav a');for(var i=0;i<links.length;i++)links[i].classList.remove('active');if(el)el.classList.add('active');if(name==='candidats')applyFilters();}
 
-function showSection(name,el){document.getElementById('section-overview').style.display=name==='overview'?'block':'none';document.getElementById('section-candidats').style.display=name==='candidats'?'block':'none';var links=document.querySelectorAll('.sidebar nav a');for(var i=0;i<links.length;i++){links[i].classList.remove('active');}if(el)el.classList.add('active');if(name==='candidats')renderTable(allCandidats);}
-
-function openModal(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c){showToast('Actualisez la liste','error');return;}currentC=c;var st=getDisplayStatus(c),f=c.flags_eliminatoires_parsed||[],d=c.analyse_details_parsed||{};
-  document.getElementById('modal-title').innerHTML='📂 '+escHtml(c.prenom)+' '+escHtml(c.nom);
-  document.getElementById('modal-infos').innerHTML=[['📧 Email',escHtml(c.email)],['📞 Téléphone',escHtml(c.telephone||'–')],['🏢 Poste visé','<strong style="color:var(--primary)">'+escHtml(shortPoste(c.poste))+'</strong>'],['📁 N° Dossier',escHtml(c.numero_dossier||'–')],['📅 Candidature',fmtDate(c.date_candidature)],['🧠 Statut',badgePill(st)]].map(function(x){return '<div class="info-item"><div class="lbl">'+x[0]+'</div><div class="val">'+x[1]+'</div></div>';}).join('');
-  var files=[];if(c.cv_filename)files.push('<button class="fichier-btn" onclick="downloadFile(\''+c.cv_filename+'\')">📄 CV</button>');else files.push('<span class="fichier-btn" style="opacity:.5">CV manquant</span>');if(c.lettre_filename)files.push('<button class="fichier-btn" onclick="downloadFile(\''+c.lettre_filename+'\')">📝 Lettre</button>');(c.attestation_filenames_parsed||[]).forEach(function(a){files.push('<button class="fichier-btn" onclick="downloadFile(\''+a+'\')">📎 Certificat</button>');});
+function openModal(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c){showToast('Actualisez la liste','error');return;}
+  currentC=c;var st=getDisplayStatus(c),f=c.flags_eliminatoires_parsed||[],d=c.analyse_details_parsed||{};
+  document.getElementById('modal-title').textContent=c.prenom+' '+c.nom;
+  document.getElementById('modal-infos').innerHTML=[['Email',escHtml(c.email)],['Téléphone',escHtml(c.telephone||'-')],['Poste visé','<strong style="color:var(--primary)">'+escHtml(shortPoste(c.poste))+'</strong>'],['N° Dossier',escHtml(c.numero_dossier||'-')],['Candidature',fmtDate(c.date_candidature)],['Statut',badgePill(st)]].map(function(x){return '<div class="info-item"><div class="lbl">'+x[0]+'</div><div class="val">'+x[1]+'</div></div>';}).join('');
+  var files=[];if(c.cv_filename)files.push('<button class="fichier-btn" onclick="downloadFile(\''+c.cv_filename+'\')">CV</button>');else files.push('<span class="fichier-btn" style="opacity:.5">CV manquant</span>');
+  if(c.lettre_filename)files.push('<button class="fichier-btn" onclick="downloadFile(\''+c.lettre_filename+'\')">Lettre</button>');
+  (c.attestation_filenames_parsed||[]).forEach(function(a){files.push('<button class="fichier-btn" onclick="downloadFile(\''+a+'\')">Certificat</button>');});
   document.getElementById('modal-fichiers').innerHTML=files.join('');
-  var dec=getDecision(c.score,f,c.poste);document.getElementById('modal-decision-text').textContent=dec;
-  var motif=f.length>0?'🚫 '+f.length+' critère(s) éliminatoire(s) non satisfait(s) — rejet automatique.':(d.synthese_recruteur||'Décision basée sur le score global.');document.getElementById('modal-decision-motif').textContent=motif;
-  var hero=document.getElementById('decision-hero');hero.className='decision-hero '+(st==='retenu'?'green':st==='entretien'?'amber':st==='rejete'?'red':'');
+  document.getElementById('modal-decision-text').textContent=getDecision(c.score,f,c.poste);
+  document.getElementById('modal-decision-motif').textContent=f.length>0?f.length+' critère(s) éliminatoire(s) non satisfait(s) - rejet automatique.':(d.synthese_recruteur||'Décision basée sur le score global.');
+  document.getElementById('decision-hero').className='decision-hero '+(st==='retenu'?'green':st==='entretien'?'amber':st==='rejete'?'red':'');
   renderScoreBig(c);renderAnalyseResume(c);renderMotifs(c);document.getElementById('modal-note').value=c.note||'';
   document.getElementById('modal-candidat').classList.add('open');}
 
-async function updateStatut(statut){if(!currentC){showToast('Aucun candidat','error');return;}var note=document.getElementById('modal-note').value;if(statut==='rejete'&&!note)note='Rejeté manuellement par le recruteur';try{var res=await fetch(API+'/recruteur/candidats/'+currentC.id+'/statut',{method:'PUT',headers:authH(),body:JSON.stringify({statut:statut,note:note})});if(res.ok){var idx=-1;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===currentC.id)idx=i;if(idx!==-1){allCandidats[idx].statut=statut;allCandidats[idx].note=note;}showToast('✅ Statut : '+statut,'success');closeModal();fetchCandidats();fetchStats();}else{var d=await res.json().catch(function(){return{};});showToast(d.error||'Erreur','error');}}catch(e){showToast('Erreur connexion','error');}}
+async function updateStatut(statut){if(!currentC){showToast('Aucun candidat','error');return;}var note=document.getElementById('modal-note').value;if(statut==='rejete'&&!note)note='Rejeté manuellement par le recruteur';
+  try{var res=await fetch(API+'/recruteur/candidats/'+currentC.id+'/statut',{method:'PUT',headers:authH(),body:JSON.stringify({statut:statut,note:note})});
+    if(res.ok){var idx=-1;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===currentC.id)idx=i;if(idx!==-1){allCandidats[idx].statut=statut;allCandidats[idx].note=note;}
+      showToast('Statut mis à jour : '+statut,'success');closeModal();fetchCandidats();fetchStats();}
+    else{var d=await res.json().catch(function(){return{};});showToast(d.error||'Erreur','error');}}catch(e){showToast('Erreur connexion','error');}}
 
-async function downloadFile(filename){if(!filename)return;try{showToast('⏳ Chargement…','info');var res=await fetch(API+'/recruteur/uploads/'+encodeURIComponent(filename),{headers:{'Authorization':'Bearer '+jwtToken}});if(!res.ok)throw new Error(res.status);var blob=await res.blob();var url=URL.createObjectURL(blob);window.open(url,'_blank');setTimeout(function(){URL.revokeObjectURL(url);},60000);}catch(e){showToast('❌ Fichier indisponible','error');}}
+async function downloadFile(fn){if(!fn)return;try{showToast('Chargement du fichier…','info');var res=await fetch(API+'/recruteur/uploads/'+encodeURIComponent(fn),{headers:{'Authorization':'Bearer '+jwtToken}});if(!res.ok)throw new Error(res.status);var blob=await res.blob();var url=URL.createObjectURL(blob);window.open(url,'_blank');setTimeout(function(){URL.revokeObjectURL(url);},60000);}catch(e){showToast('Fichier indisponible','error');}}
 
 function getExportParams(){var p=new URLSearchParams();var v=document.getElementById('export-poste-select').value;if(v)p.append('poste',v);var s=document.getElementById('export-statut-select').value;if(s)p.append('statut',s);var ds=document.getElementById('export-date-start').value;if(ds)p.append('date_start',ds);var de=document.getElementById('export-date-end').value;if(de)p.append('date_end',de);var ms=document.getElementById('export-min-score').value;if(ms)p.append('min_score',ms);return p;}
-async function exportReport(format){try{var url=API+'/recruteur/export/'+format+'?'+getExportParams().toString();showToast('📊 Génération…','info');var r=await fetch(url,{headers:authH()});if(!r.ok){var e=await r.json().catch(function(){return{};});throw new Error(e.error||'Erreur');}var blob=await r.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;var ext={excel:'xlsx',csv:'csv',pdf:'pdf',word:'docx'};a.download='rapport_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,-5)+'.'+(ext[format]||'xlsx');document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);showToast('✅ Rapport téléchargé','success');}catch(error){console.error('Erreur export:',error);showToast('❌ Erreur: '+error.message,'error');}}
+async function exportReport(format){try{var url=API+'/recruteur/export/'+format+'?'+getExportParams().toString();showToast('Génération du rapport…','info');var r=await fetch(url,{headers:authH()});if(!r.ok){var e=await r.json().catch(function(){return{};});throw new Error(e.error||'Erreur');}var blob=await r.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;var ext={excel:'xlsx',csv:'csv',pdf:'pdf',word:'docx'};a.download='rapport_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,-5)+'.'+(ext[format]||'xlsx');document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);showToast('Rapport téléchargé','success');}catch(error){showToast('Erreur: '+error.message,'error');}}
 
-async function downloadAllDossiers(){try{var p=new URLSearchParams();var v=document.getElementById('dossier-poste-select').value;if(v)p.append('poste',v);var ds=document.getElementById('dossier-date-start').value;if(ds)p.append('date_start',ds);var de=document.getElementById('dossier-date-end').value;if(de)p.append('date_end',de);showToast('📦 Démarrage ZIP…','info');var sr=await fetch(API+'/recruteur/dossiers/zip/start?'+p.toString(),{headers:authH()});if(!sr.ok)throw new Error('start');var sd=await sr.json();zipJobId=sd.job_id;var fp=document.getElementById('floating-progress');fp.classList.add('active');fp.classList.remove('completed');if(zipPollingInterval)clearInterval(zipPollingInterval);zipPollingInterval=setInterval(async function(){try{var st=await fetch(API+'/recruteur/dossiers/zip/status/'+zipJobId,{headers:authH()});if(!st.ok){clearInterval(zipPollingInterval);fp.classList.remove('active');return;}var d=await st.json();var tot=d.total||0,pr=d.progress||0,pct=tot?Math.round(pr/tot*100):0;document.getElementById('floating-progress-bar').style.width=pct+'%';document.getElementById('floating-progress-title').textContent='📦 Génération ZIP…';document.getElementById('floating-progress-count').textContent=pr+'/'+tot+' ('+pct+'%)';document.getElementById('floating-progress-detail').textContent='Téléchargement des fichiers…';if(d.status==='done'){clearInterval(zipPollingInterval);fp.classList.add('completed');document.getElementById('floating-progress-title').textContent='✅ ZIP prêt !';setTimeout(function(){fp.classList.remove('active');},2500);var dr=await fetch(API+'/recruteur/dossiers/zip/download/'+zipJobId,{headers:authH()});var blob=await dr.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download='dossiers_'+Date.now()+'.zip';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);showToast('✅ ZIP téléchargé','success');}else if(d.status==='error'){clearInterval(zipPollingInterval);fp.classList.remove('active');showToast('❌ '+(d.error||'Erreur'),'error');}}catch(e){}},2000);}catch(error){console.error('Erreur ZIP:',error);showToast('❌ '+error.message,'error');}}
+async function downloadAllDossiers(){try{var p=new URLSearchParams();var v=document.getElementById('dossier-poste-select').value;if(v)p.append('poste',v);var ds=document.getElementById('dossier-date-start').value;if(ds)p.append('date_start',ds);var de=document.getElementById('dossier-date-end').value;if(de)p.append('date_end',de);
+  showToast('Démarrage de la génération ZIP…','info');var sr=await fetch(API+'/recruteur/dossiers/zip/start?'+p.toString(),{headers:authH()});if(!sr.ok)throw new Error('start');var sd=await sr.json();zipJobId=sd.job_id;var fp=document.getElementById('floating-progress');fp.classList.add('active');fp.classList.remove('completed');
+  if(zipPollingInterval)clearInterval(zipPollingInterval);zipPollingInterval=setInterval(async function(){try{var st=await fetch(API+'/recruteur/dossiers/zip/status/'+zipJobId,{headers:authH()});if(!st.ok){clearInterval(zipPollingInterval);fp.classList.remove('active');return;}var d=await st.json();var tot=d.total||0,pr=d.progress||0,pct=tot?Math.round(pr/tot*100):0;
+    document.getElementById('floating-progress-bar').style.width=pct+'%';document.getElementById('floating-progress-title').textContent='Génération du ZIP…';document.getElementById('floating-progress-count').textContent=pr+'/'+tot+' ('+pct+'%)';document.getElementById('floating-progress-detail').textContent='Téléchargement des fichiers…';
+    if(d.status==='done'){clearInterval(zipPollingInterval);fp.classList.add('completed');document.getElementById('floating-progress-title').textContent='ZIP prêt';setTimeout(function(){fp.classList.remove('active');},2500);var dr=await fetch(API+'/recruteur/dossiers/zip/download/'+zipJobId,{headers:authH()});var blob=await dr.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download='dossiers_'+Date.now()+'.zip';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);showToast('ZIP téléchargé','success');}
+    else if(d.status==='error'){clearInterval(zipPollingInterval);fp.classList.remove('active');showToast('Erreur: '+(d.error||'Inconnue'),'error');}}catch(e){}},2000);}catch(error){showToast('Erreur: '+error.message,'error');}}
 
-function triggerManualReanalyze(){var p=document.getElementById('reanalyze-poste-select').value;if(!confirm(p?'Réanalyser tous les candidats du poste "'+shortPoste(p)+'" ?':'Réanalyser TOUS les candidats des postes actifs ?'))return;var url=p?API+'/recruteur/reanalyze-poste/'+encodeURIComponent(p):API+'/recruteur/reanalyze-all';showToast('🔄 Lancement…','info');fetch(url,{method:'POST',headers:authH()}).then(function(r){return r.json();}).then(function(d){if(d.reanalyzed_count!==undefined&&d.reanalyzed_count>0){showToast('🔄 '+d.reanalyzed_count+' candidats','success');startReanalyzePolling();}else if(d.message&&d.message.indexOf('Aucun')!==-1)showToast('📭 '+d.message,'info');else showToast('⚠️ '+(d.message||'Erreur'),'warning');fetchCandidats();fetchStats();}).catch(function(e){showToast('❌ '+e.message,'error');});}
+function triggerManualReanalyze(){var p=document.getElementById('reanalyze-poste-select').value;if(!confirm(p?'Réanalyser tous les candidats du poste "'+shortPoste(p)+'" ?':'Réanalyser tous les candidats des postes actifs ? Cette opération peut prendre du temps.'))return;
+  var url=p?API+'/recruteur/reanalyze-poste/'+encodeURIComponent(p):API+'/recruteur/reanalyze-all';showToast('Lancement de la réanalyse…','info');
+  fetch(url,{method:'POST',headers:authH()}).then(function(r){return r.json();}).then(function(d){if(d.reanalyzed_count!==undefined&&d.reanalyzed_count>0){showToast('Réanalyse lancée : '+d.reanalyzed_count+' candidats','success');startReanalyzePolling();}else if(d.message&&d.message.indexOf('Aucun')!==-1)showToast(d.message,'info');else showToast(d.message||'Erreur lors de la réanalyse','warning');fetchCandidats();fetchStats();}).catch(function(e){showToast('Erreur: '+e.message,'error');});}
 
 function startReanalyzePolling(){if(reanalyzePollingInterval)clearInterval(reanalyzePollingInterval);checkReanalyzeStatus();reanalyzePollingInterval=setInterval(checkReanalyzeStatus,3000);setTimeout(function(){if(reanalyzePollingInterval){clearInterval(reanalyzePollingInterval);reanalyzePollingInterval=null;}},300000);}
-async function checkReanalyzeStatus(){try{var r=await fetch(API+'/recruteur/reanalyze-status',{headers:authH()});if(!r.ok)return;var d=await r.json();updateProgressWidget(d.processed||0,d.total||0,d.in_progress);var el=document.getElementById('reanalyze-status');if(d.in_progress&&d.total>0){el.style.display='inline-flex';el.textContent='🔄 '+d.processed+'/'+d.total;}else if(d.total>0){el.style.display='inline-flex';el.textContent='✅ À jour';setTimeout(function(){el.style.display='none';},5000);}else el.style.display='none';if(!d.in_progress&&d.total>0&&d.processed>=d.total){if(reanalyzePollingInterval){clearInterval(reanalyzePollingInterval);reanalyzePollingInterval=null;}showToast('✅ Réanalyse terminée','success');fetchCandidats();fetchStats();}}catch(error){console.error('Check reanalyze status error:',error);}}
-function updateProgressWidget(pr,tot,inprog){var w=document.getElementById('floating-progress');if(!w)return;if(tot>0&&pr<tot){w.classList.add('active');w.classList.remove('completed');var pct=Math.round(pr/tot*100);document.getElementById('floating-progress-bar').style.width=pct+'%';document.getElementById('floating-progress-title').textContent='🔄 Réanalyse…';document.getElementById('floating-progress-count').textContent=pr+'/'+tot+' ('+pct+'%)';document.getElementById('floating-progress-detail').textContent='Traitement des dossiers…';}else if(tot>0&&pr>=tot){w.classList.add('completed');document.getElementById('floating-progress-title').textContent='✅ Terminé';document.getElementById('floating-progress-count').textContent=pr+'/'+tot;document.getElementById('floating-progress-detail').textContent='Tous les dossiers sont à jour.';setTimeout(function(){w.classList.remove('active');},6000);}else w.classList.remove('active');}
+async function checkReanalyzeStatus(){try{var r=await fetch(API+'/recruteur/reanalyze-status',{headers:authH()});if(!r.ok)return;var d=await r.json();updateProgressWidget(d.processed||0,d.total||0,d.in_progress);var el=document.getElementById('reanalyze-status');
+  if(d.in_progress&&d.total>0){el.style.display='inline-flex';el.textContent=d.processed+'/'+d.total;}else if(d.total>0){el.style.display='inline-flex';el.textContent='À jour';setTimeout(function(){el.style.display='none';},5000);}else el.style.display='none';
+  if(!d.in_progress&&d.total>0&&d.processed>=d.total){if(reanalyzePollingInterval){clearInterval(reanalyzePollingInterval);reanalyzePollingInterval=null;}showToast('Réanalyse terminée','success');fetchCandidats();fetchStats();}}catch(error){}}
+function updateProgressWidget(pr,tot,inprog){var w=document.getElementById('floating-progress');if(!w)return;if(tot>0&&pr<tot){w.classList.add('active');w.classList.remove('completed');var pct=Math.round(pr/tot*100);document.getElementById('floating-progress-bar').style.width=pct+'%';document.getElementById('floating-progress-title').textContent='Réanalyse en cours…';document.getElementById('floating-progress-count').textContent=pr+'/'+tot+' ('+pct+'%)';document.getElementById('floating-progress-detail').textContent='Traitement des dossiers…';}
+  else if(tot>0&&pr>=tot){w.classList.add('completed');document.getElementById('floating-progress-title').textContent='Réanalyse terminée';document.getElementById('floating-progress-count').textContent=pr+'/'+tot;document.getElementById('floating-progress-detail').textContent='Tous les dossiers sont à jour.';setTimeout(function(){w.classList.remove('active');},6000);}else w.classList.remove('active');}
 
-async function quickReanalyze(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c)return;if(!confirm('Relancer l\'analyse de '+c.prenom+' '+c.nom+' ?'))return;try{var res=await fetch(API+'/recruteur/reanalyze-one/'+id,{method:'POST',headers:authH()});if(res.ok){showToast('🔄 Analyse relancée','success');var t=setInterval(async function(){var rr=await fetch(API+'/recruteur/candidats/'+id,{headers:authH()});var cd=await rr.json();if(cd.analyse_status==='completed'||cd.analyse_status==='error'){clearInterval(t);fetchCandidats();showToast('✅ Analyse terminée','success');}},4000);setTimeout(function(){clearInterval(t);},120000);}else{var data=await res.json().catch(function(){return{};});showToast(data.error||'Erreur','error');}}catch(e){showToast('❌ '+e.message,'error');}}
+async function quickReanalyze(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c)return;if(!confirm("Relancer l'analyse de "+c.prenom+' '+c.nom+' ?'))return;
+  try{var res=await fetch(API+'/recruteur/reanalyze-one/'+id,{method:'POST',headers:authH()});if(res.ok){showToast('Analyse relancée','success');var t=setInterval(async function(){var rr=await fetch(API+'/recruteur/candidats/'+id,{headers:authH()});var cd=await rr.json();if(cd.analyse_status==='completed'||cd.analyse_status==='error'){clearInterval(t);fetchCandidats();showToast('Analyse terminée','success');}},4000);setTimeout(function(){clearInterval(t);},120000);}
+    else{var data=await res.json().catch(function(){return{};});showToast(data.error||'Erreur','error');}}catch(e){showToast('Erreur: '+e.message,'error');}}
 
-async function reanalyzeOne(){if(!currentC)return;if(!confirm('Relancer l\'analyse ?'))return;try{var res=await fetch(API+'/recruteur/reanalyze-one/'+currentC.id,{method:'POST',headers:authH()});if(res.ok){showToast('🔄 Analyse relancée','success');var t=setInterval(async function(){var rr=await fetch(API+'/recruteur/candidats/'+currentC.id,{headers:authH()});var cd=await rr.json();if(cd.analyse_status==='completed'){clearInterval(t);var idx=-1;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===currentC.id)idx=i;if(idx!==-1){allCandidats[idx]=cd;allCandidats[idx].score_breakdown_parsed=parseJSONField(cd.score_breakdown);allCandidats[idx].flags_eliminatoires_parsed=parseJSONField(cd.flags_eliminatoires);allCandidats[idx].analyse_details_parsed=parseJSONField(cd.analyse_details);openModal(cd.token);}fetchCandidats();showToast('✅ Terminée','success');}},4000);setTimeout(function(){clearInterval(t);},120000);}else{var data=await res.json().catch(function(){return{};});showToast(data.error||'Erreur','error');}}catch(e){showToast('❌ '+e.message,'error');}}
+async function reanalyzeOne(){if(!currentC)return;if(!confirm("Relancer l'analyse de cette candidature ?"))return;
+  try{var res=await fetch(API+'/recruteur/reanalyze-one/'+currentC.id,{method:'POST',headers:authH()});if(res.ok){showToast('Analyse relancée','success');var t=setInterval(async function(){var rr=await fetch(API+'/recruteur/candidats/'+currentC.id,{headers:authH()});var cd=await rr.json();
+    if(cd.analyse_status==='completed'){clearInterval(t);var idx=-1;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===currentC.id)idx=i;if(idx!==-1){allCandidats[idx]=cd;allCandidats[idx].score_breakdown_parsed=parseJSONField(cd.score_breakdown);allCandidats[idx].flags_eliminatoires_parsed=parseJSONField(cd.flags_eliminatoires);allCandidats[idx].analyse_details_parsed=parseJSONField(cd.analyse_details);openModal(cd.token);}fetchCandidats();showToast('Analyse terminée','success');}},4000);setTimeout(function(){clearInterval(t);},120000);}
+    else{var data=await res.json().catch(function(){return{};});showToast(data.error||'Erreur','error');}}catch(e){showToast('Erreur: '+e.message,'error');}}
 
 function openEmailModal(){if(!currentC){showToast('Aucun candidat','error');return;}buildEmail();document.getElementById('modal-email').classList.add('open');}
 function quickEmail(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c)return;currentC=c;buildEmail();document.getElementById('modal-email').classList.add('open');}
 function buildEmail(){if(!currentC)return;var t=document.getElementById('email-type').value,n=currentC.prenom+' '+currentC.nom,p=currentC.poste;document.getElementById('ep-to').textContent=n+' <'+currentC.email+'>';document.getElementById('ep-subject').value=emailSubject(t,p);document.getElementById('ep-body').value=emailBody(t,n,p);}
-function emailSubject(t,poste){var m={'retenu':'Candidature retenue – '+poste,'entretien':'Invitation entretien – '+poste,'rejete':'Réponse candidature – '+poste,'🥇 Entretien prioritaire':'Entretien prioritaire – '+poste,'🥈 Potentiel':'Vivier de réserve – '+poste,'❌ Rejet':'Réponse à votre candidature – '+poste};return m[t]||'Réponse – '+poste;}
-function emailBody(t,n,poste){var s='\n\nCordialement,\nL\'équipe Ressources Humaines\nRecrutBank';if(t==='🥇 Entretien prioritaire'||t==='retenu')return'Madame, Monsieur '+n+',\n\nFélicitations ! Votre candidature pour le poste de '+poste+' a été retenue en priorité.\nVotre profil correspond aux exigences du poste selon notre analyse.\nNous vous contacterons rapidement pour un entretien.'+s;if(t==='🥈 Potentiel'||t==='entretien')return'Madame, Monsieur '+n+',\n\nVotre candidature pour le poste de '+poste+' a retenu notre attention.\nVotre profil présente des atouts intéressants. Nous prendrons contact avec vous prochainement.'+s;if(t==='❌ Rejet'||t==='rejete')return'Madame, Monsieur '+n+',\n\nNous vous remercions pour votre candidature au poste de '+poste+'.\nAprès examen, votre dossier n\'a pas été retenu pour cette sélection.\nNous vous encourageons à postuler à de futures opportunités.'+s;return'Madame, Monsieur '+n+',\n\nNous vous remercions pour votre candidature au poste de '+poste+'.\nNous reviendrons vers vous prochainement.'+s;}
-function copyEmail(){var to=currentC?currentC.email:'',sub=document.getElementById('ep-subject').value,b=document.getElementById('ep-body').value;navigator.clipboard.writeText('À: '+to+'\nObjet: '+sub+'\n\n'+b).then(function(){showToast('📋 Copié','success');}).catch(function(){showToast('Sélectionnez et Ctrl+C','info');});}
+function emailSubject(t,p){var m={prioritaire:'Entretien prioritaire - '+p,vivier:'Vivier de réserve - '+p,refus:'Réponse à votre candidature - '+p};return m[t]||'Réponse - '+p;}
+function emailBody(t,n,p){var s='\n\nCordialement,\nL\'équipe Ressources Humaines\nRecrutBank';
+  if(t==='prioritaire')return'Madame, Monsieur '+n+',\n\nFélicitations. Votre candidature pour le poste de '+p+' a été retenue en priorité.\nVotre profil correspond aux exigences du poste selon notre analyse.\nNous vous contacterons rapidement pour convenir d\'un entretien.'+s;
+  if(t==='vivier')return'Madame, Monsieur '+n+',\n\nVotre candidature pour le poste de '+p+' a retenu notre attention.\nVotre profil présente des atouts intéressants. Nous prendrons contact avec vous prochainement.'+s;
+  return'Madame, Monsieur '+n+',\n\nNous vous remercions pour votre candidature au poste de '+p+'.\nAprès examen, votre dossier n\'a pas été retenu pour cette sélection.\nNous vous encourageons à postuler à de futures opportunités.'+s;}
+function copyEmail(){var to=currentC?currentC.email:'',sub=document.getElementById('ep-subject').value,b=document.getElementById('ep-body').value;navigator.clipboard.writeText('À: '+to+'\nObjet: '+sub+'\n\n'+b).then(function(){showToast('Email copié','success');}).catch(function(){showToast('Sélectionnez le texte et Ctrl+C','info');});}
 function openMailClient(){if(!currentC)return;window.open('mailto:'+encodeURIComponent(currentC.email)+'?subject='+encodeURIComponent(document.getElementById('ep-subject').value)+'&body='+encodeURIComponent(document.getElementById('ep-body').value));}
 
 async function init(){await fetchPostesActifs();fetchStats();fetchCandidats();setInterval(function(){if(document.getElementById('floating-progress').classList.contains('active'))checkReanalyzeStatus();},10000);}
