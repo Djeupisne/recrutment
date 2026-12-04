@@ -9,8 +9,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);color:var(--text);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
 button{font-family:inherit}
-
-/* ===== NAVBAR ===== */
 .navbar{background:linear-gradient(135deg,#1a3a5c 0%,#2563eb 130%);color:#fff;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 1.75rem;position:sticky;top:0;z-index:1000;box-shadow:0 4px 18px rgba(26,58,92,.25)}
 .brand{display:flex;align-items:center;gap:.85rem}
 .brand-icon{width:38px;height:38px;background:rgba(255,255,255,.16);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
@@ -19,8 +17,6 @@ button{font-family:inherit}
 .nav-links{display:flex;align-items:center;gap:1rem}
 .nav-user{font-size:.85rem;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:.5rem}
 .nav-user .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
-
-/* ===== LAYOUT ===== */
 .dash-layout{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 64px)}
 .sidebar{background:var(--bg-white);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:64px;align-self:start}
 .sidebar-user{padding:0 1.25rem 1.4rem;border-bottom:1px solid var(--border-soft);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem}
@@ -41,8 +37,6 @@ button{font-family:inherit}
 .context-banner{border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.85rem;font-size:.9rem;font-weight:500;box-shadow:var(--shadow-sm)}
 .context-banner.ok{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;color:#166534}
 .context-banner.warn{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;color:#92400e}
-
-/* ===== STATS ===== */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1.1rem;margin-bottom:1.6rem}
 .stat-card{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.3rem;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;transition:transform .22s,box-shadow .22s;cursor:pointer}
 .stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
@@ -54,15 +48,9 @@ button{font-family:inherit}
 .stat-card.red .stat-icon{background:var(--danger-light);color:var(--danger)}
 .stat-card.purple .stat-icon{background:var(--purple-light);color:var(--purple)}
 .stat-value{font-size:2rem;font-weight:800;letter-spacing:-1px;line-height:1}
-.stat-value.color-blue{color:var(--primary)}
-.stat-value.color-amber{color:var(--warning)}
-.stat-value.color-green{color:var(--success)}
-.stat-value.color-red{color:var(--danger)}
-.stat-value.color-purple{color:var(--purple)}
+.stat-value.color-blue{color:var(--primary)}.stat-value.color-amber{color:var(--warning)}.stat-value.color-green{color:var(--success)}.stat-value.color-red{color:var(--danger)}.stat-value.color-purple{color:var(--purple)}
 .stat-label{font-size:.74rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-top:.35rem}
 .stat-hint{font-size:.72rem;color:var(--text-muted);margin-top:.4rem}
-
-/* ===== CHARTS ===== */
 .chart-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:1.1rem;margin-bottom:1.6rem}
 @media (max-width:1024px){.chart-grid{grid-template-columns:1fr}}
 .chart-box{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem;box-shadow:var(--shadow-sm)}
@@ -83,8 +71,6 @@ button{font-family:inherit}
 .bar-track{flex:1;height:10px;background:var(--bg-light);border-radius:6px;overflow:hidden}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--info));border-radius:6px;transition:width .6s ease;min-width:4px}
 .bar-val{width:38px;text-align:right;font-weight:800;font-size:.85rem}
-
-/* ===== ACTION SECTIONS ===== */
 .action-section{border-radius:var(--radius-lg);padding:1.3rem 1.4rem;margin-bottom:1.1rem;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:#fff}
 .action-section.export{background:linear-gradient(135deg,#1e3a5c 0%,#2563eb 100%)}
 .action-section.dossier{background:linear-gradient(135deg,#059669 0%,#10b981 100%)}
@@ -98,16 +84,12 @@ button{font-family:inherit}
 .export-btn:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
 .export-btn.solid{background:#fff;color:var(--primary)}
 .export-btn.solid:hover{background:#f1f5f9}
-
-/* ===== CHIPS ===== */
 .chips-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.1rem}
 .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:22px;font-size:.8rem;font-weight:600;border:1.5px solid var(--border);background:var(--bg-white);color:var(--text-secondary);cursor:pointer;transition:all .15s}
 .chip:hover{border-color:var(--text-muted);background:var(--bg-light)}
 .chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 .chip .chip-count{background:rgba(0,0,0,.08);padding:.05rem .45rem;border-radius:10px;font-size:.72rem}
 .chip.active .chip-count{background:rgba(255,255,255,.25)}
-
-/* ===== TABLE ===== */
 .card{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
 .card-header{padding:1.1rem 1.35rem;border-bottom:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem}
 .card-title{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
@@ -166,6 +148,29 @@ tbody tr:last-child td{border-bottom:none}
 .page-btn:disabled{opacity:.4;cursor:not-allowed}
 .page-current{font-size:.8rem;font-weight:700;color:var(--primary);min-width:70px;text-align:center}
 
+/* ===== MODAL CONFIRMATION CENTRÉ ===== */
+.confirm-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(6px);z-index:4000;justify-content:center;align-items:center;padding:1rem}
+.confirm-overlay.open{display:flex}
+.confirm-box{background:var(--bg-white);border-radius:var(--radius-xl);box-shadow:0 25px 60px rgba(0,0,0,.3);max-width:440px;width:100%;padding:2.2rem 2rem;animation:confirmIn .25s ease-out;text-align:center}
+@keyframes confirmIn{from{opacity:0;transform:translateY(-20px) scale(.96)}to{opacity:1;transform:none}}
+.confirm-icon{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.1rem}
+.confirm-icon.info{background:var(--info-light);color:var(--info)}
+.confirm-icon.warning{background:var(--warning-light);color:var(--warning)}
+.confirm-icon.danger{background:var(--danger-light);color:var(--danger)}
+.confirm-icon.success{background:var(--success-light);color:var(--success)}
+.confirm-title{font-size:1.15rem;font-weight:800;color:var(--text);margin-bottom:.6rem}
+.confirm-message{font-size:.9rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1.5rem}
+.confirm-actions{display:flex;gap:.7rem;justify-content:center}
+.confirm-actions .btn{min-width:120px;padding:.6rem 1.2rem}
+
+/* ===== LOADING OVERLAY CENTRÉ ===== */
+.loading-overlay{display:none;position:fixed;inset:0;background:rgba(255,255,255,.8);backdrop-filter:blur(4px);z-index:3500;justify-content:center;align-items:center;flex-direction:column;gap:1.2rem}
+.loading-overlay.open{display:flex}
+.spinner{width:60px;height:60px;border:5px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:1rem;font-weight:700;color:var(--text);text-align:center}
+.loading-sub{font-size:.82rem;color:var(--text-muted);text-align:center}
+
 /* ===== MODAL CANDIDAT ===== */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(5px);z-index:2000;justify-content:center;align-items:center;padding:1.25rem}
 .modal-overlay.open{display:flex}
@@ -218,27 +223,6 @@ tbody tr:last-child td{border-bottom:none}
 .form-group textarea{width:100%;min-height:90px;padding:.7rem;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.85rem;resize:vertical}
 .form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,58,92,.12)}
 
-/* ===== MODAL CONFIRMATION CUSTOM ===== */
-.confirm-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(5px);z-index:3000;justify-content:center;align-items:center;padding:1rem}
-.confirm-overlay.open{display:flex}
-.confirm-box{background:var(--bg-white);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);max-width:420px;width:100%;padding:2rem 1.5rem;animation:modalIn .25s ease-out;text-align:center}
-.confirm-icon{width:64px;height:64px;border-radius:50%;background:var(--warning-light);color:var(--warning);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1rem}
-.confirm-icon.danger{background:var(--danger-light);color:var(--danger)}
-.confirm-icon.info{background:var(--info-light);color:var(--info)}
-.confirm-icon.success{background:var(--success-light);color:var(--success)}
-.confirm-title{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:.5rem}
-.confirm-message{font-size:.9rem;color:var(--text-secondary);line-height:1.5;margin-bottom:1.5rem}
-.confirm-actions{display:flex;gap:.6rem;justify-content:center}
-.confirm-actions .btn{min-width:110px}
-
-/* ===== LOADING OVERLAY ===== */
-.loading-overlay{display:none;position:fixed;inset:0;background:rgba(255,255,255,.75);backdrop-filter:blur(3px);z-index:2500;justify-content:center;align-items:center;flex-direction:column;gap:1rem}
-.loading-overlay.open{display:flex}
-.spinner{width:56px;height:56px;border:5px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin 0.9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.loading-text{font-size:.95rem;font-weight:600;color:var(--text)}
-.loading-sub{font-size:.78rem;color:var(--text-muted)}
-
 /* ===== FLOATING PROGRESS ===== */
 .floating-progress{position:fixed;bottom:24px;right:24px;width:360px;background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:1.25rem;z-index:1500;display:none;border-left:4px solid var(--warning)}
 .floating-progress.active{display:block;animation:slideUp .3s ease-out}
@@ -252,7 +236,7 @@ tbody tr:last-child td{border-bottom:none}
 .fp-detail{font-size:.76rem;color:var(--text-muted);line-height:1.5}
 
 /* ===== TOAST ===== */
-.toast-container{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:.5rem;align-items:center}
+.toast-container{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:5000;display:flex;flex-direction:column;gap:.5rem;align-items:center}
 .toast{background:var(--bg-white);border:1px solid var(--border);border-left:4px solid var(--primary);padding:.8rem 1.2rem;border-radius:10px;box-shadow:var(--shadow-lg);min-width:280px;max-width:440px;animation:toastIn .3s ease-out;font-size:.86rem;font-weight:500}
 .toast.success{border-left-color:var(--success)}.toast.error{border-left-color:var(--danger)}.toast.info{border-left-color:var(--info)}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -287,9 +271,7 @@ tbody tr:last-child td{border-bottom:none}
   <main class="dash-main">
     <div id="section-overview">
       <div class="page-header"><div><h1 class="dash-title">Vue d'ensemble</h1><p class="dash-subtitle">Synthèse des candidatures et indicateurs clés <span class="analysed-tag">Analyse automatique</span></p></div><button class="btn btn-primary btn-sm" onclick="refreshAll()">Actualiser</button></div>
-
       <div id="context-banner" class="context-banner ok"><span class="cb-text">Tout est à jour - aucune analyse en attente.</span></div>
-
       <div class="stats-grid">
         <div class="stat-card" onclick="quickFilter('')"><div class="stat-icon">👥</div><div class="stat-value color-blue" id="s-total">–</div><div class="stat-label">Candidatures</div><div class="stat-hint">Tous postes confondus</div></div>
         <div class="stat-card amber" onclick="quickFilter('en_attente')"><div class="stat-icon">⌛</div><div class="stat-value color-amber" id="s-attente">–</div><div class="stat-label">En attente</div><div class="stat-hint">À analyser</div></div>
@@ -297,7 +279,6 @@ tbody tr:last-child td{border-bottom:none}
         <div class="stat-card purple" onclick="quickFilter('entretien')"><div class="stat-icon">🗓</div><div class="stat-value color-purple" id="s-entretien">–</div><div class="stat-label">Entretiens</div><div class="stat-hint">Vivier à évaluer</div></div>
         <div class="stat-card red" onclick="quickFilter('rejete')"><div class="stat-icon">✖</div><div class="stat-value color-red" id="s-rejete">–</div><div class="stat-label">Rejetés</div><div class="stat-hint">Critères non atteints</div></div>
       </div>
-
       <div class="chart-grid">
         <div class="chart-box"><h4>Répartition par statut</h4>
           <div class="donut-wrap"><svg viewBox="0 0 36 36" width="190" height="190">
@@ -311,7 +292,6 @@ tbody tr:last-child td{border-bottom:none}
         </div>
         <div class="chart-box"><h4>Candidatures par poste</h4><div class="bar-chart" id="bar-chart"><div class="empty-state"><p>Chargement…</p></div></div></div>
       </div>
-
       <div class="action-section export">
         <div><h3>Exporter les rapports</h3><p class="as-sub">Téléchargez les données filtrées au format de votre choix</p></div>
         <div class="export-controls">
@@ -320,38 +300,34 @@ tbody tr:last-child td{border-bottom:none}
           <input type="date" id="export-date-start" class="form-control" style="max-width:140px"><input type="date" id="export-date-end" class="form-control" style="max-width:140px">
           <input type="number" id="export-min-score" class="form-control" style="max-width:90px" placeholder="Score min">
           <div class="export-buttons">
-            <button class="export-btn solid" onclick="exportReport('excel')">Excel</button>
-            <button class="export-btn solid" onclick="exportReport('csv')">CSV</button>
-            <button class="export-btn solid" onclick="exportReport('pdf')">PDF</button>
-            <button class="export-btn solid" onclick="exportReport('word')">Word</button>
+            <button class="export-btn solid" onclick="confirmExport('excel')">Excel</button>
+            <button class="export-btn solid" onclick="confirmExport('csv')">CSV</button>
+            <button class="export-btn solid" onclick="confirmExport('pdf')">PDF</button>
+            <button class="export-btn solid" onclick="confirmExport('word')">Word</button>
           </div>
         </div>
       </div>
-
       <div class="action-section dossier">
         <div><h3>Dossiers candidats</h3><p class="as-sub">Téléchargez les pièces jointes (CV, lettres, certificats) en ZIP</p></div>
         <div class="export-controls">
           <select id="dossier-poste-select" class="form-control" style="max-width:200px"><option value="">Tous les postes</option></select>
           <input type="date" id="dossier-date-start" class="form-control" style="max-width:140px"><input type="date" id="dossier-date-end" class="form-control" style="max-width:140px">
-          <button class="export-btn solid" style="color:#059669" onclick="downloadAllDossiers()">Télécharger ZIP</button>
+          <button class="export-btn solid" style="color:#059669" onclick="confirmDownloadZip()">Télécharger ZIP</button>
         </div>
       </div>
-
       <div class="action-section reanalyze">
         <div><h3>Réanalyse des postes actifs</h3><p class="as-sub" id="reanalyze-info-text">Relance l'analyse automatique uniquement pour les postes ouverts</p></div>
         <div class="export-controls">
           <select id="reanalyze-poste-select" class="form-control" style="max-width:230px"><option value="">Tous les postes actifs</option></select>
-          <button class="export-btn solid" style="color:#d97706" onclick="triggerManualReanalyze()">Lancer la réanalyse</button>
+          <button class="export-btn solid" style="color:#d97706" onclick="confirmManualReanalyze()">Lancer la réanalyse</button>
           <span id="reanalyze-status" class="export-btn solid" style="display:none;color:#d97706"></span>
         </div>
       </div>
-
       <div class="card" style="margin-top:1.4rem">
         <div class="card-header"><h3 class="card-title">Dernières candidatures <span class="analysed-tag">Auto</span></h3><button class="btn btn-ghost btn-sm" onclick="showSection('candidats',document.getElementById('nav-candidats'))">Voir tout →</button></div>
         <div id="recent-table"><div class="empty-state"><p>Chargement…</p></div></div>
       </div>
     </div>
-
     <div id="section-candidats" style="display:none">
       <div class="page-header"><div><h1 class="dash-title">Gestion des Candidats</h1><p class="dash-subtitle">Consultez, évaluez et gérez les dossiers <span class="analysed-tag">Analyse automatique</span></p></div></div>
       <div class="card">
@@ -384,7 +360,7 @@ tbody tr:last-child td{border-bottom:none}
   </main>
 </div>
 
-<!-- MODAL CONFIRMATION CUSTOM -->
+<!-- MODAL CONFIRMATION CENTRÉ -->
 <div class="confirm-overlay" id="confirm-overlay">
   <div class="confirm-box">
     <div class="confirm-icon" id="confirm-icon">⚠</div>
@@ -392,16 +368,16 @@ tbody tr:last-child td{border-bottom:none}
     <div class="confirm-message" id="confirm-message">Êtes-vous sûr ?</div>
     <div class="confirm-actions">
       <button class="btn btn-outline" onclick="closeConfirm(false)">Annuler</button>
-      <button class="btn btn-primary" id="confirm-ok-btn" onclick="closeConfirm(true)">OK</button>
+      <button class="btn btn-primary" id="confirm-ok-btn" onclick="closeConfirm(true)">Confirmer</button>
     </div>
   </div>
 </div>
 
-<!-- LOADING OVERLAY -->
+<!-- LOADING OVERLAY CENTRÉ -->
 <div class="loading-overlay" id="loading-overlay">
   <div class="spinner"></div>
-  <div class="loading-text">Chargement en cours…</div>
-  <div class="loading-sub">Veuillez patienter</div>
+  <div class="loading-text" id="loading-text">Chargement en cours…</div>
+  <div class="loading-sub" id="loading-sub">Veuillez patienter</div>
 </div>
 
 <!-- MODAL CANDIDAT -->
@@ -417,11 +393,11 @@ tbody tr:last-child td{border-bottom:none}
     <div class="form-group"><label>Notes internes</label><textarea id="modal-note" placeholder="Observations, points forts, réserves…"></textarea></div>
   </div>
   <div class="modal-footer">
-    <button class="btn btn-success btn-sm" onclick="updateStatut('retenu')">Retenir</button>
-    <button class="btn btn-warning btn-sm" onclick="updateStatut('entretien')">Entretien</button>
-    <button class="btn btn-danger btn-sm" onclick="updateStatut('rejete')">Rejeter</button>
+    <button class="btn btn-success btn-sm" onclick="confirmUpdateStatut('retenu')">Retenir</button>
+    <button class="btn btn-warning btn-sm" onclick="confirmUpdateStatut('entretien')">Entretien</button>
+    <button class="btn btn-danger btn-sm" onclick="confirmUpdateStatut('rejete')">Rejeter</button>
     <button class="btn btn-info btn-sm" onclick="openEmailModal()">Email</button>
-    <button class="btn btn-outline btn-sm" onclick="reanalyzeOne()">Réanalyser</button>
+    <button class="btn btn-outline btn-sm" onclick="confirmReanalyzeOne()">Réanalyser</button>
     <button class="btn btn-ghost btn-sm" onclick="closeModal()">Fermer</button>
   </div>
 </div></div>
@@ -493,16 +469,16 @@ document.getElementById('sidebar-avatar').textContent=nomRH.charAt(0).toUpperCas
 function logout(){localStorage.clear();window.location.href='login.html';}
 function authH(){return{'Authorization':'Bearer '+jwtToken,'Content-Type':'application/json'};}
 
-/* ===== MODAL CONFIRMATION CUSTOM ===== */
+/* ===== MODAL CONFIRMATION CENTRÉ ===== */
 function showConfirm(message,title,icon,type){
   return new Promise(function(resolve){
     document.getElementById('confirm-title').textContent=title||'Confirmation';
     document.getElementById('confirm-message').textContent=message;
     var iconEl=document.getElementById('confirm-icon');
     iconEl.textContent=icon||'⚠';
-    iconEl.className='confirm-icon '+(type||'');
+    iconEl.className='confirm-icon '+(type||'info');
     var okBtn=document.getElementById('confirm-ok-btn');
-    okBtn.className='btn '+(type==='danger'?'btn-danger':type==='success'?'btn-success':type==='info'?'btn-info':'btn-primary');
+    okBtn.className='btn '+(type==='danger'?'btn-danger':type==='success'?'btn-success':type==='warning'?'btn-warning':type==='info'?'btn-info':'btn-primary');
     okBtn.textContent=type==='danger'?'Confirmer':'OK';
     confirmCallback=resolve;
     document.getElementById('confirm-overlay').classList.add('open');
@@ -513,10 +489,10 @@ function closeConfirm(result){
   if(confirmCallback){var cb=confirmCallback;confirmCallback=null;cb(result);}
 }
 
-/* ===== LOADING OVERLAY ===== */
+/* ===== LOADING OVERLAY CENTRÉ ===== */
 function showLoading(text,sub){
-  document.querySelector('.loading-text').textContent=text||'Chargement en cours…';
-  document.querySelector('.loading-sub').textContent=sub||'Veuillez patienter';
+  document.getElementById('loading-text').textContent=text||'Chargement en cours…';
+  document.getElementById('loading-sub').textContent=sub||'Veuillez patienter';
   document.getElementById('loading-overlay').classList.add('open');
 }
 function hideLoading(){document.getElementById('loading-overlay').classList.remove('open');}
@@ -621,7 +597,7 @@ function renderTable(){var tb=document.getElementById('candidats-tbody'),pg=docu
       '<td class="synth-cell">'+motif+'</td>'+
       '<td class="td-actions"><button class="btn btn-primary btn-sm" onclick="openModal(\''+c.id+'\')">Dossier</button>'+
       '<button class="btn btn-info btn-sm" onclick="quickEmail(\''+c.id+'\')">Email</button>'+
-      '<button class="btn btn-outline btn-sm" onclick="quickReanalyze(\''+c.id+'\')">Réanalyser</button></td></tr>';}
+      '<button class="btn btn-outline btn-sm" onclick="confirmQuickReanalyze(\''+c.id+'\')">Réanalyser</button></td></tr>';}
   tb.innerHTML=h;
   pg.style.display='flex';
   document.getElementById('page-info').textContent='Affichage '+(start+1)+'-'+Math.min(start+pageSize,filteredData.length)+' sur '+filteredData.length+' candidats';
@@ -656,13 +632,55 @@ function openModal(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCa
   renderScoreBig(c);renderAnalyseResume(c);renderMotifs(c);document.getElementById('modal-note').value=c.note||'';
   document.getElementById('modal-candidat').classList.add('open');}
 
-async function updateStatut(statut){if(!currentC){showToast('Aucun candidat','error');return;}var note=document.getElementById('modal-note').value;if(statut==='rejete'&&!note)note='Rejeté manuellement par le recruteur';
-  var ok=await showConfirm('Modifier le statut de '+currentC.prenom+' '+currentC.nom+' en "'+statut+'" ?','Confirmation de statut','ℹ','info');
+/* ===== ACTIONS AVEC CONFIRMATION ===== */
+async function confirmUpdateStatut(statut){
+  if(!currentC){showToast('Aucun candidat','error');return;}
+  var note=document.getElementById('modal-note').value;
+  var labels={retenu:'Retenir ce candidat',entretien:'Convoquer en entretien',rejete:'Rejeter ce candidat'};
+  var msgs={retenu:'Confirmer la mise en statut "Retenu" pour '+currentC.prenom+' '+currentC.nom+' ?',entretien:'Confirmer la convocation en entretien pour '+currentC.prenom+' '+currentC.nom+' ?',rejete:'Confirmer le rejet de '+currentC.prenom+' '+currentC.nom+' ?'};
+  var ok=await showConfirm(msgs[statut]||'Confirmer cette action ?',labels[statut]||'Confirmation','ℹ','info');
   if(!ok)return;
+  if(statut==='rejete'&&!note)note='Rejeté manuellement par le recruteur';
   try{var res=await fetch(API+'/recruteur/candidats/'+currentC.id+'/statut',{method:'PUT',headers:authH(),body:JSON.stringify({statut:statut,note:note})});
     if(res.ok){var idx=-1;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===currentC.id)idx=i;if(idx!==-1){allCandidats[idx].statut=statut;allCandidats[idx].note=note;}
       showToast('Statut mis à jour : '+statut,'success');closeModal();fetchCandidats();fetchStats();}
     else{var d=await res.json().catch(function(){return{};});showToast(d.error||'Erreur','error');}}catch(e){showToast('Erreur connexion','error');}}
+
+async function confirmReanalyzeOne(){
+  if(!currentC)return;
+  var ok=await showConfirm("Relancer l'analyse de cette candidature ?",'Confirmation de réanalyse','⟳','info');
+  if(!ok)return;
+  try{var res=await fetch(API+'/recruteur/reanalyze-one/'+currentC.id,{method:'POST',headers:authH()});if(res.ok){showToast('Analyse relancée','success');var t=setInterval(async function(){var rr=await fetch(API+'/recruteur/candidats/'+currentC.id,{headers:authH()});var cd=await rr.json();
+    if(cd.analyse_status==='completed'){clearInterval(t);var idx=-1;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===currentC.id)idx=i;if(idx!==-1){allCandidats[idx]=cd;allCandidats[idx].score_breakdown_parsed=parseJSONField(cd.score_breakdown);allCandidats[idx].flags_eliminatoires_parsed=parseJSONField(cd.flags_eliminatoires);allCandidats[idx].analyse_details_parsed=parseJSONField(cd.analyse_details);openModal(cd.token);}fetchCandidats();showToast('Analyse terminée','success');}},4000);setTimeout(function(){clearInterval(t);},120000);}
+    else{var data=await res.json().catch(function(){return{};});showToast(data.error||'Erreur','error');}}catch(e){showToast('Erreur: '+e.message,'error');}}
+
+async function confirmQuickReanalyze(id){
+  var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c)return;
+  var ok=await showConfirm("Relancer l'analyse de "+c.prenom+' '+c.nom+' ?','Confirmation de réanalyse','⟳','info');
+  if(!ok)return;
+  try{var res=await fetch(API+'/recruteur/reanalyze-one/'+id,{method:'POST',headers:authH()});if(res.ok){showToast('Analyse relancée','success');var t=setInterval(async function(){var rr=await fetch(API+'/recruteur/candidats/'+id,{headers:authH()});var cd=await rr.json();if(cd.analyse_status==='completed'||cd.analyse_status==='error'){clearInterval(t);fetchCandidats();showToast('Analyse terminée','success');}},4000);setTimeout(function(){clearInterval(t);},120000);}
+    else{var data=await res.json().catch(function(){return{};});showToast(data.error||'Erreur','error');}}catch(e){showToast('Erreur: '+e.message,'error');}}
+
+async function confirmManualReanalyze(){
+  var p=document.getElementById('reanalyze-poste-select').value;
+  var msg=p?'Réanalyser tous les candidats du poste "'+shortPoste(p)+'" ?':'Réanalyser tous les candidats des postes actifs ? Cette opération peut prendre du temps.';
+  var ok=await showConfirm(msg,'Confirmation de réanalyse globale','⟳','warning');
+  if(!ok)return;
+  var url=p?API+'/recruteur/reanalyze-poste/'+encodeURIComponent(p):API+'/recruteur/reanalyze-all';showToast('Lancement de la réanalyse…','info');
+  fetch(url,{method:'POST',headers:authH()}).then(function(r){return r.json();}).then(function(d){if(d.reanalyzed_count!==undefined&&d.reanalyzed_count>0){showToast('Réanalyse lancée : '+d.reanalyzed_count+' candidats','success');startReanalyzePolling();}else if(d.message&&d.message.indexOf('Aucun')!==-1)showToast(d.message,'info');else showToast(d.message||'Erreur lors de la réanalyse','warning');fetchCandidats();fetchStats();}).catch(function(e){showToast('Erreur: '+e.message,'error');});}
+
+async function confirmDownloadZip(){
+  var ok=await showConfirm('Télécharger les dossiers candidats en ZIP ?','Téléchargement ZIP','📦','info');
+  if(!ok)return;
+  await downloadAllDossiers();
+}
+
+async function confirmExport(format){
+  var labels={excel:'Excel',csv:'CSV',pdf:'PDF',word:'Word'};
+  var ok=await showConfirm('Générer le rapport au format '+labels[format]+' ?','Export de rapport','📊','info');
+  if(!ok)return;
+  await exportReport(format);
+}
 
 async function downloadFile(fn){if(!fn)return;try{showToast('Chargement du fichier…','info');var res=await fetch(API+'/recruteur/uploads/'+encodeURIComponent(fn),{headers:{'Authorization':'Bearer '+jwtToken}});if(!res.ok)throw new Error(res.status);var blob=await res.blob();var url=URL.createObjectURL(blob);window.open(url,'_blank');setTimeout(function(){URL.revokeObjectURL(url);},60000);}catch(e){showToast('Fichier indisponible','error');}}
 
@@ -676,32 +694,12 @@ async function downloadAllDossiers(){try{var p=new URLSearchParams();var v=docum
     if(d.status==='done'){clearInterval(zipPollingInterval);fp.classList.add('completed');document.getElementById('floating-progress-title').textContent='ZIP prêt';setTimeout(function(){fp.classList.remove('active');hideLoading();},2500);var dr=await fetch(API+'/recruteur/dossiers/zip/download/'+zipJobId,{headers:authH()});var blob=await dr.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download='dossiers_'+Date.now()+'.zip';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);showToast('ZIP téléchargé','success');}
     else if(d.status==='error'){clearInterval(zipPollingInterval);fp.classList.remove('active');hideLoading();showToast('Erreur: '+(d.error||'Inconnue'),'error');}}catch(e){}},2000);}catch(error){hideLoading();showToast('Erreur: '+error.message,'error');}}
 
-async function triggerManualReanalyze(){var p=document.getElementById('reanalyze-poste-select').value;
-  var msg=p?'Réanalyser tous les candidats du poste "'+shortPoste(p)+'" ?':'Réanalyser tous les candidats des postes actifs ? Cette opération peut prendre du temps.';
-  var ok=await showConfirm(msg,'Confirmation de réanalyse','⟳','info');
-  if(!ok)return;
-  var url=p?API+'/recruteur/reanalyze-poste/'+encodeURIComponent(p):API+'/recruteur/reanalyze-all';showToast('Lancement de la réanalyse…','info');
-  fetch(url,{method:'POST',headers:authH()}).then(function(r){return r.json();}).then(function(d){if(d.reanalyzed_count!==undefined&&d.reanalyzed_count>0){showToast('Réanalyse lancée : '+d.reanalyzed_count+' candidats','success');startReanalyzePolling();}else if(d.message&&d.message.indexOf('Aucun')!==-1)showToast(d.message,'info');else showToast(d.message||'Erreur lors de la réanalyse','warning');fetchCandidats();fetchStats();}).catch(function(e){showToast('Erreur: '+e.message,'error');});}
-
 function startReanalyzePolling(){if(reanalyzePollingInterval)clearInterval(reanalyzePollingInterval);checkReanalyzeStatus();reanalyzePollingInterval=setInterval(checkReanalyzeStatus,3000);setTimeout(function(){if(reanalyzePollingInterval){clearInterval(reanalyzePollingInterval);reanalyzePollingInterval=null;}},300000);}
 async function checkReanalyzeStatus(){try{var r=await fetch(API+'/recruteur/reanalyze-status',{headers:authH()});if(!r.ok)return;var d=await r.json();updateProgressWidget(d.processed||0,d.total||0,d.in_progress);var el=document.getElementById('reanalyze-status');
   if(d.in_progress&&d.total>0){el.style.display='inline-flex';el.textContent=d.processed+'/'+d.total;}else if(d.total>0){el.style.display='inline-flex';el.textContent='À jour';setTimeout(function(){el.style.display='none';},5000);}else el.style.display='none';
   if(!d.in_progress&&d.total>0&&d.processed>=d.total){if(reanalyzePollingInterval){clearInterval(reanalyzePollingInterval);reanalyzePollingInterval=null;}showToast('Réanalyse terminée','success');fetchCandidats();fetchStats();}}catch(error){}}
 function updateProgressWidget(pr,tot,inprog){var w=document.getElementById('floating-progress');if(!w)return;if(tot>0&&pr<tot){w.classList.add('active');w.classList.remove('completed');var pct=Math.round(pr/tot*100);document.getElementById('floating-progress-bar').style.width=pct+'%';document.getElementById('floating-progress-title').textContent='Réanalyse en cours…';document.getElementById('floating-progress-count').textContent=pr+'/'+tot+' ('+pct+'%)';document.getElementById('floating-progress-detail').textContent='Traitement des dossiers…';}
   else if(tot>0&&pr>=tot){w.classList.add('completed');document.getElementById('floating-progress-title').textContent='Réanalyse terminée';document.getElementById('floating-progress-count').textContent=pr+'/'+tot;document.getElementById('floating-progress-detail').textContent='Tous les dossiers sont à jour.';setTimeout(function(){w.classList.remove('active');},6000);}else w.classList.remove('active');}
-
-async function quickReanalyze(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c)return;
-  var ok=await showConfirm("Relancer l'analyse de "+c.prenom+' '+c.nom+' ?','Confirmation','⟳','info');
-  if(!ok)return;
-  try{var res=await fetch(API+'/recruteur/reanalyze-one/'+id,{method:'POST',headers:authH()});if(res.ok){showToast('Analyse relancée','success');var t=setInterval(async function(){var rr=await fetch(API+'/recruteur/candidats/'+id,{headers:authH()});var cd=await rr.json();if(cd.analyse_status==='completed'||cd.analyse_status==='error'){clearInterval(t);fetchCandidats();showToast('Analyse terminée','success');}},4000);setTimeout(function(){clearInterval(t);},120000);}
-    else{var data=await res.json().catch(function(){return{};});showToast(data.error||'Erreur','error');}}catch(e){showToast('Erreur: '+e.message,'error');}}
-
-async function reanalyzeOne(){if(!currentC)return;
-  var ok=await showConfirm("Relancer l'analyse de cette candidature ?",'Confirmation','⟳','info');
-  if(!ok)return;
-  try{var res=await fetch(API+'/recruteur/reanalyze-one/'+currentC.id,{method:'POST',headers:authH()});if(res.ok){showToast('Analyse relancée','success');var t=setInterval(async function(){var rr=await fetch(API+'/recruteur/candidats/'+currentC.id,{headers:authH()});var cd=await rr.json();
-    if(cd.analyse_status==='completed'){clearInterval(t);var idx=-1;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===currentC.id)idx=i;if(idx!==-1){allCandidats[idx]=cd;allCandidats[idx].score_breakdown_parsed=parseJSONField(cd.score_breakdown);allCandidats[idx].flags_eliminatoires_parsed=parseJSONField(cd.flags_eliminatoires);allCandidats[idx].analyse_details_parsed=parseJSONField(cd.analyse_details);openModal(cd.token);}fetchCandidats();showToast('Analyse terminée','success');}},4000);setTimeout(function(){clearInterval(t);},120000);}
-    else{var data=await res.json().catch(function(){return{};});showToast(data.error||'Erreur','error');}}catch(e){showToast('Erreur: '+e.message,'error');}}
 
 function openEmailModal(){if(!currentC){showToast('Aucun candidat','error');return;}buildEmail();document.getElementById('modal-email').classList.add('open');}
 function quickEmail(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c)return;currentC=c;buildEmail();document.getElementById('modal-email').classList.add('open');}
