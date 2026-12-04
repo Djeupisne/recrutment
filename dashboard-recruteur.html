@@ -9,6 +9,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);color:var(--text);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
 button{font-family:inherit}
+
+/* ===== NAVBAR ===== */
 .navbar{background:linear-gradient(135deg,#1a3a5c 0%,#2563eb 130%);color:#fff;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 1.75rem;position:sticky;top:0;z-index:1000;box-shadow:0 4px 18px rgba(26,58,92,.25)}
 .brand{display:flex;align-items:center;gap:.85rem}
 .brand-icon{width:38px;height:38px;background:rgba(255,255,255,.16);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.25rem}
@@ -17,6 +19,8 @@ button{font-family:inherit}
 .nav-links{display:flex;align-items:center;gap:1rem}
 .nav-user{font-size:.85rem;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:.5rem}
 .nav-user .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+
+/* ===== LAYOUT ===== */
 .dash-layout{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 64px)}
 .sidebar{background:var(--bg-white);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:64px;align-self:start}
 .sidebar-user{padding:0 1.25rem 1.4rem;border-bottom:1px solid var(--border-soft);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem}
@@ -37,6 +41,8 @@ button{font-family:inherit}
 .context-banner{border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.85rem;font-size:.9rem;font-weight:500;box-shadow:var(--shadow-sm)}
 .context-banner.ok{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;color:#166534}
 .context-banner.warn{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;color:#92400e}
+
+/* ===== STATS ===== */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1.1rem;margin-bottom:1.6rem}
 .stat-card{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.3rem;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;transition:transform .22s,box-shadow .22s;cursor:pointer}
 .stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
@@ -47,9 +53,16 @@ button{font-family:inherit}
 .stat-card.green .stat-icon{background:var(--success-light);color:var(--success)}
 .stat-card.red .stat-icon{background:var(--danger-light);color:var(--danger)}
 .stat-card.purple .stat-icon{background:var(--purple-light);color:var(--purple)}
-.stat-value{font-size:2rem;font-weight:800;letter-spacing:-1px}
+.stat-value{font-size:2rem;font-weight:800;letter-spacing:-1px;line-height:1}
+.stat-value.color-blue{color:var(--primary)}
+.stat-value.color-amber{color:var(--warning)}
+.stat-value.color-green{color:var(--success)}
+.stat-value.color-red{color:var(--danger)}
+.stat-value.color-purple{color:var(--purple)}
 .stat-label{font-size:.74rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-top:.35rem}
 .stat-hint{font-size:.72rem;color:var(--text-muted);margin-top:.4rem}
+
+/* ===== CHARTS ===== */
 .chart-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:1.1rem;margin-bottom:1.6rem}
 @media (max-width:1024px){.chart-grid{grid-template-columns:1fr}}
 .chart-box{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem;box-shadow:var(--shadow-sm)}
@@ -70,6 +83,8 @@ button{font-family:inherit}
 .bar-track{flex:1;height:10px;background:var(--bg-light);border-radius:6px;overflow:hidden}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--info));border-radius:6px;transition:width .6s ease;min-width:4px}
 .bar-val{width:38px;text-align:right;font-weight:800;font-size:.85rem}
+
+/* ===== ACTION SECTIONS ===== */
 .action-section{border-radius:var(--radius-lg);padding:1.3rem 1.4rem;margin-bottom:1.1rem;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:#fff}
 .action-section.export{background:linear-gradient(135deg,#1e3a5c 0%,#2563eb 100%)}
 .action-section.dossier{background:linear-gradient(135deg,#059669 0%,#10b981 100%)}
@@ -83,12 +98,16 @@ button{font-family:inherit}
 .export-btn:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
 .export-btn.solid{background:#fff;color:var(--primary)}
 .export-btn.solid:hover{background:#f1f5f9}
+
+/* ===== CHIPS ===== */
 .chips-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.1rem}
 .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:22px;font-size:.8rem;font-weight:600;border:1.5px solid var(--border);background:var(--bg-white);color:var(--text-secondary);cursor:pointer;transition:all .15s}
 .chip:hover{border-color:var(--text-muted);background:var(--bg-light)}
 .chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 .chip .chip-count{background:rgba(0,0,0,.08);padding:.05rem .45rem;border-radius:10px;font-size:.72rem}
 .chip.active .chip-count{background:rgba(255,255,255,.25)}
+
+/* ===== TABLE ===== */
 .card{background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
 .card-header{padding:1.1rem 1.35rem;border-bottom:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem}
 .card-title{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:.5rem}
@@ -111,7 +130,7 @@ tbody tr:last-child td{border-bottom:none}
 .badge-pending{background:var(--warning-light);color:#92400e}
 .badge-retained{background:var(--success-light);color:#166534}
 .badge-rejected{background:var(--danger-light);color:#991b1b}
-.badge-interview{background:var(--info-light);color:#1e40af}
+.badge-interview{background:var(--warning-light);color:#b45309}
 .badge-mrc{background:var(--purple-light);color:var(--purple);font-size:.62rem;padding:.15rem .5rem}
 .score-wrap{display:flex;flex-direction:column;gap:.3rem;min-width:120px}
 .score-line{display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
@@ -146,6 +165,8 @@ tbody tr:last-child td{border-bottom:none}
 .page-btn:hover:not(:disabled){background:var(--primary-light);color:var(--primary);border-color:var(--primary)}
 .page-btn:disabled{opacity:.4;cursor:not-allowed}
 .page-current{font-size:.8rem;font-weight:700;color:var(--primary);min-width:70px;text-align:center}
+
+/* ===== MODAL CANDIDAT ===== */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(5px);z-index:2000;justify-content:center;align-items:center;padding:1.25rem}
 .modal-overlay.open{display:flex}
 .modal{background:var(--bg-white);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);max-height:92vh;overflow:hidden;display:flex;flex-direction:column;animation:modalIn .25s ease-out;max-width:980px;width:100%}
@@ -196,21 +217,46 @@ tbody tr:last-child td{border-bottom:none}
 .form-group label{display:block;font-size:.72rem;font-weight:700;color:var(--text-secondary);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.4px}
 .form-group textarea{width:100%;min-height:90px;padding:.7rem;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.85rem;resize:vertical}
 .form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,58,92,.12)}
+
+/* ===== MODAL CONFIRMATION CUSTOM ===== */
+.confirm-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(5px);z-index:3000;justify-content:center;align-items:center;padding:1rem}
+.confirm-overlay.open{display:flex}
+.confirm-box{background:var(--bg-white);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);max-width:420px;width:100%;padding:2rem 1.5rem;animation:modalIn .25s ease-out;text-align:center}
+.confirm-icon{width:64px;height:64px;border-radius:50%;background:var(--warning-light);color:var(--warning);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 1rem}
+.confirm-icon.danger{background:var(--danger-light);color:var(--danger)}
+.confirm-icon.info{background:var(--info-light);color:var(--info)}
+.confirm-icon.success{background:var(--success-light);color:var(--success)}
+.confirm-title{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:.5rem}
+.confirm-message{font-size:.9rem;color:var(--text-secondary);line-height:1.5;margin-bottom:1.5rem}
+.confirm-actions{display:flex;gap:.6rem;justify-content:center}
+.confirm-actions .btn{min-width:110px}
+
+/* ===== LOADING OVERLAY ===== */
+.loading-overlay{display:none;position:fixed;inset:0;background:rgba(255,255,255,.75);backdrop-filter:blur(3px);z-index:2500;justify-content:center;align-items:center;flex-direction:column;gap:1rem}
+.loading-overlay.open{display:flex}
+.spinner{width:56px;height:56px;border:5px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:.95rem;font-weight:600;color:var(--text)}
+.loading-sub{font-size:.78rem;color:var(--text-muted)}
+
+/* ===== FLOATING PROGRESS ===== */
 .floating-progress{position:fixed;bottom:24px;right:24px;width:360px;background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:1.25rem;z-index:1500;display:none;border-left:4px solid var(--warning)}
 .floating-progress.active{display:block;animation:slideUp .3s ease-out}
 .floating-progress.completed{border-left-color:var(--success)}
 @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .fp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem;font-weight:700;font-size:.9rem}
 .fp-head .spin{display:inline-block;animation:spin 1.6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
 .progress-bar-bg{background:#e5e7eb;height:8px;border-radius:5px;overflow:hidden;margin-bottom:.5rem}
 .progress-bar-fill{background:linear-gradient(90deg,#d97706,#f59e0b);height:100%;width:0%;transition:width .5s;border-radius:5px}
 .floating-progress.completed .progress-bar-fill{background:linear-gradient(90deg,#16a34a,#22c55e)}
 .fp-detail{font-size:.76rem;color:var(--text-muted);line-height:1.5}
+
+/* ===== TOAST ===== */
 .toast-container{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:.5rem;align-items:center}
 .toast{background:var(--bg-white);border:1px solid var(--border);border-left:4px solid var(--primary);padding:.8rem 1.2rem;border-radius:10px;box-shadow:var(--shadow-lg);min-width:280px;max-width:440px;animation:toastIn .3s ease-out;font-size:.86rem;font-weight:500}
 .toast.success{border-left-color:var(--success)}.toast.error{border-left-color:var(--danger)}.toast.info{border-left-color:var(--info)}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
 @media (max-width:992px){.dash-layout{grid-template-columns:1fr}.sidebar{display:none}.dash-main{padding:1.25rem}.action-section{flex-direction:column;align-items:stretch}.export-controls{justify-content:flex-start;width:100%}.floating-progress{width:calc(100% - 2rem);left:1rem;right:1rem}}
 @media (max-width:576px){.export-buttons{flex-direction:column;width:100%}.export-btn{width:100%}.td-actions{flex-direction:column}.td-actions .btn{width:100%}.stats-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -245,11 +291,11 @@ tbody tr:last-child td{border-bottom:none}
       <div id="context-banner" class="context-banner ok"><span class="cb-text">Tout est à jour - aucune analyse en attente.</span></div>
 
       <div class="stats-grid">
-        <div class="stat-card" onclick="quickFilter('')"><div class="stat-icon">👥</div><div class="stat-value" id="s-total">–</div><div class="stat-label">Candidatures</div><div class="stat-hint">Tous postes confondus</div></div>
-        <div class="stat-card amber" onclick="quickFilter('en_attente')"><div class="stat-icon">⌛</div><div class="stat-value" id="s-attente">–</div><div class="stat-label">En attente</div><div class="stat-hint">À analyser</div></div>
-        <div class="stat-card green" onclick="quickFilter('retenu')"><div class="stat-icon">✔</div><div class="stat-value" id="s-retenu">–</div><div class="stat-label">Retenus</div><div class="stat-hint">Entretien prioritaire</div></div>
-        <div class="stat-card purple" onclick="quickFilter('entretien')"><div class="stat-icon">🗓</div><div class="stat-value" id="s-entretien">–</div><div class="stat-label">Entretiens</div><div class="stat-hint">Vivier à évaluer</div></div>
-        <div class="stat-card red" onclick="quickFilter('rejete')"><div class="stat-icon">✖</div><div class="stat-value" id="s-rejete">–</div><div class="stat-label">Rejetés</div><div class="stat-hint">Critères non atteints</div></div>
+        <div class="stat-card" onclick="quickFilter('')"><div class="stat-icon">👥</div><div class="stat-value color-blue" id="s-total">–</div><div class="stat-label">Candidatures</div><div class="stat-hint">Tous postes confondus</div></div>
+        <div class="stat-card amber" onclick="quickFilter('en_attente')"><div class="stat-icon">⌛</div><div class="stat-value color-amber" id="s-attente">–</div><div class="stat-label">En attente</div><div class="stat-hint">À analyser</div></div>
+        <div class="stat-card green" onclick="quickFilter('retenu')"><div class="stat-icon">✔</div><div class="stat-value color-green" id="s-retenu">–</div><div class="stat-label">Retenus</div><div class="stat-hint">Entretien prioritaire</div></div>
+        <div class="stat-card purple" onclick="quickFilter('entretien')"><div class="stat-icon">🗓</div><div class="stat-value color-purple" id="s-entretien">–</div><div class="stat-label">Entretiens</div><div class="stat-hint">Vivier à évaluer</div></div>
+        <div class="stat-card red" onclick="quickFilter('rejete')"><div class="stat-icon">✖</div><div class="stat-value color-red" id="s-rejete">–</div><div class="stat-label">Rejetés</div><div class="stat-hint">Critères non atteints</div></div>
       </div>
 
       <div class="chart-grid">
@@ -338,6 +384,27 @@ tbody tr:last-child td{border-bottom:none}
   </main>
 </div>
 
+<!-- MODAL CONFIRMATION CUSTOM -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-icon" id="confirm-icon">⚠</div>
+    <div class="confirm-title" id="confirm-title">Confirmation</div>
+    <div class="confirm-message" id="confirm-message">Êtes-vous sûr ?</div>
+    <div class="confirm-actions">
+      <button class="btn btn-outline" onclick="closeConfirm(false)">Annuler</button>
+      <button class="btn btn-primary" id="confirm-ok-btn" onclick="closeConfirm(true)">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Chargement en cours…</div>
+  <div class="loading-sub">Veuillez patienter</div>
+</div>
+
+<!-- MODAL CANDIDAT -->
 <div class="modal-overlay" id="modal-candidat"><div class="modal">
   <div class="modal-header"><h3 id="modal-title">Dossier</h3><button class="modal-close" onclick="closeModal()">×</button></div>
   <div class="modal-body">
@@ -359,6 +426,7 @@ tbody tr:last-child td{border-bottom:none}
   </div>
 </div></div>
 
+<!-- MODAL EMAIL -->
 <div class="modal-overlay" id="modal-email"><div class="modal" style="max-width:620px">
   <div class="modal-header"><h3>Préparer l'Email</h3><button class="modal-close" onclick="document.getElementById('modal-email').classList.remove('open')">×</button></div>
   <div class="modal-body">
@@ -378,6 +446,7 @@ var API=window.location.hostname==="localhost"?"http://localhost:5000/api":"http
 var jwtToken=localStorage.getItem('rh_token');
 var allCandidats=[],currentC=null,reanalyzePollingInterval=null,postesActifs=[],zipJobId=null,zipPollingInterval=null,filterTimeout=null;
 var filteredData=[],currentPage=1,pageSize=20;
+var confirmCallback=null;
 
 var POSTES_CONFIG={
   "Chef de Division MRC (Multinationale et Regionale Corporate)":{max:14,prioritaire:11,potentiel:9},
@@ -424,6 +493,34 @@ document.getElementById('sidebar-avatar').textContent=nomRH.charAt(0).toUpperCas
 function logout(){localStorage.clear();window.location.href='login.html';}
 function authH(){return{'Authorization':'Bearer '+jwtToken,'Content-Type':'application/json'};}
 
+/* ===== MODAL CONFIRMATION CUSTOM ===== */
+function showConfirm(message,title,icon,type){
+  return new Promise(function(resolve){
+    document.getElementById('confirm-title').textContent=title||'Confirmation';
+    document.getElementById('confirm-message').textContent=message;
+    var iconEl=document.getElementById('confirm-icon');
+    iconEl.textContent=icon||'⚠';
+    iconEl.className='confirm-icon '+(type||'');
+    var okBtn=document.getElementById('confirm-ok-btn');
+    okBtn.className='btn '+(type==='danger'?'btn-danger':type==='success'?'btn-success':type==='info'?'btn-info':'btn-primary');
+    okBtn.textContent=type==='danger'?'Confirmer':'OK';
+    confirmCallback=resolve;
+    document.getElementById('confirm-overlay').classList.add('open');
+  });
+}
+function closeConfirm(result){
+  document.getElementById('confirm-overlay').classList.remove('open');
+  if(confirmCallback){var cb=confirmCallback;confirmCallback=null;cb(result);}
+}
+
+/* ===== LOADING OVERLAY ===== */
+function showLoading(text,sub){
+  document.querySelector('.loading-text').textContent=text||'Chargement en cours…';
+  document.querySelector('.loading-sub').textContent=sub||'Veuillez patienter';
+  document.getElementById('loading-overlay').classList.add('open');
+}
+function hideLoading(){document.getElementById('loading-overlay').classList.remove('open');}
+
 function showToast(m,t){var c=document.getElementById('toast-container');if(!c)return;var el=document.createElement('div');el.className='toast '+(t||'info');el.textContent=m;c.appendChild(el);setTimeout(function(){el.remove();},3800);}
 function parseJSONField(r){if(!r)return null;try{return typeof r==='string'?JSON.parse(r):r;}catch(e){return null;}}
 function fmtDate(iso){if(!iso)return '-';try{return new Date(iso).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});}catch{return '-';}}
@@ -436,17 +533,11 @@ function getDisplayStatus(c){var st=c.statut;if(st==='retenu')return 'retenu';if
 function badgePill(s){var cls={en_attente:'badge-pending',retenu:'badge-retained',rejete:'badge-rejected',entretien:'badge-interview'};var lbl={en_attente:'En attente',retenu:'Retenu',rejete:'Rejeté',entretien:'Entretien'};return '<span class="badge '+(cls[s]||'badge-pending')+'">'+(lbl[s]||s)+'</span>';}
 function scoreBarHTML(score,max){var pct=Math.round(score/max*100);var cls=pct>=75?'hi':pct>=50?'mid':'lo';return '<div class="score-wrap"><div class="score-line"><span class="score-num">'+score+'<small>/'+max+'</small></span></div><div class="score-bar"><div class="score-bar-fill '+cls+'" style="width:'+pct+'%"></div></div></div>';}
 
-/* ===== DONUT CORRIGÉ : offset négatif pour empiler les segments ===== */
 function renderDonut(d){
   var total=d.total||1;
   var segs=[{id:'arc-attente',val:d.en_attente},{id:'arc-retenu',val:d.retenu},{id:'arc-entretien',val:d.entretien},{id:'arc-rejete',val:d.rejete}];
   var cumul=0;
-  for(var i=0;i<segs.length;i++){
-    var s=segs[i],pct=(s.val/total)*100,el=document.getElementById(s.id);
-    el.setAttribute('stroke-dasharray',pct+' '+(100-pct));
-    el.setAttribute('stroke-dashoffset',String(-cumul));
-    cumul+=pct;
-  }
+  for(var i=0;i<segs.length;i++){var s=segs[i],pct=(s.val/total)*100,el=document.getElementById(s.id);el.setAttribute('stroke-dasharray',pct+' '+(100-pct));el.setAttribute('stroke-dashoffset',String(-cumul));cumul+=pct;}
   var leg=[{c:'#d97706',l:'En attente',v:d.en_attente,k:'en_attente'},{c:'#16a34a',l:'Retenu',v:d.retenu,k:'retenu'},{c:'#2563eb',l:'Entretien',v:d.entretien,k:'entretien'},{c:'#dc2626',l:'Rejeté',v:d.rejete,k:'rejete'}];
   var h='';for(var j=0;j<leg.length;j++)h+='<span onclick="quickFilter(\''+leg[j].k+'\')"><span class="legend-dot" style="background:'+leg[j].c+'"></span>'+leg[j].l+' <span class="legend-val">'+leg[j].v+'</span></span>';
   document.getElementById('donut-legend').innerHTML=h;
@@ -472,12 +563,12 @@ function renderAnalyseResume(c){var sb=c.score_breakdown_parsed||{},d=c.analyse_
 function renderScoreBig(c){var total=parseInt(c.score)||0,max=getScoreMax(c.poste),pct=Math.round(total/max*100);var cls=pct>=75?'hi':pct>=50?'mid':'lo';var col=pct>=75?'var(--success)':pct>=50?'var(--warning)':'var(--danger)';var se=getSeuils(c.poste);
   document.getElementById('score-big').innerHTML='<div><div class="sb-num" style="color:'+col+'">'+total+'</div><div class="sb-max">/ '+max+'</div></div><div class="sb-meta"><div style="font-size:.78rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px">Score global</div><div class="sb-bar"><div class="sb-bar-fill '+cls+'" style="width:'+pct+'%"></div></div><div class="sb-labels"><span>Rejet &lt;'+se.potentiel+'</span><span>Potentiel '+se.potentiel+'</span><span>Prioritaire ≥'+se.prioritaire+'</span></div></div>';}
 
-async function fetchStats(){try{var res=await fetch(API+'/recruteur/stats',{headers:authH()});if(res.status===401){logout();return;}if(!res.ok)return;var all=await fetch(API+'/recruteur/candidats',{headers:authH()});if(all.ok){var data=await all.json(),total=data.length,r=0,e=0,j=0,p=0;
+async function fetchStats(){showLoading('Actualisation des statistiques…','Chargement des données');try{var res=await fetch(API+'/recruteur/stats',{headers:authH()});if(res.status===401){hideLoading();logout();return;}if(!res.ok){hideLoading();return;}var all=await fetch(API+'/recruteur/candidats',{headers:authH()});if(all.ok){var data=await all.json(),total=data.length,r=0,e=0,j=0,p=0;
   for(var i=0;i<data.length;i++){var s=getDisplayStatus(data[i]);if(s==='retenu')r++;else if(s==='entretien')e++;else if(s==='rejete')j++;else p++;}
   document.getElementById('s-total').textContent=total;document.getElementById('s-attente').textContent=p;document.getElementById('s-retenu').textContent=r;document.getElementById('s-rejete').textContent=j;document.getElementById('s-entretien').textContent=e;document.getElementById('donut-total').textContent=total;
   renderDonut({total:total,en_attente:p,retenu:r,entretien:e,rejete:j});renderChips({total:total,en_attente:p,retenu:r,entretien:e,rejete:j});
   var cb=document.getElementById('context-banner');if(p>0){cb.className='context-banner warn';cb.innerHTML='<span class="cb-text"><strong>'+p+' dossier(s)</strong> en attente d\'analyse - lancez une réanalyse si besoin.</span>';}else{cb.className='context-banner ok';cb.innerHTML='<span class="cb-text">Tout est à jour - <strong>'+total+' dossiers</strong> analysés.</span>';}}
-  renderBarChart((await res.json()).by_poste||[]);}catch(e){console.error('fetchStats:',e);}}
+  renderBarChart((await res.json()).by_poste||[]);}catch(e){console.error('fetchStats:',e);}finally{hideLoading();}}
 
 function renderChips(st){var c=[{k:'',l:'Tous',v:st.total},{k:'retenu',l:'Retenus',v:st.retenu},{k:'entretien',l:'Entretiens',v:st.entretien},{k:'en_attente',l:'En attente',v:st.en_attente},{k:'rejete',l:'Rejetés',v:st.rejete}];var cur=document.getElementById('f-statut').value;var h='';for(var i=0;i<c.length;i++)h+='<span class="chip'+(c[i].k===cur?' active':'')+'" onclick="quickFilter(\''+c[i].k+'\')">'+c[i].l+' <span class="chip-count">'+c[i].v+'</span></span>';document.getElementById('chips-bar').innerHTML=h;}
 function quickFilter(s){document.getElementById('f-statut').value=s;showSection('candidats',document.getElementById('nav-candidats'));applyFilters();}
@@ -485,7 +576,7 @@ function renderBarChart(by){var el=document.getElementById('bar-chart');if(!by||
 
 async function fetchPostesActifs(){try{var res=await fetch(API+'/postes',{headers:authH()});if(res.ok){var d=await res.json();postesActifs=d.postes_actifs||[];var sel=document.getElementById('reanalyze-poste-select');while(sel.options.length>1)sel.remove(1);for(var i=0;i<postesActifs.length;i++){var o=document.createElement('option');o.value=postesActifs[i];o.textContent=shortPoste(postesActifs[i]);sel.appendChild(o);}var it=document.getElementById('reanalyze-info-text');it.textContent=postesActifs.length===1?'1 poste actif : "'+shortPoste(postesActifs[0])+'"':(postesActifs.length>1?postesActifs.length+' postes actifs':'Aucun poste actif');}}catch(e){console.warn(e);}}
 
-async function fetchCandidats(){try{var res=await fetch(API+'/recruteur/candidats',{headers:authH()});if(res.status===401){logout();return;}if(!res.ok){showToast('Erreur chargement','error');return;}allCandidats=await res.json();
+async function fetchCandidats(){showLoading('Chargement des candidats…','Récupération des dossiers');try{var res=await fetch(API+'/recruteur/candidats',{headers:authH()});if(res.status===401){hideLoading();logout();return;}if(!res.ok){hideLoading();showToast('Erreur chargement','error');return;}allCandidats=await res.json();
   for(var i=0;i<allCandidats.length;i++){var c=allCandidats[i];
     if(c.score_breakdown&&!c.score_breakdown_parsed)c.score_breakdown_parsed=parseJSONField(c.score_breakdown);
     if(c.flags_eliminatoires&&!c.flags_eliminatoires_parsed)c.flags_eliminatoires_parsed=parseJSONField(c.flags_eliminatoires);
@@ -494,7 +585,7 @@ async function fetchCandidats(){try{var res=await fetch(API+'/recruteur/candidat
     if(c.attestation_filenames&&!c.attestation_filenames_parsed){try{c.attestation_filenames_parsed=JSON.parse(c.attestation_filenames);}catch(e){c.attestation_filenames_parsed=[];}}}
   populatePosteFilter(allCandidats);populateExportSelects(allCandidats);renderRecent(allCandidats);applyFilters();fetchStats();
   var mm=document.getElementById('sidebar-model');if(allCandidats.length){var mu=allCandidats[0].score_breakdown_parsed&&allCandidats[0].score_breakdown_parsed.model_used;mm.textContent=mu||'Nemotron 3 Ultra';}
-  }catch(e){console.error(e);showToast('Erreur de connexion au serveur','error');document.getElementById('candidats-tbody').innerHTML='<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--danger)">Impossible de charger les données.</td></tr>';}}
+  }catch(e){console.error(e);showToast('Erreur de connexion au serveur','error');document.getElementById('candidats-tbody').innerHTML='<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--danger)">Impossible de charger les données.</td></tr>';}finally{hideLoading();}}
 
 function populatePosteFilter(data){var sel=document.getElementById('f-poste'),ps=[];for(var i=0;i<data.length;i++)if(data[i].poste&&ps.indexOf(data[i].poste)===-1)ps.push(data[i].poste);ps.sort();while(sel.options.length>1)sel.remove(1);for(var j=0;j<ps.length;j++){var o=document.createElement('option');o.value=ps[j];o.textContent=shortPoste(ps[j]);sel.appendChild(o);}}
 function populateExportSelects(data){var ps=[];for(var i=0;i<data.length;i++)if(data[i].poste&&ps.indexOf(data[i].poste)===-1)ps.push(data[i].poste);ps.sort();['export-poste-select','dossier-poste-select'].forEach(function(id){var sel=document.getElementById(id);if(!sel)return;while(sel.options.length>1)sel.remove(1);ps.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=shortPoste(p);sel.appendChild(o);});});}
@@ -509,7 +600,6 @@ function applyFilters(){var q=document.getElementById('f-search').value.toLowerC
 function renderChipsFromFiltered(r){var st={total:r.length,en_attente:0,retenu:0,entretien:0,rejete:0};for(var i=0;i<r.length;i++){var s=getDisplayStatus(r[i]);if(st[s]!==undefined)st[s]++;}renderChips(st);}
 function applyFiltersDebounced(){clearTimeout(filterTimeout);filterTimeout=setTimeout(applyFilters,300);}
 
-/* ===== PAGINATION ===== */
 function totalPages(){return Math.max(1,Math.ceil(filteredData.length/pageSize));}
 function changePageSize(v){pageSize=parseInt(v)||20;currentPage=1;renderTable();}
 function prevPage(){if(currentPage>1){currentPage--;renderTable();}}
@@ -541,8 +631,7 @@ function renderTable(){var tb=document.getElementById('candidats-tbody'),pg=docu
 
 function renderRecent(data){var c=document.getElementById('recent-table');var sl=data.slice(0).sort(function(a,b){return (b.date_candidature||'').localeCompare(a.date_candidature||'');}).slice(0,6);
   if(!sl.length){c.innerHTML='<div class="empty-state"><p>Aucune candidature.</p></div>';return;}
-  var h='<div class="table-wrap"><table><thead><tr><th>Candidat</th><th>Poste</th><th>Date</th><th>Statut</th><th>Score</th><th></th></tr></thead><tbody>';
-  for(var i=0;i<sl.length;i++){var x=sl[i],max=getScoreMax(x.poste),sc=Math.max(0,Math.min(max,parseInt(x.score)||0));
+  var h='<div class="table-wrap"><table><thead><tr><th>Candidat</th><th>Poste</th><th>Date</th><th>Statut</th><th>Score</th><th></th></tr></thead><tbody>';for(var i=0;i<sl.length;i++){var x=sl[i],max=getScoreMax(x.poste),sc=Math.max(0,Math.min(max,parseInt(x.score)||0));
     h+='<tr style="cursor:pointer" onclick="openModal(\''+x.id+'\')"><td><div class="cand-name">'+escHtml(x.prenom)+' '+escHtml(x.nom)+'</div><div class="cand-email">'+escHtml(x.email)+'</div></td>'+
     '<td class="poste-cell">'+escHtml(shortPoste(x.poste))+'</td><td style="font-size:.78rem;color:var(--text-muted)">'+fmtDateRel(x.date_candidature)+'</td>'+
     '<td>'+badgePill(getDisplayStatus(x))+'</td><td>'+scoreBarHTML(sc,max)+'</td>'+
@@ -568,6 +657,8 @@ function openModal(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCa
   document.getElementById('modal-candidat').classList.add('open');}
 
 async function updateStatut(statut){if(!currentC){showToast('Aucun candidat','error');return;}var note=document.getElementById('modal-note').value;if(statut==='rejete'&&!note)note='Rejeté manuellement par le recruteur';
+  var ok=await showConfirm('Modifier le statut de '+currentC.prenom+' '+currentC.nom+' en "'+statut+'" ?','Confirmation de statut','ℹ','info');
+  if(!ok)return;
   try{var res=await fetch(API+'/recruteur/candidats/'+currentC.id+'/statut',{method:'PUT',headers:authH(),body:JSON.stringify({statut:statut,note:note})});
     if(res.ok){var idx=-1;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===currentC.id)idx=i;if(idx!==-1){allCandidats[idx].statut=statut;allCandidats[idx].note=note;}
       showToast('Statut mis à jour : '+statut,'success');closeModal();fetchCandidats();fetchStats();}
@@ -576,16 +667,19 @@ async function updateStatut(statut){if(!currentC){showToast('Aucun candidat','er
 async function downloadFile(fn){if(!fn)return;try{showToast('Chargement du fichier…','info');var res=await fetch(API+'/recruteur/uploads/'+encodeURIComponent(fn),{headers:{'Authorization':'Bearer '+jwtToken}});if(!res.ok)throw new Error(res.status);var blob=await res.blob();var url=URL.createObjectURL(blob);window.open(url,'_blank');setTimeout(function(){URL.revokeObjectURL(url);},60000);}catch(e){showToast('Fichier indisponible','error');}}
 
 function getExportParams(){var p=new URLSearchParams();var v=document.getElementById('export-poste-select').value;if(v)p.append('poste',v);var s=document.getElementById('export-statut-select').value;if(s)p.append('statut',s);var ds=document.getElementById('export-date-start').value;if(ds)p.append('date_start',ds);var de=document.getElementById('export-date-end').value;if(de)p.append('date_end',de);var ms=document.getElementById('export-min-score').value;if(ms)p.append('min_score',ms);return p;}
-async function exportReport(format){try{var url=API+'/recruteur/export/'+format+'?'+getExportParams().toString();showToast('Génération du rapport…','info');var r=await fetch(url,{headers:authH()});if(!r.ok){var e=await r.json().catch(function(){return{};});throw new Error(e.error||'Erreur');}var blob=await r.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;var ext={excel:'xlsx',csv:'csv',pdf:'pdf',word:'docx'};a.download='rapport_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,-5)+'.'+(ext[format]||'xlsx');document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);showToast('Rapport téléchargé','success');}catch(error){showToast('Erreur: '+error.message,'error');}}
+async function exportReport(format){try{var url=API+'/recruteur/export/'+format+'?'+getExportParams().toString();showLoading('Génération du rapport '+format.toUpperCase()+'…','Préparation du fichier');var r=await fetch(url,{headers:authH()});if(!r.ok){hideLoading();var e=await r.json().catch(function(){return{};});throw new Error(e.error||'Erreur');}var blob=await r.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;var ext={excel:'xlsx',csv:'csv',pdf:'pdf',word:'docx'};a.download='rapport_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,-5)+'.'+(ext[format]||'xlsx');document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);hideLoading();showToast('Rapport téléchargé','success');}catch(error){hideLoading();showToast('Erreur: '+error.message,'error');}}
 
 async function downloadAllDossiers(){try{var p=new URLSearchParams();var v=document.getElementById('dossier-poste-select').value;if(v)p.append('poste',v);var ds=document.getElementById('dossier-date-start').value;if(ds)p.append('date_start',ds);var de=document.getElementById('dossier-date-end').value;if(de)p.append('date_end',de);
-  showToast('Démarrage de la génération ZIP…','info');var sr=await fetch(API+'/recruteur/dossiers/zip/start?'+p.toString(),{headers:authH()});if(!sr.ok)throw new Error('start');var sd=await sr.json();zipJobId=sd.job_id;var fp=document.getElementById('floating-progress');fp.classList.add('active');fp.classList.remove('completed');
-  if(zipPollingInterval)clearInterval(zipPollingInterval);zipPollingInterval=setInterval(async function(){try{var st=await fetch(API+'/recruteur/dossiers/zip/status/'+zipJobId,{headers:authH()});if(!st.ok){clearInterval(zipPollingInterval);fp.classList.remove('active');return;}var d=await st.json();var tot=d.total||0,pr=d.progress||0,pct=tot?Math.round(pr/tot*100):0;
+  showLoading('Démarrage de la génération ZIP…','Téléchargement des fichiers');var sr=await fetch(API+'/recruteur/dossiers/zip/start?'+p.toString(),{headers:authH()});if(!sr.ok){hideLoading();throw new Error('start');}var sd=await sr.json();zipJobId=sd.job_id;var fp=document.getElementById('floating-progress');fp.classList.add('active');fp.classList.remove('completed');
+  if(zipPollingInterval)clearInterval(zipPollingInterval);zipPollingInterval=setInterval(async function(){try{var st=await fetch(API+'/recruteur/dossiers/zip/status/'+zipJobId,{headers:authH()});if(!st.ok){clearInterval(zipPollingInterval);fp.classList.remove('active');hideLoading();return;}var d=await st.json();var tot=d.total||0,pr=d.progress||0,pct=tot?Math.round(pr/tot*100):0;
     document.getElementById('floating-progress-bar').style.width=pct+'%';document.getElementById('floating-progress-title').textContent='Génération du ZIP…';document.getElementById('floating-progress-count').textContent=pr+'/'+tot+' ('+pct+'%)';document.getElementById('floating-progress-detail').textContent='Téléchargement des fichiers…';
-    if(d.status==='done'){clearInterval(zipPollingInterval);fp.classList.add('completed');document.getElementById('floating-progress-title').textContent='ZIP prêt';setTimeout(function(){fp.classList.remove('active');},2500);var dr=await fetch(API+'/recruteur/dossiers/zip/download/'+zipJobId,{headers:authH()});var blob=await dr.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download='dossiers_'+Date.now()+'.zip';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);showToast('ZIP téléchargé','success');}
-    else if(d.status==='error'){clearInterval(zipPollingInterval);fp.classList.remove('active');showToast('Erreur: '+(d.error||'Inconnue'),'error');}}catch(e){}},2000);}catch(error){showToast('Erreur: '+error.message,'error');}}
+    if(d.status==='done'){clearInterval(zipPollingInterval);fp.classList.add('completed');document.getElementById('floating-progress-title').textContent='ZIP prêt';setTimeout(function(){fp.classList.remove('active');hideLoading();},2500);var dr=await fetch(API+'/recruteur/dossiers/zip/download/'+zipJobId,{headers:authH()});var blob=await dr.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download='dossiers_'+Date.now()+'.zip';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);showToast('ZIP téléchargé','success');}
+    else if(d.status==='error'){clearInterval(zipPollingInterval);fp.classList.remove('active');hideLoading();showToast('Erreur: '+(d.error||'Inconnue'),'error');}}catch(e){}},2000);}catch(error){hideLoading();showToast('Erreur: '+error.message,'error');}}
 
-function triggerManualReanalyze(){var p=document.getElementById('reanalyze-poste-select').value;if(!confirm(p?'Réanalyser tous les candidats du poste "'+shortPoste(p)+'" ?':'Réanalyser tous les candidats des postes actifs ? Cette opération peut prendre du temps.'))return;
+async function triggerManualReanalyze(){var p=document.getElementById('reanalyze-poste-select').value;
+  var msg=p?'Réanalyser tous les candidats du poste "'+shortPoste(p)+'" ?':'Réanalyser tous les candidats des postes actifs ? Cette opération peut prendre du temps.';
+  var ok=await showConfirm(msg,'Confirmation de réanalyse','⟳','info');
+  if(!ok)return;
   var url=p?API+'/recruteur/reanalyze-poste/'+encodeURIComponent(p):API+'/recruteur/reanalyze-all';showToast('Lancement de la réanalyse…','info');
   fetch(url,{method:'POST',headers:authH()}).then(function(r){return r.json();}).then(function(d){if(d.reanalyzed_count!==undefined&&d.reanalyzed_count>0){showToast('Réanalyse lancée : '+d.reanalyzed_count+' candidats','success');startReanalyzePolling();}else if(d.message&&d.message.indexOf('Aucun')!==-1)showToast(d.message,'info');else showToast(d.message||'Erreur lors de la réanalyse','warning');fetchCandidats();fetchStats();}).catch(function(e){showToast('Erreur: '+e.message,'error');});}
 
@@ -596,11 +690,15 @@ async function checkReanalyzeStatus(){try{var r=await fetch(API+'/recruteur/rean
 function updateProgressWidget(pr,tot,inprog){var w=document.getElementById('floating-progress');if(!w)return;if(tot>0&&pr<tot){w.classList.add('active');w.classList.remove('completed');var pct=Math.round(pr/tot*100);document.getElementById('floating-progress-bar').style.width=pct+'%';document.getElementById('floating-progress-title').textContent='Réanalyse en cours…';document.getElementById('floating-progress-count').textContent=pr+'/'+tot+' ('+pct+'%)';document.getElementById('floating-progress-detail').textContent='Traitement des dossiers…';}
   else if(tot>0&&pr>=tot){w.classList.add('completed');document.getElementById('floating-progress-title').textContent='Réanalyse terminée';document.getElementById('floating-progress-count').textContent=pr+'/'+tot;document.getElementById('floating-progress-detail').textContent='Tous les dossiers sont à jour.';setTimeout(function(){w.classList.remove('active');},6000);}else w.classList.remove('active');}
 
-async function quickReanalyze(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c)return;if(!confirm("Relancer l'analyse de "+c.prenom+' '+c.nom+' ?'))return;
+async function quickReanalyze(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c)return;
+  var ok=await showConfirm("Relancer l'analyse de "+c.prenom+' '+c.nom+' ?','Confirmation','⟳','info');
+  if(!ok)return;
   try{var res=await fetch(API+'/recruteur/reanalyze-one/'+id,{method:'POST',headers:authH()});if(res.ok){showToast('Analyse relancée','success');var t=setInterval(async function(){var rr=await fetch(API+'/recruteur/candidats/'+id,{headers:authH()});var cd=await rr.json();if(cd.analyse_status==='completed'||cd.analyse_status==='error'){clearInterval(t);fetchCandidats();showToast('Analyse terminée','success');}},4000);setTimeout(function(){clearInterval(t);},120000);}
     else{var data=await res.json().catch(function(){return{};});showToast(data.error||'Erreur','error');}}catch(e){showToast('Erreur: '+e.message,'error');}}
 
-async function reanalyzeOne(){if(!currentC)return;if(!confirm("Relancer l'analyse de cette candidature ?"))return;
+async function reanalyzeOne(){if(!currentC)return;
+  var ok=await showConfirm("Relancer l'analyse de cette candidature ?",'Confirmation','⟳','info');
+  if(!ok)return;
   try{var res=await fetch(API+'/recruteur/reanalyze-one/'+currentC.id,{method:'POST',headers:authH()});if(res.ok){showToast('Analyse relancée','success');var t=setInterval(async function(){var rr=await fetch(API+'/recruteur/candidats/'+currentC.id,{headers:authH()});var cd=await rr.json();
     if(cd.analyse_status==='completed'){clearInterval(t);var idx=-1;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===currentC.id)idx=i;if(idx!==-1){allCandidats[idx]=cd;allCandidats[idx].score_breakdown_parsed=parseJSONField(cd.score_breakdown);allCandidats[idx].flags_eliminatoires_parsed=parseJSONField(cd.flags_eliminatoires);allCandidats[idx].analyse_details_parsed=parseJSONField(cd.analyse_details);openModal(cd.token);}fetchCandidats();showToast('Analyse terminée','success');}},4000);setTimeout(function(){clearInterval(t);},120000);}
     else{var data=await res.json().catch(function(){return{};});showToast(data.error||'Erreur','error');}}catch(e){showToast('Erreur: '+e.message,'error');}}
@@ -608,11 +706,11 @@ async function reanalyzeOne(){if(!currentC)return;if(!confirm("Relancer l'analys
 function openEmailModal(){if(!currentC){showToast('Aucun candidat','error');return;}buildEmail();document.getElementById('modal-email').classList.add('open');}
 function quickEmail(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c)return;currentC=c;buildEmail();document.getElementById('modal-email').classList.add('open');}
 function buildEmail(){if(!currentC)return;var t=document.getElementById('email-type').value,n=currentC.prenom+' '+currentC.nom,p=currentC.poste;document.getElementById('ep-to').textContent=n+' <'+currentC.email+'>';document.getElementById('ep-subject').value=emailSubject(t,p);document.getElementById('ep-body').value=emailBody(t,n,p);}
-function emailSubject(t,p){var m={prioritaire:'Entretien prioritaire - '+p,vivier:'Vivier de réserve - '+p,refus:'Réponse à votre candidature - '+p};return m[t]||'Réponse - '+p;}
-function emailBody(t,n,p){var s='\n\nCordialement,\nL\'équipe Ressources Humaines\nRecrutBank';
-  if(t==='prioritaire')return'Madame, Monsieur '+n+',\n\nFélicitations. Votre candidature pour le poste de '+p+' a été retenue en priorité.\nVotre profil correspond aux exigences du poste selon notre analyse.\nNous vous contacterons rapidement pour convenir d\'un entretien.'+s;
-  if(t==='vivier')return'Madame, Monsieur '+n+',\n\nVotre candidature pour le poste de '+p+' a retenu notre attention.\nVotre profil présente des atouts intéressants. Nous prendrons contact avec vous prochainement.'+s;
-  return'Madame, Monsieur '+n+',\n\nNous vous remercions pour votre candidature au poste de '+p+'.\nAprès examen, votre dossier n\'a pas été retenu pour cette sélection.\nNous vous encourageons à postuler à de futures opportunités.'+s;}
+function emailSubject(t,poste){var m={prioritaire:'Entretien prioritaire - '+poste,vivier:'Vivier de réserve - '+poste,refus:'Réponse à votre candidature - '+poste};return m[t]||'Réponse - '+poste;}
+function emailBody(t,n,poste){var s='\n\nCordialement,\nL\'équipe Ressources Humaines\nRecrutBank';
+  if(t==='prioritaire')return'Madame, Monsieur '+n+',\n\nFélicitations. Votre candidature pour le poste de '+poste+' a été retenue en priorité.\nVotre profil correspond aux exigences du poste selon notre analyse.\nNous vous contacterons rapidement pour convenir d\'un entretien.'+s;
+  if(t==='vivier')return'Madame, Monsieur '+n+',\n\nVotre candidature pour le poste de '+poste+' a retenu notre attention.\nVotre profil présente des atouts intéressants. Nous prendrons contact avec vous prochainement.'+s;
+  return'Madame, Monsieur '+n+',\n\nNous vous remercions pour votre candidature au poste de '+poste+'.\nAprès examen, votre dossier n\'a pas été retenu pour cette sélection.\nNous vous encourageons à postuler à de futures opportunités.'+s;}
 function copyEmail(){var to=currentC?currentC.email:'',sub=document.getElementById('ep-subject').value,b=document.getElementById('ep-body').value;navigator.clipboard.writeText('À: '+to+'\nObjet: '+sub+'\n\n'+b).then(function(){showToast('Email copié','success');}).catch(function(){showToast('Sélectionnez le texte et Ctrl+C','info');});}
 function openMailClient(){if(!currentC)return;window.open('mailto:'+encodeURIComponent(currentC.email)+'?subject='+encodeURIComponent(document.getElementById('ep-subject').value)+'&body='+encodeURIComponent(document.getElementById('ep-body').value));}
 
