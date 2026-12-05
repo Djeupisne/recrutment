@@ -17,31 +17,78 @@ button{font-family:inherit}
 .nav-links{display:flex;align-items:center;gap:1rem}
 .nav-user{font-size:.85rem;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:.5rem}
 .nav-user .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+
+/* ===== LAYOUT PRINCIPAL ===== */
 .dash-layout{display:grid;grid-template-columns:var(--sidebar-width) 1fr;min-height:calc(100vh - 64px);transition:grid-template-columns .3s ease}
 .dash-layout.collapsed{grid-template-columns:var(--sidebar-collapsed) 1fr}
-.sidebar{background:var(--bg-white);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:64px;align-self:start;transition:all .3s ease;overflow:hidden}
-.sidebar-toggle{position:absolute;top:12px;right:-14px;width:28px;height:28px;background:var(--bg-white);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;color:var(--text-secondary);box-shadow:var(--shadow-sm);z-index:10;transition:all .2s}
+
+/* ===== SIDEBAR - PLEINE HAUTEUR ===== */
+.sidebar{
+  background:var(--bg-white);
+  border-right:1px solid var(--border);
+  position:sticky;
+  top:64px;
+  height:calc(100vh - 64px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  transition:width .3s ease;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+/* ===== BOUTON TOGGLE ===== */
+.sidebar-toggle{
+  position:absolute;
+  top:16px;
+  right:8px;
+  width:26px;
+  height:26px;
+  background:var(--bg-white);
+  border:1px solid var(--border);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:.75rem;
+  color:var(--text-secondary);
+  box-shadow:var(--shadow-sm);
+  z-index:10;
+  transition:all .3s ease;
+  padding:0;
+}
 .sidebar-toggle:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
 .dash-layout.collapsed .sidebar-toggle{transform:rotate(180deg)}
-.sidebar-user{padding:0 1.25rem 1.4rem;border-bottom:1px solid var(--border-soft);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;transition:all .3s}
-.dash-layout.collapsed .sidebar-user{padding:0 .5rem 1rem;justify-content:center}
+
+/* ===== USER SIDEBAR ===== */
+.sidebar-user{padding:1rem 1.25rem 1rem;border-bottom:1px solid var(--border-soft);display:flex;align-items:center;gap:.8rem;transition:all .3s;flex-shrink:0}
+.dash-layout.collapsed .sidebar-user{padding:.8rem .5rem;justify-content:center}
 .dash-layout.collapsed .sidebar-user .u-name,.dash-layout.collapsed .sidebar-user .u-role{display:none}
-.avatar{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--primary),var(--info));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0}
-.u-name{font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.u-role{font-size:.74rem;color:var(--text-muted);white-space:nowrap}
-.sidebar nav{display:flex;flex-direction:column;gap:3px;padding:0 .75rem}
-.dash-layout.collapsed .sidebar nav{padding:0 .5rem;align-items:center}
-.sidebar nav a{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;color:var(--text-secondary);text-decoration:none;font-size:.88rem;font-weight:500;border-radius:var(--radius);transition:all .18s;white-space:nowrap;overflow:hidden}
-.dash-layout.collapsed .sidebar nav a{padding:.7rem;justify-content:center}
+.avatar{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--primary),var(--info));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0}
+.u-name{font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-role{font-size:.72rem;color:var(--text-muted);white-space:nowrap}
+
+/* ===== NAVIGATION ===== */
+.sidebar nav{display:flex;flex-direction:column;gap:3px;padding:.75rem;flex:1;transition:all .3s}
+.dash-layout.collapsed .sidebar nav{padding:.5rem;align-items:center}
+.sidebar nav a{display:flex;align-items:center;gap:.75rem;padding:.65rem .85rem;color:var(--text-secondary);text-decoration:none;font-size:.85rem;font-weight:500;border-radius:var(--radius);transition:all .18s;white-space:nowrap;overflow:hidden}
+.dash-layout.collapsed .sidebar nav a{padding:.65rem;justify-content:center}
 .sidebar nav a:hover{background:var(--bg-light);color:var(--text)}
 .sidebar nav a.active{background:var(--primary-light);color:var(--primary);font-weight:600}
 .sidebar nav a .nav-text{transition:opacity .2s}
 .dash-layout.collapsed .sidebar nav a .nav-text{opacity:0;width:0;overflow:hidden}
-.sidebar-foot{margin-top:1.5rem;padding:0 1.25rem;font-size:.72rem;color:var(--text-muted);line-height:1.6;transition:all .3s}
-.dash-layout.collapsed .sidebar-foot{padding:0 .5rem;text-align:center}
+
+/* ===== FOOTER SIDEBAR ===== */
+.sidebar-foot{padding:1rem 1.25rem;font-size:.7rem;color:var(--text-muted);line-height:1.6;border-top:1px solid var(--border-soft);flex-shrink:0;transition:all .3s}
+.dash-layout.collapsed .sidebar-foot{padding:.5rem;text-align:center}
 .dash-layout.collapsed .sidebar-foot .model-chip,.dash-layout.collapsed .sidebar-foot div:not(:first-child){display:none}
-.sidebar-foot .model-chip{display:inline-flex;align-items:center;background:var(--purple-light);color:var(--purple);padding:.2rem .5rem;border-radius:8px;font-weight:600;font-size:.68rem;margin-top:.4rem}
-.dash-main{padding:2rem 2.25rem;overflow-x:hidden;transition:all .3s}
+.sidebar-foot .model-chip{display:inline-flex;align-items:center;background:var(--purple-light);color:var(--purple);padding:.2rem .5rem;border-radius:8px;font-weight:600;font-size:.65rem;margin-top:.3rem}
+
+/* ===== MAIN CONTENT ===== */
+.dash-main{padding:2rem 2.25rem;overflow-x:hidden;min-height:calc(100vh - 64px)}
 .page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.75rem;gap:1rem;flex-wrap:wrap}
 .dash-title{font-size:1.65rem;font-weight:800;letter-spacing:-.4px}
 .dash-subtitle{color:var(--text-muted);font-size:.88rem;margin-top:.25rem}
@@ -148,7 +195,7 @@ tbody tr:last-child td{border-bottom:none}
 .btn-outline:hover{background:var(--bg-light);color:var(--text)}
 .btn-ghost{background:transparent;color:var(--text-secondary);border:none}
 .btn-ghost:hover{background:var(--bg-light);color:var(--text)}
-.btn-text{background:transparent;border:none;color:var(--text-secondary);font-size:.78rem;font-weight:600;padding:.35rem .6rem;border-radius:6px}
+.btn-text{background:transparent;border:none;color:var(--text-secondary);font-size:.78rem;font-weight:600;padding:.35rem .6rem;border-radius:6px;cursor:pointer}
 .btn-text:hover{background:var(--bg-light);color:var(--text)}
 .btn-text.modifier{color:var(--info)}
 .btn-text.modifier:hover{background:var(--info-light)}
@@ -166,7 +213,7 @@ tbody tr:last-child td{border-bottom:none}
 .page-btn:disabled{opacity:.4;cursor:not-allowed}
 .page-current{font-size:.8rem;font-weight:700;color:var(--primary);min-width:70px;text-align:center}
 
-/* ===== MODAL CONFIRMATION CENTRÉ ===== */
+/* ===== MODAL CONFIRMATION ===== */
 .confirm-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(6px);z-index:4000;justify-content:center;align-items:center;padding:1rem}
 .confirm-overlay.open{display:flex}
 .confirm-box{background:var(--bg-white);border-radius:var(--radius-xl);box-shadow:0 25px 60px rgba(0,0,0,.3);max-width:440px;width:100%;padding:2.2rem 2rem;animation:confirmIn .25s ease-out;text-align:center}
@@ -181,7 +228,7 @@ tbody tr:last-child td{border-bottom:none}
 .confirm-actions{display:flex;gap:.7rem;justify-content:center}
 .confirm-actions .btn{min-width:120px;padding:.6rem 1.2rem}
 
-/* ===== LOADING OVERLAY CENTRÉ ===== */
+/* ===== LOADING ===== */
 .loading-overlay{display:none;position:fixed;inset:0;background:rgba(255,255,255,.8);backdrop-filter:blur(4px);z-index:3500;justify-content:center;align-items:center;flex-direction:column;gap:1.2rem}
 .loading-overlay.open{display:flex}
 .spinner{width:60px;height:60px;border:5px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .9s linear infinite}
@@ -242,7 +289,7 @@ tbody tr:last-child td{border-bottom:none}
 .form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,58,92,.12)}
 .form-group .help-text{font-size:.72rem;color:var(--text-muted);margin-top:.3rem;font-style:italic}
 
-/* ===== FORMULAIRE SIMPLIFIÉ POSTE ===== */
+/* ===== FORMULAIRE POSTE ===== */
 .critere-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.5rem}
 .critere-item{display:flex;gap:.5rem;align-items:center;background:var(--bg-light);padding:.5rem;border-radius:8px;border:1px solid var(--border-soft)}
 .critere-item input[type="text"]{flex:1;border:none;background:transparent;font-size:.85rem;padding:.3rem}
@@ -318,7 +365,7 @@ tbody tr:last-child td{border-bottom:none}
     <div class="sidebar-foot">
       <div>Moteur d'analyse</div>
       <span class="model-chip" id="sidebar-model">Chargement…</span>
-      <div style="margin-top:.6rem;font-size:.68rem">Analyse automatisée des dossiers</div>
+      <div style="margin-top:.4rem;font-size:.65rem">Analyse automatisée des dossiers</div>
     </div>
   </aside>
 
@@ -411,7 +458,6 @@ tbody tr:last-child td{border-bottom:none}
         </div>
       </div>
     </div>
-    
     <div id="section-postes" style="display:none">
       <div class="page-header">
         <div>
@@ -420,22 +466,11 @@ tbody tr:last-child td{border-bottom:none}
         </div>
         <button class="btn btn-primary" onclick="openPosteModal()">➕ Ajouter un poste</button>
       </div>
-      
       <div class="card">
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>Poste</th>
-                <th>Statut</th>
-                <th>Score Max</th>
-                <th>Seuils</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="postes-tbody">
-              <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted)">Chargement...</td></tr>
-            </tbody>
+            <thead><tr><th>Poste</th><th>Statut</th><th>Score Max</th><th>Seuils</th><th>Actions</th></tr></thead>
+            <tbody id="postes-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted)">Chargement...</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -547,25 +582,25 @@ tbody tr:last-child td{border-bottom:none}
       <hr class="section-divider">
       <div class="critere-section">
         <h5>🔴 Critères éliminatoires</h5>
-        <div class="help">Si un candidat ne respecte PAS l'un de ces critères, il est automatiquement rejeté. Ex: "Aucune expérience bancaire"</div>
+        <div class="help">Si un candidat ne respecte PAS l'un de ces critères, il est automatiquement rejeté.</div>
         <div class="critere-list" id="liste-eliminatoire"></div>
         <button class="add-critere-btn" onclick="ajouterCritere('liste-eliminatoire')">➕ Ajouter un critère</button>
       </div>
       <div class="critere-section">
         <h5>🟠 Points à vérifier dans le CV</h5>
-        <div class="help">Éléments que le système doit rechercher dans le CV. Ex: "A géré un portefeuille de clients"</div>
+        <div class="help">Éléments que le système doit rechercher dans le CV.</div>
         <div class="critere-list" id="liste-a-verifier"></div>
         <button class="add-critere-btn" onclick="ajouterCritere('liste-a-verifier')">➕ Ajouter un point</button>
       </div>
       <div class="critere-section">
         <h5>🟡 Signaux forts (candidat prioritaire)</h5>
-        <div class="help">Éléments qui font monter le score. Ex: "Certification bancaire reconnue"</div>
+        <div class="help">Éléments qui font monter le score.</div>
         <div class="critere-list" id="liste-signaux-forts"></div>
         <button class="add-critere-btn" onclick="ajouterCritere('liste-signaux-forts')">➕ Ajouter un signal</button>
       </div>
       <div class="critere-section">
         <h5>⚠️ Points d'attention</h5>
-        <div class="help">Éléments qui doivent alerter le recruteur. Ex: "Parcours exclusivement back-office"</div>
+        <div class="help">Éléments qui doivent alerter le recruteur.</div>
         <div class="critere-list" id="liste-points-attention"></div>
         <button class="add-critere-btn" onclick="ajouterCritere('liste-points-attention')">➕ Ajouter un point</button>
       </div>
@@ -906,7 +941,7 @@ function copyEmail(){var to=currentC?currentC.email:'',sub=document.getElementBy
 function openMailClient(){if(!currentC)return;window.open('mailto:'+encodeURIComponent(currentC.email)+'?subject='+encodeURIComponent(document.getElementById('ep-subject').value)+'&body='+encodeURIComponent(document.getElementById('ep-body').value));}
 
 // =====================================================================
-// GESTION DES POSTES - FORMULAIRE SIMPLIFIÉ
+// GESTION DES POSTES
 // =====================================================================
 async function fetchAdminPostes() {
     const tbody = document.getElementById('postes-tbody');
@@ -933,7 +968,6 @@ function renderPostesTable() {
         const statusBadge = p.is_actif 
             ? '<span class="badge badge-retained">Ouvert</span>' 
             : '<span class="badge badge-rejected">Clôturé</span>';
-        
         html += `<tr>
             <td><strong>${escHtml(p.poste)}</strong><br><small style="color:var(--text-muted)">${escHtml(p.description || '')}</small></td>
             <td>${statusBadge}</td>
@@ -949,32 +983,18 @@ function renderPostesTable() {
 }
 
 async function confirmEditPoste(posteName) {
-    const ok = await showConfirm(
-        'Voulez-vous modifier la configuration du poste "' + posteName + '" ?',
-        'Confirmation de modification',
-        '✏️',
-        'info'
-    );
+    const ok = await showConfirm('Voulez-vous modifier la configuration du poste "' + posteName + '" ?', 'Confirmation de modification', '✏️', 'info');
     if (!ok) return;
     const poste = allPostesConfig.find(p => p.poste === posteName);
     if (poste) openPosteModal(poste);
 }
 
 async function confirmDeletePoste(posteName) {
-    const ok = await showConfirm(
-        'Êtes-vous sûr de vouloir supprimer le poste "' + posteName + '" ?\n\n⚠️ Cette action est irréversible.\nSi des candidatures existent pour ce poste, la suppression sera refusée.',
-        'Confirmation de suppression',
-        '🗑️',
-        'danger'
-    );
+    const ok = await showConfirm('Êtes-vous sûr de vouloir supprimer le poste "' + posteName + '" ?\n\n⚠️ Cette action est irréversible.\nSi des candidatures existent pour ce poste, la suppression sera refusée.', 'Confirmation de suppression', '🗑️', 'danger');
     if (!ok) return;
-    
     showLoading('Suppression...', '');
     try {
-        const res = await fetch(API + '/admin/postes/' + encodeURIComponent(posteName), {
-            method: 'DELETE',
-            headers: authH()
-        });
+        const res = await fetch(API + '/admin/postes/' + encodeURIComponent(posteName), { method: 'DELETE', headers: authH() });
         if (res.ok) {
             showToast('Poste supprimé avec succès', 'success');
             delete POSTES_CONFIG[posteName];
@@ -983,33 +1003,22 @@ async function confirmDeletePoste(posteName) {
             const err = await res.json();
             showToast(err.error || 'Erreur lors de la suppression', 'error');
         }
-    } catch (e) {
-        showToast('Erreur de connexion', 'error');
-    } finally {
-        hideLoading();
-    }
+    } catch (e) { showToast('Erreur de connexion', 'error'); }
+    finally { hideLoading(); }
 }
 
 function updateToggleLabel() {
     const isChecked = document.getElementById('poste-is-actif').checked;
     const label = document.getElementById('toggle-label-text');
-    if (isChecked) {
-        label.textContent = 'Ouvert au recrutement';
-        label.className = 'toggle-label open';
-    } else {
-        label.textContent = 'Clôturé (ne reçoit plus de candidatures)';
-        label.className = 'toggle-label closed';
-    }
+    if (isChecked) { label.textContent = 'Ouvert au recrutement'; label.className = 'toggle-label open'; }
+    else { label.textContent = 'Clôturé (ne reçoit plus de candidatures)'; label.className = 'toggle-label closed'; }
 }
 
 function ajouterCritere(listeId, valeur = '') {
     const liste = document.getElementById(listeId);
     const item = document.createElement('div');
     item.className = 'critere-item';
-    item.innerHTML = `
-        <input type="text" placeholder="Tapez votre critère ici..." value="${escHtml(valeur)}">
-        <button class="remove-critere" onclick="this.parentElement.remove()" title="Supprimer">✕</button>
-    `;
+    item.innerHTML = `<input type="text" placeholder="Tapez votre critère ici..." value="${escHtml(valeur)}"><button class="remove-critere" onclick="this.parentElement.remove()" title="Supprimer">✕</button>`;
     liste.appendChild(item);
     item.querySelector('input').focus();
 }
@@ -1018,11 +1027,7 @@ function ajouterScore(nom = '', valeur = 1) {
     const liste = document.getElementById('liste-scores-max');
     const item = document.createElement('div');
     item.className = 'critere-item';
-    item.innerHTML = `
-        <input type="text" placeholder="Nom du critère (ex: expérience)" value="${escHtml(nom)}" style="flex:2">
-        <input type="number" placeholder="Score max" value="${valeur}" min="0" max="100" onchange="calculerTotalScores()">
-        <button class="remove-critere" onclick="this.parentElement.remove();calculerTotalScores()" title="Supprimer">✕</button>
-    `;
+    item.innerHTML = `<input type="text" placeholder="Nom du critère (ex: expérience)" value="${escHtml(nom)}" style="flex:2"><input type="number" placeholder="Score max" value="${valeur}" min="0" max="100" onchange="calculerTotalScores()"><button class="remove-critere" onclick="this.parentElement.remove();calculerTotalScores()" title="Supprimer">✕</button>`;
     liste.appendChild(item);
     if (!nom) item.querySelector('input').focus();
     calculerTotalScores();
@@ -1031,157 +1036,92 @@ function ajouterScore(nom = '', valeur = 1) {
 function calculerTotalScores() {
     const items = document.querySelectorAll('#liste-scores-max .critere-item');
     let total = 0;
-    items.forEach(item => {
-        const val = parseInt(item.querySelector('input[type="number"]').value) || 0;
-        total += val;
-    });
+    items.forEach(item => { total += parseInt(item.querySelector('input[type="number"]').value) || 0; });
     document.getElementById('total-scores').textContent = total;
     const maxTotal = parseInt(document.getElementById('poste-score-max').value) || 14;
     document.getElementById('total-max').textContent = maxTotal;
-    
     const totalEl = document.getElementById('total-scores').parentElement;
-    if (total === maxTotal) {
-        totalEl.style.background = 'var(--success-light)';
-        totalEl.style.color = 'var(--success)';
-    } else if (total > maxTotal) {
-        totalEl.style.background = 'var(--danger-light)';
-        totalEl.style.color = 'var(--danger)';
-    } else {
-        totalEl.style.background = 'var(--primary-light)';
-        totalEl.style.color = 'var(--primary)';
-    }
+    if (total === maxTotal) { totalEl.style.background = 'var(--success-light)'; totalEl.style.color = 'var(--success)'; }
+    else if (total > maxTotal) { totalEl.style.background = 'var(--danger-light)'; totalEl.style.color = 'var(--danger)'; }
+    else { totalEl.style.background = 'var(--primary-light)'; totalEl.style.color = 'var(--primary)'; }
 }
 
 document.addEventListener('DOMContentLoaded', function() {
     const scoreMaxInput = document.getElementById('poste-score-max');
-    if (scoreMaxInput) {
-        scoreMaxInput.addEventListener('input', calculerTotalScores);
-    }
+    if (scoreMaxInput) scoreMaxInput.addEventListener('input', calculerTotalScores);
 });
 
 function openPosteModal(posteData = null) {
     posteEnEdition = posteData;
     document.getElementById('modal-poste-title').textContent = posteData ? '✏️ Modifier le poste' : '➕ Ajouter un nouveau poste';
-    
     document.getElementById('poste-nom').value = posteData ? posteData.poste : '';
     document.getElementById('poste-desc').value = posteData ? (posteData.description || '') : '';
     document.getElementById('poste-is-actif').checked = posteData ? posteData.is_actif : true;
     document.getElementById('poste-score-max').value = posteData ? (posteData.score_max_total || 14) : 14;
     updateToggleLabel();
-    
     const seuils = posteData ? (posteData.seuils || {}) : {};
     document.getElementById('seuil-prioritaire').value = seuils.prioritaire !== undefined ? seuils.prioritaire : 11;
     document.getElementById('seuil-potentiel').value = seuils.potentiel !== undefined ? seuils.potentiel : 7;
-    
     document.getElementById('liste-eliminatoire').innerHTML = '';
     document.getElementById('liste-a-verifier').innerHTML = '';
     document.getElementById('liste-signaux-forts').innerHTML = '';
     document.getElementById('liste-points-attention').innerHTML = '';
     document.getElementById('liste-scores-max').innerHTML = '';
-    
     if (posteData) {
         (posteData.eliminatoire || []).forEach(c => ajouterCritere('liste-eliminatoire', c));
         (posteData.a_verifier || []).forEach(c => ajouterCritere('liste-a-verifier', c));
         (posteData.signaux_forts || []).forEach(c => ajouterCritere('liste-signaux-forts', c));
         (posteData.points_attention || []).forEach(c => ajouterCritere('liste-points-attention', c));
-        
         const scoresMax = posteData.scores_max || {};
-        Object.keys(scoresMax).forEach(key => {
-            ajouterScore(key, scoresMax[key]);
-        });
+        Object.keys(scoresMax).forEach(key => { ajouterScore(key, scoresMax[key]); });
     }
-    
     calculerTotalScores();
     document.getElementById('modal-poste').classList.add('open');
 }
 
-function closePosteModal() {
-    document.getElementById('modal-poste').classList.remove('open');
-    posteEnEdition = null;
-}
+function closePosteModal() { document.getElementById('modal-poste').classList.remove('open'); posteEnEdition = null; }
 
 async function confirmSavePoste() {
     const nom = document.getElementById('poste-nom').value.trim();
     if (!nom) { showToast('Le nom du poste est obligatoire', 'error'); return; }
-    
     const totalScores = parseInt(document.getElementById('total-scores').textContent) || 0;
     const maxTotal = parseInt(document.getElementById('poste-score-max').value) || 14;
-    
     const isEdit = !!posteEnEdition;
     const actionText = isEdit ? 'modifier' : 'créer';
     const warningText = totalScores !== maxTotal ? `\n\n⚠️ Attention : la somme des critères de notation (${totalScores}) ne correspond pas au score maximum (${maxTotal}).` : '';
-    
-    const ok = await showConfirm(
-        `Confirmer la ${actionText} du poste "${nom}" ?${warningText}`,
-        'Confirmation de sauvegarde',
-        '💾',
-        'warning'
-    );
+    const ok = await showConfirm(`Confirmer la ${actionText} du poste "${nom}" ?${warningText}`, 'Confirmation de sauvegarde', '💾', 'warning');
     if (!ok) return;
-
     const payload = {
-        poste: nom,
-        description: document.getElementById('poste-desc').value.trim(),
-        is_actif: document.getElementById('poste-is-actif').checked,
-        score_max_total: maxTotal,
-        seuils: {
-            prioritaire: parseInt(document.getElementById('seuil-prioritaire').value) || 11,
-            potentiel: parseInt(document.getElementById('seuil-potentiel').value) || 7
-        },
-        scores_max: getScoresMax(),
-        eliminatoire: getCriteres('liste-eliminatoire'),
-        a_verifier: getCriteres('liste-a-verifier'),
-        signaux_forts: getCriteres('liste-signaux-forts'),
+        poste: nom, description: document.getElementById('poste-desc').value.trim(),
+        is_actif: document.getElementById('poste-is-actif').checked, score_max_total: maxTotal,
+        seuils: { prioritaire: parseInt(document.getElementById('seuil-prioritaire').value) || 11, potentiel: parseInt(document.getElementById('seuil-potentiel').value) || 7 },
+        scores_max: getScoresMax(), eliminatoire: getCriteres('liste-eliminatoire'),
+        a_verifier: getCriteres('liste-a-verifier'), signaux_forts: getCriteres('liste-signaux-forts'),
         points_attention: getCriteres('liste-points-attention')
     };
-
     showLoading('Sauvegarde en cours...', 'Mise à jour de la configuration');
     try {
-        const res = await fetch(API + '/admin/postes', {
-            method: 'POST',
-            headers: authH(),
-            body: JSON.stringify(payload)
-        });
-        
+        const res = await fetch(API + '/admin/postes', { method: 'POST', headers: authH(), body: JSON.stringify(payload) });
         if (res.ok) {
             showToast('✅ Poste sauvegardé avec succès !', 'success');
-            closePosteModal();
-            fetchAdminPostes();
-            POSTES_CONFIG[nom] = {
-                max: payload.score_max_total,
-                prioritaire: payload.seuils.prioritaire,
-                potentiel: payload.seuils.potentiel
-            };
-        } else {
-            const err = await res.json();
-            showToast(err.error || 'Erreur lors de la sauvegarde', 'error');
-        }
-    } catch (e) {
-        showToast('Erreur de connexion', 'error');
-    } finally {
-        hideLoading();
-    }
+            closePosteModal(); fetchAdminPostes();
+            POSTES_CONFIG[nom] = { max: payload.score_max_total, prioritaire: payload.seuils.prioritaire, potentiel: payload.seuils.potentiel };
+        } else { const err = await res.json(); showToast(err.error || 'Erreur lors de la sauvegarde', 'error'); }
+    } catch (e) { showToast('Erreur de connexion', 'error'); }
+    finally { hideLoading(); }
 }
 
 function getCriteres(listeId) {
     const items = document.querySelectorAll('#' + listeId + ' .critere-item');
     const result = [];
-    items.forEach(item => {
-        const val = item.querySelector('input[type="text"]').value.trim();
-        if (val) result.push(val);
-    });
+    items.forEach(item => { const val = item.querySelector('input[type="text"]').value.trim(); if (val) result.push(val); });
     return result;
 }
 
 function getScoresMax() {
     const items = document.querySelectorAll('#liste-scores-max .critere-item');
     const result = {};
-    items.forEach(item => {
-        const inputs = item.querySelectorAll('input');
-        const nom = inputs[0].value.trim();
-        const val = parseInt(inputs[1].value) || 0;
-        if (nom) result[nom] = val;
-    });
+    items.forEach(item => { const inputs = item.querySelectorAll('input'); const nom = inputs[0].value.trim(); const val = parseInt(inputs[1].value) || 0; if (nom) result[nom] = val; });
     return result;
 }
 
