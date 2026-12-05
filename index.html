@@ -203,7 +203,7 @@ Utilisez le numéro de suivi dans la section <strong>Suivi de dossier</strong> c
 <div class="confirmation-overlay" id="confirmation-overlay">
 <div class="confirmation-box">
 <div class="confirmation-header">
-<div class="confirmation-icon">✅</div>
+<div class="confirmation-icon"></div>
 <h2>Candidature soumise avec succès !</h2>
 <p>Votre dossier a bien été reçu et est en cours de traitement</p>
 </div>
@@ -646,7 +646,7 @@ document.getElementById('candidature-form').addEventListener('submit', async fun
         console.error(err);
         alertDiv.innerHTML = `<div class="alert alert-error">⚠️ Impossible de contacter le serveur. Vérifiez votre connexion.</div>`;
     }
-    btn.innerHTML = '🚀 Soumettre ma candidature';
+    btn.innerHTML = 'Soumettre ma candidature';
     btn.disabled  = false;
 });
 
@@ -691,8 +691,8 @@ async function checkSuivi() {
             rejete: 'badge-rejected', entretien: 'badge-interview', exclu: 'badge-eliminated'
         };
         const labels = {
-            en_attente: '⏳ En attente', retenu: '✅ Retenu(e)',
-            rejete: '❌ Non retenu(e)', entretien: '📅 Convoqué(e) en entretien',
+            en_attente: '⏳ En attente', retenu: ' Retenu(e)',
+            rejete: ' Non retenu(e)', entretien: '📅 Convoqué(e) en entretien',
             exclu: '🚫 Éliminé(e) - Critères non satisfaits'
         };
         const messages = {
