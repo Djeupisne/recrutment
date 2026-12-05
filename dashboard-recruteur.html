@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tableau de Bord – Recrutement | RecrutBank</title>
 <style>
-:root{--primary:#1a3a5c;--primary-hover:#152d47;--primary-light:#e8eef5;--primary-soft:#f3f7fb;--success:#16a34a;--success-light:#dcfce7;--success-soft:#f0fdf4;--warning:#d97706;--warning-light:#fef3c7;--warning-soft:#fffbeb;--danger:#dc2626;--danger-light:#fee2e2;--danger-soft:#fef2f2;--info:#2563eb;--info-light:#dbeafe;--info-soft:#eff6ff;--purple:#7c3aed;--purple-light:#ede9fe;--text:#1a2433;--text-secondary:#475569;--text-muted:#94a3b8;--border:#e2e8f0;--border-soft:#eef2f7;--bg-light:#f8fafc;--bg-white:#ffffff;--shadow-sm:0 1px 2px rgba(15,23,42,.04);--shadow:0 2px 10px rgba(15,23,42,.06);--shadow-md:0 6px 20px rgba(15,23,42,.08);--shadow-lg:0 12px 32px rgba(15,23,42,.12);--radius:10px;--radius-lg:14px;--radius-xl:18px}
+:root{--primary:#1a3a5c;--primary-hover:#152d47;--primary-light:#e8eef5;--primary-soft:#f3f7fb;--success:#16a34a;--success-light:#dcfce7;--success-soft:#f0fdf4;--warning:#d97706;--warning-light:#fef3c7;--warning-soft:#fffbeb;--danger:#dc2626;--danger-light:#fee2e2;--danger-soft:#fef2f2;--info:#2563eb;--info-light:#dbeafe;--info-soft:#eff6ff;--purple:#7c3aed;--purple-light:#ede9fe;--text:#1a2433;--text-secondary:#475569;--text-muted:#94a3b8;--border:#e2e8f0;--border-soft:#eef2f7;--bg-light:#f8fafc;--bg-white:#ffffff;--shadow-sm:0 1px 2px rgba(15,23,42,.04);--shadow:0 2px 10px rgba(15,23,42,.06);--shadow-md:0 6px 20px rgba(15,23,42,.08);--shadow-lg:0 12px 32px rgba(15,23,42,.12);--radius:10px;--radius-lg:14px;--radius-xl:18px;--sidebar-width:248px;--sidebar-collapsed:72px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);color:var(--text);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
 button{font-family:inherit}
@@ -17,23 +17,35 @@ button{font-family:inherit}
 .nav-links{display:flex;align-items:center;gap:1rem}
 .nav-user{font-size:.85rem;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:.5rem}
 .nav-user .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
-.dash-layout{display:grid;grid-template-columns:248px 1fr;min-height:calc(100vh - 64px)}
-.sidebar{background:var(--bg-white);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:64px;align-self:start}
-.sidebar-user{padding:0 1.25rem 1.4rem;border-bottom:1px solid var(--border-soft);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem}
+.dash-layout{display:grid;grid-template-columns:var(--sidebar-width) 1fr;min-height:calc(100vh - 64px);transition:grid-template-columns .3s ease}
+.dash-layout.collapsed{grid-template-columns:var(--sidebar-collapsed) 1fr}
+.sidebar{background:var(--bg-white);border-right:1px solid var(--border);padding:1.5rem 0;position:sticky;top:64px;align-self:start;transition:all .3s ease;overflow:hidden}
+.sidebar-toggle{position:absolute;top:12px;right:-14px;width:28px;height:28px;background:var(--bg-white);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;color:var(--text-secondary);box-shadow:var(--shadow-sm);z-index:10;transition:all .2s}
+.sidebar-toggle:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.dash-layout.collapsed .sidebar-toggle{transform:rotate(180deg)}
+.sidebar-user{padding:0 1.25rem 1.4rem;border-bottom:1px solid var(--border-soft);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;transition:all .3s}
+.dash-layout.collapsed .sidebar-user{padding:0 .5rem 1rem;justify-content:center}
+.dash-layout.collapsed .sidebar-user .u-name,.dash-layout.collapsed .sidebar-user .u-role{display:none}
 .avatar{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--primary),var(--info));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0}
-.u-name{font-weight:600;font-size:.92rem}
-.u-role{font-size:.74rem;color:var(--text-muted)}
+.u-name{font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u-role{font-size:.74rem;color:var(--text-muted);white-space:nowrap}
 .sidebar nav{display:flex;flex-direction:column;gap:3px;padding:0 .75rem}
-.sidebar nav a{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;color:var(--text-secondary);text-decoration:none;font-size:.88rem;font-weight:500;border-radius:var(--radius);transition:all .18s}
+.dash-layout.collapsed .sidebar nav{padding:0 .5rem;align-items:center}
+.sidebar nav a{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;color:var(--text-secondary);text-decoration:none;font-size:.88rem;font-weight:500;border-radius:var(--radius);transition:all .18s;white-space:nowrap;overflow:hidden}
+.dash-layout.collapsed .sidebar nav a{padding:.7rem;justify-content:center}
 .sidebar nav a:hover{background:var(--bg-light);color:var(--text)}
 .sidebar nav a.active{background:var(--primary-light);color:var(--primary);font-weight:600}
-.sidebar-foot{margin-top:1.5rem;padding:0 1.25rem;font-size:.72rem;color:var(--text-muted);line-height:1.6}
+.sidebar nav a .nav-text{transition:opacity .2s}
+.dash-layout.collapsed .sidebar nav a .nav-text{opacity:0;width:0;overflow:hidden}
+.sidebar-foot{margin-top:1.5rem;padding:0 1.25rem;font-size:.72rem;color:var(--text-muted);line-height:1.6;transition:all .3s}
+.dash-layout.collapsed .sidebar-foot{padding:0 .5rem;text-align:center}
+.dash-layout.collapsed .sidebar-foot .model-chip,.dash-layout.collapsed .sidebar-foot div:not(:first-child){display:none}
 .sidebar-foot .model-chip{display:inline-flex;align-items:center;background:var(--purple-light);color:var(--purple);padding:.2rem .5rem;border-radius:8px;font-weight:600;font-size:.68rem;margin-top:.4rem}
-.dash-main{padding:2rem 2.25rem;overflow-x:hidden}
+.dash-main{padding:2rem 2.25rem;overflow-x:hidden;transition:all .3s}
 .page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.75rem;gap:1rem;flex-wrap:wrap}
 .dash-title{font-size:1.65rem;font-weight:800;letter-spacing:-.4px}
 .dash-subtitle{color:var(--text-muted);font-size:.88rem;margin-top:.25rem}
-.analysed-tag{display:inline-flex;align-items:center;background:var(--purple-light);color:var(--purple);padding:.2rem .6rem;border-radius:20px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;border:1px solid #ddd6fe}
+.analysed-tag{display:none}
 .context-banner{border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:.85rem;font-size:.9rem;font-weight:500;box-shadow:var(--shadow-sm)}
 .context-banner.ok{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;color:#166534}
 .context-banner.warn{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;color:#92400e}
@@ -136,7 +148,13 @@ tbody tr:last-child td{border-bottom:none}
 .btn-outline:hover{background:var(--bg-light);color:var(--text)}
 .btn-ghost{background:transparent;color:var(--text-secondary);border:none}
 .btn-ghost:hover{background:var(--bg-light);color:var(--text)}
-.td-actions{display:flex;gap:.3rem;flex-wrap:wrap}
+.btn-text{background:transparent;border:none;color:var(--text-secondary);font-size:.78rem;font-weight:600;padding:.35rem .6rem;border-radius:6px}
+.btn-text:hover{background:var(--bg-light);color:var(--text)}
+.btn-text.modifier{color:var(--info)}
+.btn-text.modifier:hover{background:var(--info-light)}
+.btn-text.supprimer{color:var(--danger)}
+.btn-text.supprimer:hover{background:var(--danger-light)}
+.td-actions{display:flex;gap:.2rem;flex-wrap:wrap}
 .empty-state{text-align:center;padding:3.5rem 1rem;color:var(--text-muted)}
 .pagination-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;padding:1rem 1.35rem;border-top:1px solid var(--border-soft);background:var(--bg-light)}
 .page-info{font-size:.8rem;color:var(--text-secondary);font-weight:500}
@@ -159,7 +177,7 @@ tbody tr:last-child td{border-bottom:none}
 .confirm-icon.danger{background:var(--danger-light);color:var(--danger)}
 .confirm-icon.success{background:var(--success-light);color:var(--success)}
 .confirm-title{font-size:1.15rem;font-weight:800;color:var(--text);margin-bottom:.6rem}
-.confirm-message{font-size:.9rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1.5rem}
+.confirm-message{font-size:.9rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1.5rem;white-space:pre-wrap}
 .confirm-actions{display:flex;gap:.7rem;justify-content:center}
 .confirm-actions .btn{min-width:120px;padding:.6rem 1.2rem}
 
@@ -222,6 +240,40 @@ tbody tr:last-child td{border-bottom:none}
 .form-group label{display:block;font-size:.72rem;font-weight:700;color:var(--text-secondary);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.4px}
 .form-group textarea{width:100%;min-height:90px;padding:.7rem;border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:.85rem;resize:vertical}
 .form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,58,92,.12)}
+.form-group .help-text{font-size:.72rem;color:var(--text-muted);margin-top:.3rem;font-style:italic}
+
+/* ===== FORMULAIRE SIMPLIFIÉ POSTE ===== */
+.critere-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.5rem}
+.critere-item{display:flex;gap:.5rem;align-items:center;background:var(--bg-light);padding:.5rem;border-radius:8px;border:1px solid var(--border-soft)}
+.critere-item input[type="text"]{flex:1;border:none;background:transparent;font-size:.85rem;padding:.3rem}
+.critere-item input[type="text"]:focus{outline:none}
+.critere-item input[type="number"]{width:70px;border:1px solid var(--border);border-radius:6px;padding:.3rem .5rem;font-size:.85rem;text-align:center}
+.critere-item input[type="number"]:focus{outline:none;border-color:var(--primary)}
+.critere-item .remove-critere{background:var(--danger-light);color:var(--danger);border:none;width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.critere-item .remove-critere:hover{background:var(--danger);color:#fff}
+.add-critere-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .8rem;background:var(--primary-light);color:var(--primary);border:1px dashed var(--primary);border-radius:8px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .15s}
+.add-critere-btn:hover{background:var(--primary);color:#fff}
+.seuils-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.seuil-box{background:var(--bg-light);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center}
+.seuil-box .seuil-label{font-size:.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem}
+.seuil-box input{width:100%;border:2px solid var(--border);border-radius:8px;padding:.6rem;font-size:1.5rem;font-weight:800;text-align:center;color:var(--primary);background:#fff}
+.seuil-box input:focus{outline:none;border-color:var(--primary)}
+.seuil-box.prioritaire input{color:var(--success)}
+.seuil-box.potentiel input{color:var(--warning)}
+.toggle-statut{display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem;background:var(--bg-light);border-radius:10px;border:1px solid var(--border)}
+.toggle-switch{position:relative;width:52px;height:28px;flex-shrink:0}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;cursor:pointer;inset:0;background:#cbd5e1;border-radius:28px;transition:.3s}
+.toggle-slider:before{content:"";position:absolute;height:22px;width:22px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s}
+.toggle-switch input:checked + .toggle-slider{background:var(--success)}
+.toggle-switch input:checked + .toggle-slider:before{transform:translateX(24px)}
+.toggle-label{font-size:.88rem;font-weight:600}
+.toggle-label.open{color:var(--success)}
+.toggle-label.closed{color:var(--danger)}
+.section-divider{border:none;border-top:1px dashed var(--border);margin:1.5rem 0}
+.critere-section{background:var(--bg-light);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:.8rem}
+.critere-section h5{font-size:.82rem;font-weight:700;color:var(--text);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.critere-section .help{font-size:.7rem;color:var(--text-muted);margin-bottom:.6rem;font-style:italic}
 
 /* ===== FLOATING PROGRESS ===== */
 .floating-progress{position:fixed;bottom:24px;right:24px;width:360px;background:var(--bg-white);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:1.25rem;z-index:1500;display:none;border-left:4px solid var(--warning)}
@@ -241,8 +293,8 @@ tbody tr:last-child td{border-bottom:none}
 .toast.success{border-left-color:var(--success)}.toast.error{border-left-color:var(--danger)}.toast.info{border-left-color:var(--info)}
 @keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-@media (max-width:992px){.dash-layout{grid-template-columns:1fr}.sidebar{display:none}.dash-main{padding:1.25rem}.action-section{flex-direction:column;align-items:stretch}.export-controls{justify-content:flex-start;width:100%}.floating-progress{width:calc(100% - 2rem);left:1rem;right:1rem}}
-@media (max-width:576px){.export-buttons{flex-direction:column;width:100%}.export-btn{width:100%}.td-actions{flex-direction:column}.td-actions .btn{width:100%}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:992px){.dash-layout{grid-template-columns:1fr!important}.sidebar{display:none}.dash-main{padding:1.25rem}.action-section{flex-direction:column;align-items:stretch}.export-controls{justify-content:flex-start;width:100%}.floating-progress{width:calc(100% - 2rem);left:1rem;right:1rem}}
+@media (max-width:576px){.export-buttons{flex-direction:column;width:100%}.export-btn{width:100%}.td-actions{flex-direction:column}.td-actions .btn{width:100%}.stats-grid{grid-template-columns:repeat(2,1fr)}.seuils-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,16 +306,17 @@ tbody tr:last-child td{border-bottom:none}
   </div>
 </nav>
 
-<div class="dash-layout">
+<div class="dash-layout" id="dash-layout">
   <aside class="sidebar">
+    <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()" title="Replier/Déplier">◀</button>
     <div class="sidebar-user"><div class="avatar" id="sidebar-avatar">R</div><div><div class="u-name" id="sidebar-nom">Recruteur</div><div class="u-role">Responsable RH</div></div></div>
     <nav>
-      <a href="#" id="nav-overview" class="active" onclick="showSection('overview',this);return false">Vue d'ensemble</a>
-      <a href="#" id="nav-candidats" onclick="showSection('candidats',this);return false">Candidats</a>
-      <a href="#" id="nav-postes" onclick="showSection('postes',this);return false">⚙️ Gestion des Postes</a>
+      <a href="#" id="nav-overview" class="active" onclick="showSection('overview',this);return false"><span class="nav-text">📊 Vue d'ensemble</span><span style="display:none" class="nav-icon-only">📊</span></a>
+      <a href="#" id="nav-candidats" onclick="showSection('candidats',this);return false"><span class="nav-text">👥 Candidats</span><span style="display:none" class="nav-icon-only">👥</span></a>
+      <a href="#" id="nav-postes" onclick="showSection('postes',this);return false"><span class="nav-text">⚙️ Gestion des Postes</span><span style="display:none" class="nav-icon-only">⚙️</span></a>
     </nav>
     <div class="sidebar-foot">
-      <div>Moteur d'analyse IA</div>
+      <div>Moteur d'analyse</div>
       <span class="model-chip" id="sidebar-model">Chargement…</span>
       <div style="margin-top:.6rem;font-size:.68rem">Analyse automatisée des dossiers</div>
     </div>
@@ -271,7 +324,7 @@ tbody tr:last-child td{border-bottom:none}
 
   <main class="dash-main">
     <div id="section-overview">
-      <div class="page-header"><div><h1 class="dash-title">Vue d'ensemble</h1><p class="dash-subtitle">Synthèse des candidatures et indicateurs clés <span class="analysed-tag">Analyse automatique</span></p></div><button class="btn btn-primary btn-sm" onclick="refreshAll()">Actualiser</button></div>
+      <div class="page-header"><div><h1 class="dash-title">Vue d'ensemble</h1><p class="dash-subtitle">Synthèse des candidatures et indicateurs clés</p></div><button class="btn btn-primary btn-sm" onclick="refreshAll()">Actualiser</button></div>
       <div id="context-banner" class="context-banner ok"><span class="cb-text">Tout est à jour - aucune analyse en attente.</span></div>
       <div class="stats-grid">
         <div class="stat-card" onclick="quickFilter('')"><div class="stat-icon">👥</div><div class="stat-value color-blue" id="s-total">–</div><div class="stat-label">Candidatures</div><div class="stat-hint">Tous postes confondus</div></div>
@@ -317,7 +370,7 @@ tbody tr:last-child td{border-bottom:none}
         </div>
       </div>
       <div class="action-section reanalyze">
-        <div><h3>Réanalyse des postes actifs</h3><p class="as-sub" id="reanalyze-info-text">Relance l'analyse automatique uniquement pour les postes ouverts</p></div>
+        <div><h3>Réanalyse des postes actifs</h3><p class="as-sub" id="reanalyze-info-text">Relance l'analyse uniquement pour les postes ouverts</p></div>
         <div class="export-controls">
           <select id="reanalyze-poste-select" class="form-control" style="max-width:230px"><option value="">Tous les postes actifs</option></select>
           <button class="export-btn solid" style="color:#d97706" onclick="confirmManualReanalyze()">Lancer la réanalyse</button>
@@ -325,12 +378,12 @@ tbody tr:last-child td{border-bottom:none}
         </div>
       </div>
       <div class="card" style="margin-top:1.4rem">
-        <div class="card-header"><h3 class="card-title">Dernières candidatures <span class="analysed-tag">Auto</span></h3><button class="btn btn-ghost btn-sm" onclick="showSection('candidats',document.getElementById('nav-candidats'))">Voir tout →</button></div>
+        <div class="card-header"><h3 class="card-title">Dernières candidatures</h3><button class="btn btn-ghost btn-sm" onclick="showSection('candidats',document.getElementById('nav-candidats'))">Voir tout →</button></div>
         <div id="recent-table"><div class="empty-state"><p>Chargement…</p></div></div>
       </div>
     </div>
     <div id="section-candidats" style="display:none">
-      <div class="page-header"><div><h1 class="dash-title">Gestion des Candidats</h1><p class="dash-subtitle">Consultez, évaluez et gérez les dossiers <span class="analysed-tag">Analyse automatique</span></p></div></div>
+      <div class="page-header"><div><h1 class="dash-title">Gestion des Candidats</h1><p class="dash-subtitle">Consultez, évaluez et gérez les dossiers</p></div></div>
       <div class="card">
         <div class="filter-bar">
           <input class="form-control" id="f-search" placeholder="Rechercher nom, email, dossier…" oninput="applyFiltersDebounced()" style="min-width:220px">
@@ -359,14 +412,13 @@ tbody tr:last-child td{border-bottom:none}
       </div>
     </div>
     
-    <!-- NOUVELLE SECTION : GESTION DES POSTES -->
     <div id="section-postes" style="display:none">
       <div class="page-header">
         <div>
           <h1 class="dash-title">Gestion des Postes et Critères</h1>
           <p class="dash-subtitle">Ajoutez, clôturez ou modifiez les règles d'évaluation des postes</p>
         </div>
-        <button class="btn btn-primary" onclick="openPosteModal()">+ Ajouter un poste</button>
+        <button class="btn btn-primary" onclick="openPosteModal()">➕ Ajouter un poste</button>
       </div>
       
       <div class="card">
@@ -377,7 +429,7 @@ tbody tr:last-child td{border-bottom:none}
                 <th>Poste</th>
                 <th>Statut</th>
                 <th>Score Max</th>
-                <th>Seuils (Prioritaire / Potentiel)</th>
+                <th>Seuils</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -391,7 +443,6 @@ tbody tr:last-child td{border-bottom:none}
   </main>
 </div>
 
-<!-- MODAL CONFIRMATION CENTRÉ -->
 <div class="confirm-overlay" id="confirm-overlay">
   <div class="confirm-box">
     <div class="confirm-icon" id="confirm-icon">⚠</div>
@@ -404,20 +455,18 @@ tbody tr:last-child td{border-bottom:none}
   </div>
 </div>
 
-<!-- LOADING OVERLAY CENTRÉ -->
 <div class="loading-overlay" id="loading-overlay">
   <div class="spinner"></div>
   <div class="loading-text" id="loading-text">Chargement en cours…</div>
   <div class="loading-sub" id="loading-sub">Veuillez patienter</div>
 </div>
 
-<!-- MODAL CANDIDAT -->
 <div class="modal-overlay" id="modal-candidat"><div class="modal">
   <div class="modal-header"><h3 id="modal-title">Dossier</h3><button class="modal-close" onclick="closeModal()">×</button></div>
   <div class="modal-body">
     <div class="info-grid" id="modal-infos"></div>
     <div class="fichiers-row" id="modal-fichiers"></div>
-    <div class="decision-hero" id="decision-hero"><div class="dh-top">Décision automatique</div><div class="dh-text" id="modal-decision-text"></div><div class="dh-motif" id="modal-decision-motif"></div></div>
+    <div class="decision-hero" id="decision-hero"><div class="dh-top">Décision</div><div class="dh-text" id="modal-decision-text"></div><div class="dh-motif" id="modal-decision-motif"></div></div>
     <div class="score-big" id="score-big"></div>
     <div class="sb-section"><h4>Détail des critères</h4><div id="analyse-content"></div></div>
     <div class="sb-section"><h4>Motifs détaillés</h4><div id="motifs-content"></div></div>
@@ -433,7 +482,6 @@ tbody tr:last-child td{border-bottom:none}
   </div>
 </div></div>
 
-<!-- MODAL EMAIL -->
 <div class="modal-overlay" id="modal-email"><div class="modal" style="max-width:620px">
   <div class="modal-header"><h3>Préparer l'Email</h3><button class="modal-close" onclick="document.getElementById('modal-email').classList.remove('open')">×</button></div>
   <div class="modal-body">
@@ -445,64 +493,95 @@ tbody tr:last-child td{border-bottom:none}
   <div class="modal-footer"><button class="btn btn-primary btn-sm" onclick="copyEmail()">Copier</button><button class="btn btn-info btn-sm" onclick="openMailClient()">Ouvrir dans Mail</button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-email').classList.remove('open')">Fermer</button></div>
 </div></div>
 
-<!-- NOUVEAU MODAL : GESTION POSTE -->
 <div class="modal-overlay" id="modal-poste">
-  <div class="modal" style="max-width:800px">
+  <div class="modal" style="max-width:850px">
     <div class="modal-header">
-      <h3 id="modal-poste-title">Configurer un poste</h3>
+      <h3 id="modal-poste-title">➕ Ajouter un nouveau poste</h3>
       <button class="modal-close" onclick="closePosteModal()">×</button>
     </div>
     <div class="modal-body">
       <div class="form-group">
-        <label>Nom du poste *</label>
-        <input type="text" id="poste-nom" class="form-control" placeholder="ex: Chef de Division MRC">
+        <label>📌 Nom du poste *</label>
+        <input type="text" id="poste-nom" class="form-control" placeholder="Ex: Chef de Division MRC" style="font-size:.95rem;font-weight:600">
+        <div class="help-text">Le nom exact qui apparaîtra aux candidats</div>
       </div>
       <div class="form-group">
-        <label>Description courte</label>
-        <input type="text" id="poste-desc" class="form-control" placeholder="Description pour l'affichage public">
+        <label>📝 Description courte</label>
+        <input type="text" id="poste-desc" class="form-control" placeholder="Ex: Pilotage du segment MNC/Corporate">
+        <div class="help-text">Une phrase pour décrire le poste (affichée sur le portail candidat)</div>
       </div>
-      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1rem; margin-bottom:1rem;">
-        <div class="form-group">
-          <label>Statut</label>
-          <select id="poste-is-actif" class="form-control">
-            <option value="true">🟢 Ouvert au recrutement</option>
-            <option value="false">🔒 Clôturé</option>
-          </select>
+      <hr class="section-divider">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+        <div class="form-group" style="margin-bottom:0">
+          <label>🟢 Statut du poste</label>
+          <div class="toggle-statut">
+            <label class="toggle-switch">
+              <input type="checkbox" id="poste-is-actif" checked onchange="updateToggleLabel()">
+              <span class="toggle-slider"></span>
+            </label>
+            <span class="toggle-label open" id="toggle-label-text">Ouvert au recrutement</span>
+          </div>
         </div>
-        <div class="form-group">
-          <label>Score Max Total</label>
-          <input type="number" id="poste-score-max" class="form-control" value="14">
-        </div>
-        <div class="form-group">
-          <label>Seuils (JSON)</label>
-          <input type="text" id="poste-seuils" class="form-control" value='{"prioritaire": 11, "potentiel": 7}'>
-        </div>
-      </div>
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
-        <div class="form-group">
-          <label>Critères Éliminatoires (1 par ligne)</label>
-          <textarea id="poste-eliminatoire" class="form-control" rows="6"></textarea>
-        </div>
-        <div class="form-group">
-          <label>Points à Vérifier (1 par ligne)</label>
-          <textarea id="poste-a-verifier" class="form-control" rows="6"></textarea>
-        </div>
-        <div class="form-group">
-          <label>Signaux Forts (1 par ligne)</label>
-          <textarea id="poste-signaux-forts" class="form-control" rows="6"></textarea>
-        </div>
-        <div class="form-group">
-          <label>Points d'Attention (1 par ligne)</label>
-          <textarea id="poste-points-attention" class="form-control" rows="6"></textarea>
+        <div class="form-group" style="margin-bottom:0">
+          <label>🎯 Score maximum total</label>
+          <input type="number" id="poste-score-max" class="form-control" value="14" min="1" max="100" style="font-size:1.2rem;font-weight:700;text-align:center">
+          <div class="help-text">Le score total possible pour ce poste</div>
         </div>
       </div>
       <div class="form-group">
-        <label>Détail des Scores Max (JSON, ex: {"experience": 3, "management": 3})</label>
-        <textarea id="poste-scores-max" class="form-control" rows="4">{}</textarea>
+        <label>🎚️ Seuils de décision</label>
+        <div class="seuils-grid">
+          <div class="seuil-box prioritaire">
+            <div class="seuil-label">✅ Entretien prioritaire</div>
+            <input type="number" id="seuil-prioritaire" value="11" min="0" max="100">
+            <div class="help-text">Score minimum pour être retenu en priorité</div>
+          </div>
+          <div class="seuil-box potentiel">
+            <div class="seuil-label">🟡 Potentiel à évaluer</div>
+            <input type="number" id="seuil-potentiel" value="7" min="0" max="100">
+            <div class="help-text">Score minimum pour être convoqué en entretien</div>
+          </div>
+        </div>
+        <div class="help-text" style="margin-top:.5rem">En dessous du seuil "Potentiel", le candidat est automatiquement rejeté</div>
+      </div>
+      <hr class="section-divider">
+      <div class="critere-section">
+        <h5>🔴 Critères éliminatoires</h5>
+        <div class="help">Si un candidat ne respecte PAS l'un de ces critères, il est automatiquement rejeté. Ex: "Aucune expérience bancaire"</div>
+        <div class="critere-list" id="liste-eliminatoire"></div>
+        <button class="add-critere-btn" onclick="ajouterCritere('liste-eliminatoire')">➕ Ajouter un critère</button>
+      </div>
+      <div class="critere-section">
+        <h5>🟠 Points à vérifier dans le CV</h5>
+        <div class="help">Éléments que le système doit rechercher dans le CV. Ex: "A géré un portefeuille de clients"</div>
+        <div class="critere-list" id="liste-a-verifier"></div>
+        <button class="add-critere-btn" onclick="ajouterCritere('liste-a-verifier')">➕ Ajouter un point</button>
+      </div>
+      <div class="critere-section">
+        <h5>🟡 Signaux forts (candidat prioritaire)</h5>
+        <div class="help">Éléments qui font monter le score. Ex: "Certification bancaire reconnue"</div>
+        <div class="critere-list" id="liste-signaux-forts"></div>
+        <button class="add-critere-btn" onclick="ajouterCritere('liste-signaux-forts')">➕ Ajouter un signal</button>
+      </div>
+      <div class="critere-section">
+        <h5>⚠️ Points d'attention</h5>
+        <div class="help">Éléments qui doivent alerter le recruteur. Ex: "Parcours exclusivement back-office"</div>
+        <div class="critere-list" id="liste-points-attention"></div>
+        <button class="add-critere-btn" onclick="ajouterCritere('liste-points-attention')">➕ Ajouter un point</button>
+      </div>
+      <hr class="section-divider">
+      <div class="critere-section">
+        <h5>📊 Grille de notation</h5>
+        <div class="help">Définissez les critères de notation et leur score maximum. La somme doit égaler le score total.</div>
+        <div id="liste-scores-max"></div>
+        <button class="add-critere-btn" onclick="ajouterScore()">➕ Ajouter un critère de notation</button>
+        <div style="margin-top:.8rem;padding:.6rem;background:var(--primary-light);border-radius:8px;font-size:.82rem;font-weight:600;color:var(--primary)">
+          Total actuel : <span id="total-scores">0</span> / <span id="total-max">14</span>
+        </div>
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-primary" onclick="savePosteConfig()">💾 Sauvegarder</button>
+      <button class="btn btn-primary" onclick="confirmSavePoste()">💾 Sauvegarder le poste</button>
       <button class="btn btn-outline" onclick="closePosteModal()">Annuler</button>
     </div>
   </div>
@@ -517,6 +596,8 @@ var jwtToken=localStorage.getItem('rh_token');
 var allCandidats=[],currentC=null,reanalyzePollingInterval=null,postesActifs=[],zipJobId=null,zipPollingInterval=null,filterTimeout=null;
 var filteredData=[],currentPage=1,pageSize=20;
 var confirmCallback=null;
+var allPostesConfig=[];
+var posteEnEdition=null;
 
 var POSTES_CONFIG={
   "Chef de Division MRC (Multinationale et Regionale Corporate)":{max:14,prioritaire:11,potentiel:9},
@@ -563,7 +644,27 @@ document.getElementById('sidebar-avatar').textContent=nomRH.charAt(0).toUpperCas
 function logout(){localStorage.clear();window.location.href='login.html';}
 function authH(){return{'Authorization':'Bearer '+jwtToken,'Content-Type':'application/json'};}
 
-/* ===== MODAL CONFIRMATION CENTRÉ ===== */
+/* ===== SIDEBAR TOGGLE ===== */
+function toggleSidebar(){
+  var layout=document.getElementById('dash-layout');
+  layout.classList.toggle('collapsed');
+  var isCollapsed=layout.classList.contains('collapsed');
+  localStorage.setItem('sidebar_collapsed',isCollapsed?'1':'0');
+  var navTexts=document.querySelectorAll('.nav-text');
+  var navIcons=document.querySelectorAll('.nav-icon-only');
+  navTexts.forEach(function(el){el.style.display=isCollapsed?'none':'';});
+  navIcons.forEach(function(el){el.style.display=isCollapsed?'inline':'none';});
+}
+(function(){
+  var saved=localStorage.getItem('sidebar_collapsed');
+  if(saved==='1'){
+    document.getElementById('dash-layout').classList.add('collapsed');
+    document.querySelectorAll('.nav-text').forEach(function(el){el.style.display='none';});
+    document.querySelectorAll('.nav-icon-only').forEach(function(el){el.style.display='inline';});
+  }
+})();
+
+/* ===== MODAL CONFIRMATION ===== */
 function showConfirm(message,title,icon,type){
   return new Promise(function(resolve){
     document.getElementById('confirm-title').textContent=title||'Confirmation';
@@ -583,7 +684,6 @@ function closeConfirm(result){
   if(confirmCallback){var cb=confirmCallback;confirmCallback=null;cb(result);}
 }
 
-/* ===== LOADING OVERLAY CENTRÉ ===== */
 function showLoading(text,sub){
   document.getElementById('loading-text').textContent=text||'Chargement en cours…';
   document.getElementById('loading-sub').textContent=sub||'Veuillez patienter';
@@ -616,7 +716,7 @@ function renderDonut(d){
 function renderMotifs(c){var f=c.flags_eliminatoires_parsed||[],d=c.analyse_details_parsed||{},sb=c.score_breakdown_parsed||{},v=parseInt(c.score)||0,se=getSeuils(c.poste),max=se.max;
   var pf=d.points_forts||sb.points_forts||[],pv=d.points_vigilance||sb.points_vigilance||[],syn=d.synthese_recruteur||'';var html='';
   if(f.length>0){html+='<div class="alert-block elim"><strong>Critères éliminatoires non satisfaits</strong><ul>';for(var i=0;i<f.length;i++)html+='<li>'+escHtml(f[i])+'</li>';html+='</ul><div style="margin-top:.4rem">Score conservé : <b>'+v+'/'+max+'</b> - rejet automatique.</div></div>';}
-  else if(syn){html+='<div class="alert-block info"><strong>Synthèse de l\'IA</strong>'+escHtml(syn)+'</div>';}
+  else if(syn){html+='<div class="alert-block info"><strong>Synthèse</strong>'+escHtml(syn)+'</div>';}
   if(pf.length){html+='<div class="alert-block fort"><strong>Points forts</strong><ul>';for(var j=0;j<pf.length;j++)html+='<li>'+escHtml(pf[j])+'</li>';html+='</ul></div>';}
   if(pv.length){html+='<div class="alert-block vigil"><strong>Points de vigilance</strong><ul>';for(var k=0;k<pv.length;k++)html+='<li>'+escHtml(pv[k])+'</li>';html+='</ul></div>';}
   if(!html)html='<div class="alert-block info">Analyse en cours ou non disponible.</div>';
@@ -710,7 +810,7 @@ function renderRecent(data){var c=document.getElementById('recent-table');var sl
 
 function refreshAll(){fetchStats();fetchCandidats();checkReanalyzeStatus();}
 function closeModal(){document.getElementById('modal-candidat').classList.remove('open');currentC=null;}
-function showSection(name,el){document.getElementById('section-overview').style.display=name==='overview'?'block':'none';document.getElementById('section-candidats').style.display=name==='candidats'?'block':'none';document.getElementById('section-postes').style.display=name==='postes'?'block':'none';var links=document.querySelectorAll('.sidebar nav a');for(var i=0;i<links.length;i++)links[i].classList.remove('active');if(el)el.classList.add('active');if(name==='candidats')applyFilters();}
+function showSection(name,el){document.getElementById('section-overview').style.display=name==='overview'?'block':'none';document.getElementById('section-candidats').style.display=name==='candidats'?'block':'none';document.getElementById('section-postes').style.display=name==='postes'?'block':'none';var links=document.querySelectorAll('.sidebar nav a');for(var i=0;i<links.length;i++)links[i].classList.remove('active');if(el)el.classList.add('active');if(name==='candidats')applyFilters();if(name==='postes')fetchAdminPostes();}
 
 function openModal(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c){showToast('Actualisez la liste','error');return;}
   currentC=c;var st=getDisplayStatus(c),f=c.flags_eliminatoires_parsed||[],d=c.analyse_details_parsed||{};
@@ -726,7 +826,6 @@ function openModal(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCa
   renderScoreBig(c);renderAnalyseResume(c);renderMotifs(c);document.getElementById('modal-note').value=c.note||'';
   document.getElementById('modal-candidat').classList.add('open');}
 
-/* ===== ACTIONS AVEC CONFIRMATION ===== */
 async function confirmUpdateStatut(statut){
   if(!currentC){showToast('Aucun candidat','error');return;}
   var note=document.getElementById('modal-note').value;
@@ -806,9 +905,9 @@ function emailBody(t,n,poste){var s='\n\nCordialement,\nL\'équipe Ressources Hu
 function copyEmail(){var to=currentC?currentC.email:'',sub=document.getElementById('ep-subject').value,b=document.getElementById('ep-body').value;navigator.clipboard.writeText('À: '+to+'\nObjet: '+sub+'\n\n'+b).then(function(){showToast('Email copié','success');}).catch(function(){showToast('Sélectionnez le texte et Ctrl+C','info');});}
 function openMailClient(){if(!currentC)return;window.open('mailto:'+encodeURIComponent(currentC.email)+'?subject='+encodeURIComponent(document.getElementById('ep-subject').value)+'&body='+encodeURIComponent(document.getElementById('ep-body').value));}
 
-// === GESTION DES POSTES (ADMIN) ===
-let allPostesConfig = [];
-
+// =====================================================================
+// GESTION DES POSTES - FORMULAIRE SIMPLIFIÉ
+// =====================================================================
 async function fetchAdminPostes() {
     const tbody = document.getElementById('postes-tbody');
     tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;">Chargement...</td></tr>';
@@ -841,62 +940,199 @@ function renderPostesTable() {
             <td style="text-align:center;font-weight:700">${p.score_max_total || 14}</td>
             <td style="text-align:center;font-size:.8rem">≥${seuils.prioritaire} / ≥${seuils.potentiel}</td>
             <td class="td-actions">
-                <button class="btn btn-sm btn-primary" onclick="editPoste('${escHtml(p.poste).replace(/'/g, "\\'")}')">✏️ Modifier</button>
-                <button class="btn btn-sm btn-danger" onclick="deletePoste('${escHtml(p.poste).replace(/'/g, "\\'")}')">🗑️</button>
+                <button class="btn-text modifier" onclick="confirmEditPoste('${escHtml(p.poste).replace(/'/g, "\\'")}')">Modifier</button>
+                <button class="btn-text supprimer" onclick="confirmDeletePoste('${escHtml(p.poste).replace(/'/g, "\\'")}')">Supprimer</button>
             </td>
         </tr>`;
     });
     tbody.innerHTML = html;
 }
 
+async function confirmEditPoste(posteName) {
+    const ok = await showConfirm(
+        'Voulez-vous modifier la configuration du poste "' + posteName + '" ?',
+        'Confirmation de modification',
+        '✏️',
+        'info'
+    );
+    if (!ok) return;
+    const poste = allPostesConfig.find(p => p.poste === posteName);
+    if (poste) openPosteModal(poste);
+}
+
+async function confirmDeletePoste(posteName) {
+    const ok = await showConfirm(
+        'Êtes-vous sûr de vouloir supprimer le poste "' + posteName + '" ?\n\n⚠️ Cette action est irréversible.\nSi des candidatures existent pour ce poste, la suppression sera refusée.',
+        'Confirmation de suppression',
+        '🗑️',
+        'danger'
+    );
+    if (!ok) return;
+    
+    showLoading('Suppression...', '');
+    try {
+        const res = await fetch(API + '/admin/postes/' + encodeURIComponent(posteName), {
+            method: 'DELETE',
+            headers: authH()
+        });
+        if (res.ok) {
+            showToast('Poste supprimé avec succès', 'success');
+            delete POSTES_CONFIG[posteName];
+            fetchAdminPostes();
+        } else {
+            const err = await res.json();
+            showToast(err.error || 'Erreur lors de la suppression', 'error');
+        }
+    } catch (e) {
+        showToast('Erreur de connexion', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+function updateToggleLabel() {
+    const isChecked = document.getElementById('poste-is-actif').checked;
+    const label = document.getElementById('toggle-label-text');
+    if (isChecked) {
+        label.textContent = 'Ouvert au recrutement';
+        label.className = 'toggle-label open';
+    } else {
+        label.textContent = 'Clôturé (ne reçoit plus de candidatures)';
+        label.className = 'toggle-label closed';
+    }
+}
+
+function ajouterCritere(listeId, valeur = '') {
+    const liste = document.getElementById(listeId);
+    const item = document.createElement('div');
+    item.className = 'critere-item';
+    item.innerHTML = `
+        <input type="text" placeholder="Tapez votre critère ici..." value="${escHtml(valeur)}">
+        <button class="remove-critere" onclick="this.parentElement.remove()" title="Supprimer">✕</button>
+    `;
+    liste.appendChild(item);
+    item.querySelector('input').focus();
+}
+
+function ajouterScore(nom = '', valeur = 1) {
+    const liste = document.getElementById('liste-scores-max');
+    const item = document.createElement('div');
+    item.className = 'critere-item';
+    item.innerHTML = `
+        <input type="text" placeholder="Nom du critère (ex: expérience)" value="${escHtml(nom)}" style="flex:2">
+        <input type="number" placeholder="Score max" value="${valeur}" min="0" max="100" onchange="calculerTotalScores()">
+        <button class="remove-critere" onclick="this.parentElement.remove();calculerTotalScores()" title="Supprimer">✕</button>
+    `;
+    liste.appendChild(item);
+    if (!nom) item.querySelector('input').focus();
+    calculerTotalScores();
+}
+
+function calculerTotalScores() {
+    const items = document.querySelectorAll('#liste-scores-max .critere-item');
+    let total = 0;
+    items.forEach(item => {
+        const val = parseInt(item.querySelector('input[type="number"]').value) || 0;
+        total += val;
+    });
+    document.getElementById('total-scores').textContent = total;
+    const maxTotal = parseInt(document.getElementById('poste-score-max').value) || 14;
+    document.getElementById('total-max').textContent = maxTotal;
+    
+    const totalEl = document.getElementById('total-scores').parentElement;
+    if (total === maxTotal) {
+        totalEl.style.background = 'var(--success-light)';
+        totalEl.style.color = 'var(--success)';
+    } else if (total > maxTotal) {
+        totalEl.style.background = 'var(--danger-light)';
+        totalEl.style.color = 'var(--danger)';
+    } else {
+        totalEl.style.background = 'var(--primary-light)';
+        totalEl.style.color = 'var(--primary)';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const scoreMaxInput = document.getElementById('poste-score-max');
+    if (scoreMaxInput) {
+        scoreMaxInput.addEventListener('input', calculerTotalScores);
+    }
+});
+
 function openPosteModal(posteData = null) {
-    document.getElementById('modal-poste-title').textContent = posteData ? 'Modifier le poste' : 'Ajouter un nouveau poste';
+    posteEnEdition = posteData;
+    document.getElementById('modal-poste-title').textContent = posteData ? '✏️ Modifier le poste' : '➕ Ajouter un nouveau poste';
+    
     document.getElementById('poste-nom').value = posteData ? posteData.poste : '';
-    document.getElementById('poste-nom').readOnly = !!posteData;
     document.getElementById('poste-desc').value = posteData ? (posteData.description || '') : '';
-    document.getElementById('poste-is-actif').value = posteData ? String(posteData.is_actif) : 'true';
+    document.getElementById('poste-is-actif').checked = posteData ? posteData.is_actif : true;
     document.getElementById('poste-score-max').value = posteData ? (posteData.score_max_total || 14) : 14;
-    document.getElementById('poste-seuils').value = posteData ? JSON.stringify(posteData.seuils || {"prioritaire": 11, "potentiel": 7}) : '{"prioritaire": 11, "potentiel": 7}';
-    document.getElementById('poste-scores-max').value = posteData ? JSON.stringify(posteData.scores_max || {}, null, 2) : '{}';
+    updateToggleLabel();
     
-    document.getElementById('poste-eliminatoire').value = posteData ? (posteData.eliminatoire || []).join('\n') : '';
-    document.getElementById('poste-a-verifier').value = posteData ? (posteData.a_verifier || []).join('\n') : '';
-    document.getElementById('poste-signaux-forts').value = posteData ? (posteData.signaux_forts || []).join('\n') : '';
-    document.getElementById('poste-points-attention').value = posteData ? (posteData.points_attention || []).join('\n') : '';
+    const seuils = posteData ? (posteData.seuils || {}) : {};
+    document.getElementById('seuil-prioritaire').value = seuils.prioritaire !== undefined ? seuils.prioritaire : 11;
+    document.getElementById('seuil-potentiel').value = seuils.potentiel !== undefined ? seuils.potentiel : 7;
     
+    document.getElementById('liste-eliminatoire').innerHTML = '';
+    document.getElementById('liste-a-verifier').innerHTML = '';
+    document.getElementById('liste-signaux-forts').innerHTML = '';
+    document.getElementById('liste-points-attention').innerHTML = '';
+    document.getElementById('liste-scores-max').innerHTML = '';
+    
+    if (posteData) {
+        (posteData.eliminatoire || []).forEach(c => ajouterCritere('liste-eliminatoire', c));
+        (posteData.a_verifier || []).forEach(c => ajouterCritere('liste-a-verifier', c));
+        (posteData.signaux_forts || []).forEach(c => ajouterCritere('liste-signaux-forts', c));
+        (posteData.points_attention || []).forEach(c => ajouterCritere('liste-points-attention', c));
+        
+        const scoresMax = posteData.scores_max || {};
+        Object.keys(scoresMax).forEach(key => {
+            ajouterScore(key, scoresMax[key]);
+        });
+    }
+    
+    calculerTotalScores();
     document.getElementById('modal-poste').classList.add('open');
 }
 
 function closePosteModal() {
     document.getElementById('modal-poste').classList.remove('open');
+    posteEnEdition = null;
 }
 
-function editPoste(posteName) {
-    const poste = allPostesConfig.find(p => p.poste === posteName);
-    if (poste) openPosteModal(poste);
-}
-
-async function savePosteConfig() {
+async function confirmSavePoste() {
     const nom = document.getElementById('poste-nom').value.trim();
     if (!nom) { showToast('Le nom du poste est obligatoire', 'error'); return; }
     
-    const parseArray = (id) => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(s => s.length > 0);
-    const parseJSON = (id, fallback) => {
-        try { return JSON.parse(document.getElementById(id).value); } 
-        catch { return fallback; }
-    };
+    const totalScores = parseInt(document.getElementById('total-scores').textContent) || 0;
+    const maxTotal = parseInt(document.getElementById('poste-score-max').value) || 14;
+    
+    const isEdit = !!posteEnEdition;
+    const actionText = isEdit ? 'modifier' : 'créer';
+    const warningText = totalScores !== maxTotal ? `\n\n⚠️ Attention : la somme des critères de notation (${totalScores}) ne correspond pas au score maximum (${maxTotal}).` : '';
+    
+    const ok = await showConfirm(
+        `Confirmer la ${actionText} du poste "${nom}" ?${warningText}`,
+        'Confirmation de sauvegarde',
+        '💾',
+        'warning'
+    );
+    if (!ok) return;
 
     const payload = {
         poste: nom,
         description: document.getElementById('poste-desc').value.trim(),
-        is_actif: document.getElementById('poste-is-actif').value === 'true',
-        score_max_total: parseInt(document.getElementById('poste-score-max').value) || 14,
-        seuils: parseJSON('poste-seuils', {"prioritaire": 11, "potentiel": 7}),
-        scores_max: parseJSON('poste-scores-max', {}),
-        eliminatoire: parseArray('poste-eliminatoire'),
-        a_verifier: parseArray('poste-a-verifier'),
-        signaux_forts: parseArray('poste-signaux-forts'),
-        points_attention: parseArray('poste-points-attention')
+        is_actif: document.getElementById('poste-is-actif').checked,
+        score_max_total: maxTotal,
+        seuils: {
+            prioritaire: parseInt(document.getElementById('seuil-prioritaire').value) || 11,
+            potentiel: parseInt(document.getElementById('seuil-potentiel').value) || 7
+        },
+        scores_max: getScoresMax(),
+        eliminatoire: getCriteres('liste-eliminatoire'),
+        a_verifier: getCriteres('liste-a-verifier'),
+        signaux_forts: getCriteres('liste-signaux-forts'),
+        points_attention: getCriteres('liste-points-attention')
     };
 
     showLoading('Sauvegarde en cours...', 'Mise à jour de la configuration');
@@ -908,9 +1144,14 @@ async function savePosteConfig() {
         });
         
         if (res.ok) {
-            showToast('Poste sauvegardé avec succès !', 'success');
+            showToast('✅ Poste sauvegardé avec succès !', 'success');
             closePosteModal();
             fetchAdminPostes();
+            POSTES_CONFIG[nom] = {
+                max: payload.score_max_total,
+                prioritaire: payload.seuils.prioritaire,
+                potentiel: payload.seuils.potentiel
+            };
         } else {
             const err = await res.json();
             showToast(err.error || 'Erreur lors de la sauvegarde', 'error');
@@ -922,37 +1163,27 @@ async function savePosteConfig() {
     }
 }
 
-async function deletePoste(posteName) {
-    const ok = await showConfirm(`Êtes-vous sûr de vouloir supprimer le poste "${posteName}" ? Cette action est irréversible.`, 'Suppression du poste', '🗑️', 'danger');
-    if (!ok) return;
-    
-    showLoading('Suppression...', '');
-    try {
-        const res = await fetch(API + '/admin/postes/' + encodeURIComponent(posteName), {
-            method: 'DELETE',
-            headers: authH()
-        });
-        if (res.ok) {
-            showToast('Poste supprimé avec succès', 'success');
-            fetchAdminPostes();
-        } else {
-            showToast('Erreur lors de la suppression', 'error');
-        }
-    } catch (e) {
-        showToast('Erreur de connexion', 'error');
-    } finally {
-        hideLoading();
-    }
+function getCriteres(listeId) {
+    const items = document.querySelectorAll('#' + listeId + ' .critere-item');
+    const result = [];
+    items.forEach(item => {
+        const val = item.querySelector('input[type="text"]').value.trim();
+        if (val) result.push(val);
+    });
+    return result;
 }
 
-// Override showSection to load posts when tab is clicked
-const originalShowSection = showSection;
-showSection = function(name, el) {
-    originalShowSection(name, el);
-    if (name === 'postes') {
-        fetchAdminPostes();
-    }
-};
+function getScoresMax() {
+    const items = document.querySelectorAll('#liste-scores-max .critere-item');
+    const result = {};
+    items.forEach(item => {
+        const inputs = item.querySelectorAll('input');
+        const nom = inputs[0].value.trim();
+        const val = parseInt(inputs[1].value) || 0;
+        if (nom) result[nom] = val;
+    });
+    return result;
+}
 
 async function init(){await fetchPostesActifs();fetchStats();fetchCandidats();setInterval(function(){if(document.getElementById('floating-progress').classList.contains('active'))checkReanalyzeStatus();},10000);}
 init();
