@@ -260,6 +260,7 @@ tbody tr:last-child td{border-bottom:none}
     <nav>
       <a href="#" id="nav-overview" class="active" onclick="showSection('overview',this);return false">Vue d'ensemble</a>
       <a href="#" id="nav-candidats" onclick="showSection('candidats',this);return false">Candidats</a>
+      <a href="#" id="nav-postes" onclick="showSection('postes',this);return false">⚙️ Gestion des Postes</a>
     </nav>
     <div class="sidebar-foot">
       <div>Moteur d'analyse IA</div>
@@ -357,6 +358,36 @@ tbody tr:last-child td{border-bottom:none}
         </div>
       </div>
     </div>
+    
+    <!-- NOUVELLE SECTION : GESTION DES POSTES -->
+    <div id="section-postes" style="display:none">
+      <div class="page-header">
+        <div>
+          <h1 class="dash-title">Gestion des Postes et Critères</h1>
+          <p class="dash-subtitle">Ajoutez, clôturez ou modifiez les règles d'évaluation des postes</p>
+        </div>
+        <button class="btn btn-primary" onclick="openPosteModal()">+ Ajouter un poste</button>
+      </div>
+      
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Poste</th>
+                <th>Statut</th>
+                <th>Score Max</th>
+                <th>Seuils (Prioritaire / Potentiel)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="postes-tbody">
+              <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted)">Chargement...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </main>
 </div>
 
@@ -413,6 +444,69 @@ tbody tr:last-child td{border-bottom:none}
   </div>
   <div class="modal-footer"><button class="btn btn-primary btn-sm" onclick="copyEmail()">Copier</button><button class="btn btn-info btn-sm" onclick="openMailClient()">Ouvrir dans Mail</button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-email').classList.remove('open')">Fermer</button></div>
 </div></div>
+
+<!-- NOUVEAU MODAL : GESTION POSTE -->
+<div class="modal-overlay" id="modal-poste">
+  <div class="modal" style="max-width:800px">
+    <div class="modal-header">
+      <h3 id="modal-poste-title">Configurer un poste</h3>
+      <button class="modal-close" onclick="closePosteModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nom du poste *</label>
+        <input type="text" id="poste-nom" class="form-control" placeholder="ex: Chef de Division MRC">
+      </div>
+      <div class="form-group">
+        <label>Description courte</label>
+        <input type="text" id="poste-desc" class="form-control" placeholder="Description pour l'affichage public">
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1rem; margin-bottom:1rem;">
+        <div class="form-group">
+          <label>Statut</label>
+          <select id="poste-is-actif" class="form-control">
+            <option value="true">🟢 Ouvert au recrutement</option>
+            <option value="false">🔒 Clôturé</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Score Max Total</label>
+          <input type="number" id="poste-score-max" class="form-control" value="14">
+        </div>
+        <div class="form-group">
+          <label>Seuils (JSON)</label>
+          <input type="text" id="poste-seuils" class="form-control" value='{"prioritaire": 11, "potentiel": 7}'>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+        <div class="form-group">
+          <label>Critères Éliminatoires (1 par ligne)</label>
+          <textarea id="poste-eliminatoire" class="form-control" rows="6"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Points à Vérifier (1 par ligne)</label>
+          <textarea id="poste-a-verifier" class="form-control" rows="6"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Signaux Forts (1 par ligne)</label>
+          <textarea id="poste-signaux-forts" class="form-control" rows="6"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Points d'Attention (1 par ligne)</label>
+          <textarea id="poste-points-attention" class="form-control" rows="6"></textarea>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Détail des Scores Max (JSON, ex: {"experience": 3, "management": 3})</label>
+        <textarea id="poste-scores-max" class="form-control" rows="4">{}</textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="savePosteConfig()">💾 Sauvegarder</button>
+      <button class="btn btn-outline" onclick="closePosteModal()">Annuler</button>
+    </div>
+  </div>
+</div>
 
 <div id="floating-progress" class="floating-progress"><div class="fp-head"><span><span class="spin">⟳</span> <span id="floating-progress-title">Réanalyse…</span></span><span id="floating-progress-count">0/0</span></div><div class="progress-bar-bg"><div id="floating-progress-bar" class="progress-bar-fill"></div></div><div id="floating-progress-detail" class="fp-detail">Préparation…</div></div>
 <div class="toast-container" id="toast-container"></div>
@@ -616,7 +710,7 @@ function renderRecent(data){var c=document.getElementById('recent-table');var sl
 
 function refreshAll(){fetchStats();fetchCandidats();checkReanalyzeStatus();}
 function closeModal(){document.getElementById('modal-candidat').classList.remove('open');currentC=null;}
-function showSection(name,el){document.getElementById('section-overview').style.display=name==='overview'?'block':'none';document.getElementById('section-candidats').style.display=name==='candidats'?'block':'none';var links=document.querySelectorAll('.sidebar nav a');for(var i=0;i<links.length;i++)links[i].classList.remove('active');if(el)el.classList.add('active');if(name==='candidats')applyFilters();}
+function showSection(name,el){document.getElementById('section-overview').style.display=name==='overview'?'block':'none';document.getElementById('section-candidats').style.display=name==='candidats'?'block':'none';document.getElementById('section-postes').style.display=name==='postes'?'block':'none';var links=document.querySelectorAll('.sidebar nav a');for(var i=0;i<links.length;i++)links[i].classList.remove('active');if(el)el.classList.add('active');if(name==='candidats')applyFilters();}
 
 function openModal(id){var c=null;for(var i=0;i<allCandidats.length;i++)if(allCandidats[i].id===id){c=allCandidats[i];break;}if(!c){showToast('Actualisez la liste','error');return;}
   currentC=c;var st=getDisplayStatus(c),f=c.flags_eliminatoires_parsed||[],d=c.analyse_details_parsed||{};
@@ -711,6 +805,154 @@ function emailBody(t,n,poste){var s='\n\nCordialement,\nL\'équipe Ressources Hu
   return'Madame, Monsieur '+n+',\n\nNous vous remercions pour votre candidature au poste de '+poste+'.\nAprès examen, votre dossier n\'a pas été retenu pour cette sélection.\nNous vous encourageons à postuler à de futures opportunités.'+s;}
 function copyEmail(){var to=currentC?currentC.email:'',sub=document.getElementById('ep-subject').value,b=document.getElementById('ep-body').value;navigator.clipboard.writeText('À: '+to+'\nObjet: '+sub+'\n\n'+b).then(function(){showToast('Email copié','success');}).catch(function(){showToast('Sélectionnez le texte et Ctrl+C','info');});}
 function openMailClient(){if(!currentC)return;window.open('mailto:'+encodeURIComponent(currentC.email)+'?subject='+encodeURIComponent(document.getElementById('ep-subject').value)+'&body='+encodeURIComponent(document.getElementById('ep-body').value));}
+
+// === GESTION DES POSTES (ADMIN) ===
+let allPostesConfig = [];
+
+async function fetchAdminPostes() {
+    const tbody = document.getElementById('postes-tbody');
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;">Chargement...</td></tr>';
+    try {
+        const res = await fetch(API + '/admin/postes', { headers: authH() });
+        if (!res.ok) throw new Error('Erreur');
+        allPostesConfig = await res.json();
+        renderPostesTable();
+    } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--danger)">Erreur de chargement</td></tr>';
+    }
+}
+
+function renderPostesTable() {
+    const tbody = document.getElementById('postes-tbody');
+    if (!allPostesConfig.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;">Aucun poste configuré</td></tr>';
+        return;
+    }
+    let html = '';
+    allPostesConfig.forEach(p => {
+        const seuils = p.seuils || {prioritaire: 11, potentiel: 7};
+        const statusBadge = p.is_actif 
+            ? '<span class="badge badge-retained">Ouvert</span>' 
+            : '<span class="badge badge-rejected">Clôturé</span>';
+        
+        html += `<tr>
+            <td><strong>${escHtml(p.poste)}</strong><br><small style="color:var(--text-muted)">${escHtml(p.description || '')}</small></td>
+            <td>${statusBadge}</td>
+            <td style="text-align:center;font-weight:700">${p.score_max_total || 14}</td>
+            <td style="text-align:center;font-size:.8rem">≥${seuils.prioritaire} / ≥${seuils.potentiel}</td>
+            <td class="td-actions">
+                <button class="btn btn-sm btn-primary" onclick="editPoste('${escHtml(p.poste).replace(/'/g, "\\'")}')">✏️ Modifier</button>
+                <button class="btn btn-sm btn-danger" onclick="deletePoste('${escHtml(p.poste).replace(/'/g, "\\'")}')">🗑️</button>
+            </td>
+        </tr>`;
+    });
+    tbody.innerHTML = html;
+}
+
+function openPosteModal(posteData = null) {
+    document.getElementById('modal-poste-title').textContent = posteData ? 'Modifier le poste' : 'Ajouter un nouveau poste';
+    document.getElementById('poste-nom').value = posteData ? posteData.poste : '';
+    document.getElementById('poste-nom').readOnly = !!posteData;
+    document.getElementById('poste-desc').value = posteData ? (posteData.description || '') : '';
+    document.getElementById('poste-is-actif').value = posteData ? String(posteData.is_actif) : 'true';
+    document.getElementById('poste-score-max').value = posteData ? (posteData.score_max_total || 14) : 14;
+    document.getElementById('poste-seuils').value = posteData ? JSON.stringify(posteData.seuils || {"prioritaire": 11, "potentiel": 7}) : '{"prioritaire": 11, "potentiel": 7}';
+    document.getElementById('poste-scores-max').value = posteData ? JSON.stringify(posteData.scores_max || {}, null, 2) : '{}';
+    
+    document.getElementById('poste-eliminatoire').value = posteData ? (posteData.eliminatoire || []).join('\n') : '';
+    document.getElementById('poste-a-verifier').value = posteData ? (posteData.a_verifier || []).join('\n') : '';
+    document.getElementById('poste-signaux-forts').value = posteData ? (posteData.signaux_forts || []).join('\n') : '';
+    document.getElementById('poste-points-attention').value = posteData ? (posteData.points_attention || []).join('\n') : '';
+    
+    document.getElementById('modal-poste').classList.add('open');
+}
+
+function closePosteModal() {
+    document.getElementById('modal-poste').classList.remove('open');
+}
+
+function editPoste(posteName) {
+    const poste = allPostesConfig.find(p => p.poste === posteName);
+    if (poste) openPosteModal(poste);
+}
+
+async function savePosteConfig() {
+    const nom = document.getElementById('poste-nom').value.trim();
+    if (!nom) { showToast('Le nom du poste est obligatoire', 'error'); return; }
+    
+    const parseArray = (id) => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+    const parseJSON = (id, fallback) => {
+        try { return JSON.parse(document.getElementById(id).value); } 
+        catch { return fallback; }
+    };
+
+    const payload = {
+        poste: nom,
+        description: document.getElementById('poste-desc').value.trim(),
+        is_actif: document.getElementById('poste-is-actif').value === 'true',
+        score_max_total: parseInt(document.getElementById('poste-score-max').value) || 14,
+        seuils: parseJSON('poste-seuils', {"prioritaire": 11, "potentiel": 7}),
+        scores_max: parseJSON('poste-scores-max', {}),
+        eliminatoire: parseArray('poste-eliminatoire'),
+        a_verifier: parseArray('poste-a-verifier'),
+        signaux_forts: parseArray('poste-signaux-forts'),
+        points_attention: parseArray('poste-points-attention')
+    };
+
+    showLoading('Sauvegarde en cours...', 'Mise à jour de la configuration');
+    try {
+        const res = await fetch(API + '/admin/postes', {
+            method: 'POST',
+            headers: authH(),
+            body: JSON.stringify(payload)
+        });
+        
+        if (res.ok) {
+            showToast('Poste sauvegardé avec succès !', 'success');
+            closePosteModal();
+            fetchAdminPostes();
+        } else {
+            const err = await res.json();
+            showToast(err.error || 'Erreur lors de la sauvegarde', 'error');
+        }
+    } catch (e) {
+        showToast('Erreur de connexion', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+async function deletePoste(posteName) {
+    const ok = await showConfirm(`Êtes-vous sûr de vouloir supprimer le poste "${posteName}" ? Cette action est irréversible.`, 'Suppression du poste', '🗑️', 'danger');
+    if (!ok) return;
+    
+    showLoading('Suppression...', '');
+    try {
+        const res = await fetch(API + '/admin/postes/' + encodeURIComponent(posteName), {
+            method: 'DELETE',
+            headers: authH()
+        });
+        if (res.ok) {
+            showToast('Poste supprimé avec succès', 'success');
+            fetchAdminPostes();
+        } else {
+            showToast('Erreur lors de la suppression', 'error');
+        }
+    } catch (e) {
+        showToast('Erreur de connexion', 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+// Override showSection to load posts when tab is clicked
+const originalShowSection = showSection;
+showSection = function(name, el) {
+    originalShowSection(name, el);
+    if (name === 'postes') {
+        fetchAdminPostes();
+    }
+};
 
 async function init(){await fetchPostesActifs();fetchStats();fetchCandidats();setInterval(function(){if(document.getElementById('floating-progress').classList.contains('active'))checkReanalyzeStatus();},10000);}
 init();
