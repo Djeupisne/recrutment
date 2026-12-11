@@ -569,9 +569,7 @@ Total actuel : <span id="total-scores">0</span> / <span id="total-max">14</span>
 <div class="toast-container" id="toast-container"></div>
 
 <script>
-// ✅ URL BACKEND MISE À JOUR
 var API=window.location.hostname==="localhost"?"http://localhost:5000/api":"https://backend1-1-lwnw.onrender.com/api";
-// ✅ CLÉ API POUR SÉCURISER LES REQUÊTES
 var API_KEY='cle-secrete-cdotchad-2024';
 
 var jwtToken=localStorage.getItem('rh_token');
@@ -625,10 +623,8 @@ document.getElementById('sidebar-nom').textContent=nomRH;
 document.getElementById('sidebar-avatar').textContent=nomRH.charAt(0).toUpperCase();
 function logout(){localStorage.clear();window.location.href='login.html';}
 
-// ✅ FONCTION authH() AVEC CLÉ API X-API-KEY
 function authH(){return{'Authorization':'Bearer '+jwtToken,'Content-Type':'application/json','X-API-KEY':API_KEY};}
 
-/* ===== SIDEBAR TOGGLE ===== */
 function toggleSidebar(){
 var layout=document.getElementById('dash-layout');
 layout.classList.toggle('collapsed');
@@ -648,7 +644,6 @@ document.querySelectorAll('.nav-icon-only').forEach(function(el){el.style.displa
 }
 })();
 
-/* ===== MODAL CONFIRMATION ===== */
 function showConfirm(message,title,icon,type){
 return new Promise(function(resolve){
 document.getElementById('confirm-title').textContent=title||'Confirmation';
@@ -864,12 +859,82 @@ async function downloadFile(fn){if(!fn)return;try{showToast('Chargement du fichi
 function getExportParams(){var p=new URLSearchParams();var v=document.getElementById('export-poste-select').value;if(v)p.append('poste',v);var s=document.getElementById('export-statut-select').value;if(s)p.append('statut',s);var ds=document.getElementById('export-date-start').value;if(ds)p.append('date_start',ds);var de=document.getElementById('export-date-end').value;if(de)p.append('date_end',de);var ms=document.getElementById('export-min-score').value;if(ms)p.append('min_score',ms);return p;}
 async function exportReport(format){try{var url=API+'/recruteur/export/'+format+'?'+getExportParams().toString();showLoading('Génération du rapport '+format.toUpperCase()+'…','Préparation du fichier');var r=await fetch(url,{headers:authH()});if(!r.ok){hideLoading();var e=await r.json().catch(function(){return{};});throw new Error(e.error||'Erreur');}var blob=await r.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;var ext={excel:'xlsx',csv:'csv',pdf:'pdf',word:'docx'};a.download='rapport_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,-5)+'.'+(ext[format]||'xlsx');document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);hideLoading();showToast('Rapport téléchargé','success');}catch(error){hideLoading();showToast('Erreur: '+error.message,'error');}}
 
-async function downloadAllDossiers(){try{var p=new URLSearchParams();var v=document.getElementById('dossier-poste-select').value;if(v)p.append('poste',v);var ds=document.getElementById('dossier-date-start').value;if(ds)p.append('date_start',ds);var de=document.getElementById('dossier-date-end').value;if(de)p.append('date_end',de);
-showLoading('Démarrage de la génération ZIP…','Téléchargement des fichiers');var sr=await fetch(API+'/recruteur/dossiers/zip/start?'+p.toString(),{headers:authH()});if(!sr.ok){hideLoading();throw new Error('start');}var sd=await sr.json();zipJobId=sd.job_id;var fp=document.getElementById('floating-progress');fp.classList.add('active');fp.classList.remove('completed');
-if(zipPollingInterval)clearInterval(zipPollingInterval);zipPollingInterval=setInterval(async function(){try{var st=await fetch(API+'/recruteur/dossiers/zip/status/'+zipJobId,{headers:authH()});if(!st.ok){clearInterval(zipPollingInterval);fp.classList.remove('active');hideLoading();return;}var d=await st.json();var tot=d.total||0,pr=d.progress||0,pct=tot?Math.round(pr/tot*100):0;
-document.getElementById('floating-progress-bar').style.width=pct+'%';document.getElementById('floating-progress-title').textContent='Génération du ZIP…';document.getElementById('floating-progress-count').textContent=pr+'/'+tot+' ('+pct+'%)';document.getElementById('floating-progress-detail').textContent='Téléchargement des fichiers…';
-if(d.status==='done'){clearInterval(zipPollingInterval);fp.classList.add('completed');document.getElementById('floating-progress-title').textContent='ZIP prêt';setTimeout(function(){fp.classList.remove('active');hideLoading();},2500);var dr=await fetch(API+'/recruteur/dossiers/zip/download/'+zipJobId,{headers:authH()});var blob=await dr.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download='dossiers_'+Date.now()+'.zip';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);showToast('ZIP téléchargé','success');}
-else if(d.status==='error'){clearInterval(zipPollingInterval);fp.classList.remove('active');hideLoading();showToast('Erreur: '+(d.error||'Inconnue'),'error');}}catch(e){}},2000);}catch(error){hideLoading();showToast('Erreur: '+error.message,'error');}}
+// ✅ FONCTION CORRIGÉE POUR LE NOUVEAU BACKEND (redirection 302 vers URL signée Supabase)
+async function downloadAllDossiers(){
+    try{
+        var p=new URLSearchParams();
+        var v=document.getElementById('dossier-poste-select').value;
+        if(v) p.append('poste',v);
+        var ds=document.getElementById('dossier-date-start').value;
+        if(ds) p.append('date_start',ds);
+        var de=document.getElementById('dossier-date-end').value;
+        if(de) p.append('date_end',de);
+
+        showLoading('Démarrage de la génération ZIP…','Téléchargement des fichiers');
+        var sr=await fetch(API+'/recruteur/dossiers/zip/start?'+p.toString(),{headers:authH()});
+        if(!sr.ok){
+            hideLoading();
+            var errData=await sr.json().catch(function(){return{};});
+            throw new Error(errData.error||'Erreur lors du démarrage');
+        }
+        var sd=await sr.json();
+        zipJobId=sd.job_id;
+        var fp=document.getElementById('floating-progress');
+        fp.classList.add('active');
+        fp.classList.remove('completed');
+
+        if(zipPollingInterval) clearInterval(zipPollingInterval);
+        zipPollingInterval=setInterval(async function(){
+            try{
+                var st=await fetch(API+'/recruteur/dossiers/zip/status/'+zipJobId,{headers:authH()});
+                if(!st.ok){
+                    clearInterval(zipPollingInterval);
+                    fp.classList.remove('active');
+                    hideLoading();
+                    return;
+                }
+                var d=await st.json();
+                var tot=d.total||0, pr=d.progress||0;
+                var pct=tot?Math.round(pr/tot*100):0;
+
+                document.getElementById('floating-progress-bar').style.width=pct+'%';
+                document.getElementById('floating-progress-title').textContent='Génération du ZIP…';
+                document.getElementById('floating-progress-count').textContent=pr+'/'+tot+' ('+pct+'%)';
+                document.getElementById('floating-progress-detail').textContent='Téléchargement des fichiers…';
+
+                if(d.status==='done'){
+                    clearInterval(zipPollingInterval);
+                    fp.classList.add('completed');
+                    document.getElementById('floating-progress-title').textContent='ZIP prêt !';
+                    document.getElementById('floating-progress-detail').textContent='Téléchargement automatique en cours…';
+
+                    // ✅ Redirection directe du navigateur vers l'endpoint download
+                    // Le backend renvoie une redirection 302 vers l'URL signée Supabase
+                    // Le navigateur suit automatiquement et déclenche le téléchargement natif
+                    setTimeout(function(){
+                        window.location.href = API+'/recruteur/dossiers/zip/download/'+zipJobId;
+                        showToast('Téléchargement ZIP lancé','success');
+                        setTimeout(function(){
+                            fp.classList.remove('active');
+                            hideLoading();
+                        },3000);
+                    },800);
+                }
+                else if(d.status==='error'){
+                    clearInterval(zipPollingInterval);
+                    fp.classList.remove('active');
+                    hideLoading();
+                    showToast('Erreur ZIP: '+(d.error||'Inconnue'),'error');
+                }
+            }catch(e){
+                console.error('Polling ZIP error:',e);
+            }
+        },2000);
+    }catch(error){
+        hideLoading();
+        showToast('Erreur: '+error.message,'error');
+    }
+}
 
 function startReanalyzePolling(){if(reanalyzePollingInterval)clearInterval(reanalyzePollingInterval);checkReanalyzeStatus();reanalyzePollingInterval=setInterval(checkReanalyzeStatus,3000);setTimeout(function(){if(reanalyzePollingInterval){clearInterval(reanalyzePollingInterval);reanalyzePollingInterval=null;}},300000);}
 async function checkReanalyzeStatus(){try{var r=await fetch(API+'/recruteur/reanalyze-status',{headers:authH()});if(!r.ok)return;var d=await r.json();updateProgressWidget(d.processed||0,d.total||0,d.in_progress);var el=document.getElementById('reanalyze-status');
@@ -889,9 +954,6 @@ return'Madame, Monsieur '+n+',\n\nNous vous remercions pour votre candidature au
 function copyEmail(){var to=currentC?currentC.email:'',sub=document.getElementById('ep-subject').value,b=document.getElementById('ep-body').value;navigator.clipboard.writeText('À: '+to+'\nObjet: '+sub+'\n\n'+b).then(function(){showToast('Email copié','success');}).catch(function(){showToast('Sélectionnez le texte et Ctrl+C','info');});}
 function openMailClient(){if(!currentC)return;window.open('mailto:'+encodeURIComponent(currentC.email)+'?subject='+encodeURIComponent(document.getElementById('ep-subject').value)+'&body='+encodeURIComponent(document.getElementById('ep-body').value));}
 
-// =====================================================================
-// GESTION DES POSTES
-// =====================================================================
 async function fetchAdminPostes() {
 const tbody = document.getElementById('postes-tbody');
 tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:2rem;">Chargement...</td></tr>';
