@@ -859,7 +859,6 @@ async function downloadFile(fn){if(!fn)return;try{showToast('Chargement du fichi
 function getExportParams(){var p=new URLSearchParams();var v=document.getElementById('export-poste-select').value;if(v)p.append('poste',v);var s=document.getElementById('export-statut-select').value;if(s)p.append('statut',s);var ds=document.getElementById('export-date-start').value;if(ds)p.append('date_start',ds);var de=document.getElementById('export-date-end').value;if(de)p.append('date_end',de);var ms=document.getElementById('export-min-score').value;if(ms)p.append('min_score',ms);return p;}
 async function exportReport(format){try{var url=API+'/recruteur/export/'+format+'?'+getExportParams().toString();showLoading('Génération du rapport '+format.toUpperCase()+'…','Préparation du fichier');var r=await fetch(url,{headers:authH()});if(!r.ok){hideLoading();var e=await r.json().catch(function(){return{};});throw new Error(e.error||'Erreur');}var blob=await r.blob();var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;var ext={excel:'xlsx',csv:'csv',pdf:'pdf',word:'docx'};a.download='rapport_'+new Date().toISOString().replace(/[:.]/g,'-').slice(0,-5)+'.'+(ext[format]||'xlsx');document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);document.body.removeChild(a);},100);hideLoading();showToast('Rapport téléchargé','success');}catch(error){hideLoading();showToast('Erreur: '+error.message,'error');}}
 
-// ✅ FONCTION CORRIGÉE POUR LE NOUVEAU BACKEND (redirection 302 vers URL signée Supabase)
 async function downloadAllDossiers(){
     try{
         var p=new URLSearchParams();
@@ -883,8 +882,23 @@ async function downloadAllDossiers(){
         fp.classList.add('active');
         fp.classList.remove('completed');
 
+        var zipStartTime = Date.now();
+        var attempts = 0;
+        var maxAttempts = 150; // 5 minutes max (150 * 2s)
+
         if(zipPollingInterval) clearInterval(zipPollingInterval);
         zipPollingInterval=setInterval(async function(){
+            attempts++;
+            
+            // ✅ Garde-fou anti-boucle infinie
+            if (attempts > maxAttempts) {
+                clearInterval(zipPollingInterval);
+                fp.classList.remove('active');
+                hideLoading();
+                showToast('Génération trop longue, relancez le téléchargement', 'error');
+                return;
+            }
+
             try{
                 var st=await fetch(API+'/recruteur/dossiers/zip/status/'+zipJobId,{headers:authH()});
                 if(!st.ok){
@@ -902,17 +916,18 @@ async function downloadAllDossiers(){
                 document.getElementById('floating-progress-count').textContent=pr+'/'+tot+' ('+pct+'%)';
                 document.getElementById('floating-progress-detail').textContent='Téléchargement des fichiers…';
 
+                // ✅ CORRECTION CRITIQUE : vérifier status === 'done' (et non progress === total)
                 if(d.status==='done'){
                     clearInterval(zipPollingInterval);
                     fp.classList.add('completed');
                     document.getElementById('floating-progress-title').textContent='ZIP prêt !';
                     document.getElementById('floating-progress-detail').textContent='Téléchargement automatique en cours…';
 
-                    // ✅ Redirection directe du navigateur vers l'endpoint download
-                    // Le backend renvoie une redirection 302 vers l'URL signée Supabase
-                    // Le navigateur suit automatiquement et déclenche le téléchargement natif
+                    // ✅ CORRECTION CRITIQUE : passer le JWT en query string (?token=...)
+                    // car window.location.href ne peut pas envoyer de header Authorization
                     setTimeout(function(){
-                        window.location.href = API+'/recruteur/dossiers/zip/download/'+zipJobId;
+                        var downloadUrl = API+'/recruteur/dossiers/zip/download/'+zipJobId+'?token='+encodeURIComponent(jwtToken);
+                        window.location.href = downloadUrl;
                         showToast('Téléchargement ZIP lancé','success');
                         setTimeout(function(){
                             fp.classList.remove('active');
@@ -929,7 +944,7 @@ async function downloadAllDossiers(){
             }catch(e){
                 console.error('Polling ZIP error:',e);
             }
-        },2000);
+        }, 2000); // ✅ 2 secondes (pas 0.5s)
     }catch(error){
         hideLoading();
         showToast('Erreur: '+error.message,'error');
