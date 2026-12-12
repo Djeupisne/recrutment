@@ -761,7 +761,6 @@ document.getElementById('demo-banner').style.display=DEMO?'flex':'none';
 setConn(DEMO?'demo':'online',DEMO?'Démo':'En ligne');
 init();
 }
-/* ✅ CONFIRMATION DE DÉCONNEXION */
 async function confirmLogout(){
 var ok=await showConfirm('Êtes-vous sûr de vouloir vous déconnecter ?\nVous devrez vous reconnecter pour accéder au tableau de bord.','Confirmation de déconnexion','🔒','warning');
 if(!ok)return;
@@ -1670,7 +1669,7 @@ function renderPostesTable(){
 var tbody=document.getElementById('postes-tbody');
 if(!allPostesConfig.length){tbody.innerHTML='<tr><td colspan="5"><div class="empty-state">'+icon('settings')+'<p>Aucun poste configuré</p><div class="sub">Ajoutez un premier poste pour lancer le recrutement.</div></div></td></tr>';return;}
 tbody.innerHTML=allPostesConfig.map(function(p){
-var isActif=(p.is_actif!==false&&p.is_actif!=='false'&&p.is_actif!==0);
+var isActif=(p.is_actif===true||p.is_actif===1||p.is_actif==='true');
 var seuils=p.seuils||{prioritaire:11,potentiel:7};
 var statusBadge=isActif?'<span class="badge badge-retained">Ouvert</span>':'<span class="badge badge-rejected">Clôturé</span>';
 var enc=encodeURIComponent(p.poste);
@@ -1745,7 +1744,7 @@ posteData=posteData||null;posteEnEdition=posteData;
 document.getElementById('modal-poste-title').textContent=posteData?'✏️ Modifier le poste':'＋ Ajouter un nouveau poste';
 document.getElementById('poste-nom').value=posteData?posteData.poste:'';
 document.getElementById('poste-desc').value=posteData?(posteData.description||''):'';
-document.getElementById('poste-is-actif').checked=posteData?(posteData.is_actif!==false):true;
+document.getElementById('poste-is-actif').checked=posteData?(posteData.is_actif===true):true;
 document.getElementById('poste-score-max').value=posteData?(posteData.score_max_total||14):14;
 updateToggleLabel();
 var seuils=posteData?(posteData.seuils||{}):{};
