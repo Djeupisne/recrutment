@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RecrutBank — Espace Recruteur</title>
+<title>RecrutBank - Espace Recruteur</title>
 <style>
 :root{
 --navy:#0e2a47;--navy-2:#123a5e;--navy-3:#1a4a75;
@@ -66,7 +66,7 @@ linear-gradient(180deg,#f6f8fc,#eef2f8)}
 .nav-user{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.92)}
 .nav-logout{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;padding:.45rem .85rem;border-radius:9px;font-size:.78rem;font-weight:700;transition:.18s}
 .nav-logout:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
-.gate{position:fixed;inset:0;z-index:6000;display:none;background:var(--paper)}
+.gate{position:fixed;inset:0;z-index:6000;display:flex;background:var(--paper)}
 .gate[hidden]{display:none}
 .gate-brand{flex:1.1;background:var(--grad-brand);color:#fff;padding:3.5rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
 .gate-brand::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.35),transparent 65%);top:-160px;right:-160px;animation:drift 18s ease-in-out infinite alternate}
@@ -102,7 +102,6 @@ linear-gradient(180deg,#f6f8fc,#eef2f8)}
 .gate-demo{width:100%;padding:.8rem;border:1.5px dashed var(--violet);border-radius:11px;background:var(--violet-soft);color:var(--violet);font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:.2s}
 .gate-demo:hover{background:var(--violet);color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(124,58,237,.3)}
 .gate-note{margin-top:1.1rem;font-size:.74rem;color:var(--ink-4);text-align:center}
-.gate-note a{color:var(--blue);font-weight:600;text-decoration:none}
 .dash-layout{display:grid;grid-template-columns:var(--sidebar) 1fr;min-height:calc(100vh - var(--nav-h));transition:grid-template-columns .3s ease}
 .dash-layout.collapsed{grid-template-columns:var(--sidebar-min) 1fr}
 .sidebar{background:var(--surface);border-right:1px solid var(--line);position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;z-index:100}
@@ -428,11 +427,12 @@ tbody tr:last-child td{border-bottom:none}
 </head>
 <body>
 <div class="bg-mesh"></div><div class="grain"></div>
+<!-- ============ AUTH GATE ============ -->
 <div class="gate" id="auth-gate" hidden>
 <div class="gate-brand">
 <div class="gate-logo"><div class="brand-icon" id="gate-logo"></div><div><div class="brand-name">RecrutBank</div><div class="brand-tag">Espace Recruteur</div></div></div>
 <h1 class="gate-h1">Le recrutement bancaire, <em>piloté par l'analyse automatique.</em></h1>
-<p class="gate-sub">Analyse automatique des CV, scoring multicritère, décisions traçables et exports prêts pour le comité — dans un seul tableau de bord.</p>
+<p class="gate-sub">Analyse automatique des CV, scoring multicritère, décisions traçables et exports prêts pour le comité, dans un seul tableau de bord.</p>
 <div class="gate-feats" id="gate-feats"></div>
 </div>
 <div class="gate-panel">
@@ -451,6 +451,7 @@ tbody tr:last-child td{border-bottom:none}
 </div>
 </div>
 </div>
+<!-- ============ NAVBAR ============ -->
 <nav class="navbar" id="navbar" hidden>
 <div class="brand"><div class="brand-icon" id="brand-icon"></div><div><div class="brand-name">RecrutBank</div><div class="brand-tag">Espace Recruteur</div></div></div>
 <div class="nav-right">
@@ -476,17 +477,18 @@ tbody tr:last-child td{border-bottom:none}
 <div class="sidebar-foot"><div>Moteur d'analyse</div><span class="model-chip" id="sidebar-model">Chargement…</span><div style="margin-top:.4rem;font-size:.64rem">Analyse automatisée des dossiers</div></div>
 </aside>
 <main class="dash-main">
+<!-- ===== OVERVIEW ===== -->
 <div id="section-overview">
 <div class="hero reveal" style="--i:0">
 <h1>Vue d'ensemble du recrutement</h1>
-<p>Synthèse des candidatures, indicateurs clés et actions rapides — exports, dossiers ZIP et réanalyse.</p>
+<p>Synthèse des candidatures, indicateurs clés et actions rapides : exports, dossiers ZIP et réanalyse.</p>
 <div class="hero-actions">
 <button class="hero-btn solid" onclick="refreshAll()" id="hero-refresh">Actualiser</button>
 <button class="hero-btn" onclick="showSection('candidats',document.getElementById('nav-candidats'))">Voir les candidats</button>
 <button class="hero-btn" onclick="showSection('postes',document.getElementById('nav-postes'))">Configurer les postes</button>
 </div>
 </div>
-<div id="demo-banner" class="context-banner demo" style="display:none"><span class="cb-ic"></span><span><strong>Mode démonstration</strong> — dossiers fictifs réalistes. Toutes les actions fonctionnent localement, sans serveur.</span></div>
+<div id="demo-banner" class="context-banner demo" style="display:none"><span class="cb-ic"></span><span><strong>Mode démonstration</strong> : dossiers fictifs réalistes. Toutes les actions fonctionnent localement, sans serveur.</span></div>
 <div id="context-banner" class="context-banner ok reveal" style="--i:1"><span class="cb-ic"></span><span class="cb-text">Chargement des données…</span></div>
 <div class="stats-grid">
 <button class="stat-card reveal" style="--i:2" onclick="quickFilter('')"><div class="stat-icon"></div><div class="stat-value" id="s-total">–</div><div class="stat-label">Candidatures</div><div class="stat-hint">Tous postes confondus</div></button>
@@ -547,11 +549,12 @@ tbody tr:last-child td{border-bottom:none}
 <div id="recent-table"><div class="empty-state"><p>Chargement…</p></div></div>
 </div>
 </div>
+<!-- ===== CANDIDATS ===== -->
 <div id="section-candidats" style="display:none">
-<div class="page-header"><div><h1 class="dash-title">Gestion des Candidats</h1><p class="dash-subtitle">Consultez, évaluez et gérez les dossiers — sélection multiple et actions groupées disponibles</p></div></div>
+<div class="page-header"><div><h1 class="dash-title">Gestion des Candidats</h1><p class="dash-subtitle">Consultez, évaluez et gérez les dossiers, avec sélection multiple et actions groupées</p></div></div>
 <div class="card">
 <div class="filter-bar">
-<div class="search-wrap"><span class="s-ic"></span><input class="form-control" id="f-search" placeholder="Rechercher nom, email, dossier…  ( / )" oninput="applyFiltersDebounced()"></div>
+<div class="search-wrap"><span class="s-ic"></span><input class="form-control" id="f-search" placeholder="Rechercher nom, email, dossier… ( / )" oninput="applyFiltersDebounced()"></div>
 <select class="form-control" id="f-poste" onchange="applyFilters()"><option value="">Tous les postes</option></select>
 <select class="form-control" id="f-statut" onchange="applyFilters()"><option value="">Tous statuts</option><option value="en_attente">En attente</option><option value="retenu">Retenu</option><option value="entretien">Entretien</option><option value="rejete">Rejeté</option></select>
 <input class="form-control" id="f-date-start" type="date" onchange="applyFilters()" style="max-width:148px" aria-label="Date début">
@@ -582,6 +585,7 @@ tbody tr:last-child td{border-bottom:none}
 </div>
 </div>
 </div>
+<!-- ===== POSTES ===== -->
 <div id="section-postes" style="display:none">
 <div class="page-header">
 <div><h1 class="dash-title">Gestion des Postes et Critères</h1><p class="dash-subtitle">Ajoutez, clôturez ou modifiez les règles d'évaluation des postes</p></div>
@@ -594,6 +598,7 @@ tbody tr:last-child td{border-bottom:none}
 </div>
 </main>
 </div>
+<!-- ============ BULK BAR ============ -->
 <div class="bulk-bar" id="bulk-bar">
 <span class="bulk-count" id="bulk-count">0 sélectionné(s)</span>
 <button class="btn btn-success btn-sm" onclick="bulkUpdateStatut('retenu')">Retenir</button>
@@ -601,6 +606,7 @@ tbody tr:last-child td{border-bottom:none}
 <button class="btn btn-danger btn-sm" onclick="bulkUpdateStatut('rejete')">Rejeter</button>
 <button class="btn btn-ghost btn-sm" style="color:#fff" onclick="clearSelection()">Effacer</button>
 </div>
+<!-- ============ MODAL CANDIDAT ============ -->
 <div class="modal-overlay" id="modal-candidat" role="dialog" aria-modal="true"><div class="modal">
 <div class="modal-header"><h3 id="modal-title">Dossier</h3><button class="modal-close" onclick="closeModal()" aria-label="Fermer">×</button></div>
 <div class="modal-body">
@@ -622,6 +628,7 @@ tbody tr:last-child td{border-bottom:none}
 <button class="btn btn-ghost btn-sm" onclick="closeModal()">Fermer</button>
 </div>
 </div></div>
+<!-- ============ MODAL EMAIL ============ -->
 <div class="modal-overlay" id="modal-email" role="dialog" aria-modal="true"><div class="modal" style="max-width:620px">
 <div class="modal-header"><h3>Préparer l'Email</h3><button class="modal-close" onclick="document.getElementById('modal-email').classList.remove('open')" aria-label="Fermer">×</button></div>
 <div class="modal-body">
@@ -635,6 +642,7 @@ tbody tr:last-child td{border-bottom:none}
 </div>
 <div class="modal-footer"><button class="btn btn-primary btn-sm" onclick="copyEmail()">Copier</button><button class="btn btn-info btn-sm" onclick="openMailClient()">Ouvrir dans Mail</button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-email').classList.remove('open')">Fermer</button></div>
 </div></div>
+<!-- ============ MODAL POSTE ============ -->
 <div class="modal-overlay" id="modal-poste" role="dialog" aria-modal="true"><div class="modal" style="max-width:850px">
 <div class="modal-header"><h3 id="modal-poste-title">＋ Ajouter un nouveau poste</h3><button class="modal-close" onclick="closePosteModal()" aria-label="Fermer">×</button></div>
 <div class="modal-body">
@@ -663,11 +671,13 @@ tbody tr:last-child td{border-bottom:none}
 </div>
 <div class="modal-footer"><button class="btn btn-primary" onclick="confirmSavePoste()">💾 Sauvegarder le poste</button><button class="btn btn-outline" onclick="closePosteModal()">Annuler</button></div>
 </div></div>
+<!-- ============ MODAL SAVE VIEW ============ -->
 <div class="modal-overlay" id="modal-view" role="dialog" aria-modal="true"><div class="modal" style="max-width:440px">
 <div class="modal-header"><h3>Enregistrer la vue</h3><button class="modal-close" onclick="document.getElementById('modal-view').classList.remove('open')" aria-label="Fermer">×</button></div>
-<div class="modal-body"><div class="form-group"><label>Nom de la vue</label><input class="form-control" id="view-name" style="width:100%" placeholder="Ex: MRC — Retenus score ≥ 11"><div class="help-text">Filtres, tri et pagination actuels seront mémorisés sur cet appareil.</div></div></div>
+<div class="modal-body"><div class="form-group"><label>Nom de la vue</label><input class="form-control" id="view-name" style="width:100%" placeholder="Ex: MRC : Retenus score ≥ 11"><div class="help-text">Filtres, tri et pagination actuels seront mémorisés sur cet appareil.</div></div></div>
 <div class="modal-footer"><button class="btn btn-primary btn-sm" onclick="saveCurrentView()">Enregistrer</button><button class="btn btn-outline btn-sm" onclick="deleteCurrentView()">Supprimer la vue sélectionnée</button><button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-view').classList.remove('open')">Annuler</button></div>
 </div></div>
+<!-- ============ CONFIRM / LOADING / PROGRESS / TOASTS ============ -->
 <div class="confirm-overlay" id="confirm-overlay"><div class="confirm-box">
 <div class="confirm-icon info" id="confirm-icon">⚠</div>
 <div class="confirm-title" id="confirm-title">Confirmation</div>
@@ -678,6 +688,7 @@ tbody tr:last-child td{border-bottom:none}
 <div id="floating-progress" class="floating-progress"><div class="fp-head"><span><span class="spin">⟳</span> <span id="floating-progress-title">Réanalyse…</span></span><span id="floating-progress-count">0/0</span></div><div class="progress-bar-bg"><div id="floating-progress-bar" class="progress-bar-fill"></div></div><div id="floating-progress-detail" class="fp-detail">Préparation…</div></div>
 <div class="toast-container" id="toast-container" aria-live="polite"></div>
 <script>
+/* ================= CONFIG & STATE ================= */
 var API=window.location.hostname==="localhost"?"http://localhost:5000/api":"https://backend1-1-lwnw.onrender.com/api";
 var API_KEY='cle-secrete-cdotchad-2024';
 var DEMO=false;
@@ -730,6 +741,16 @@ function isMRC(p){return p&&p.indexOf('MRC')!==-1;}
 function getScoreMax(p){return (POSTES_CONFIG[p]||{max:10}).max;}
 function getSeuils(p){return POSTES_CONFIG[p]||{max:10,prioritaire:8,potentiel:6};}
 function authH(){return{'Authorization':'Bearer '+jwtToken,'Content-Type':'application/json','X-API-KEY':API_KEY};}
+/* ✅ FIX 422 : Flask-JWT-Extended renvoie 422 quand le token est expiré/invalide */
+function handleAuthStatus(res){
+if(res&&(res.status===401||res.status===422)){
+showToast('Session expirée. Veuillez vous reconnecter.','warning');
+logout();
+return true;
+}
+return false;
+}
+/* ================= ICONS ================= */
 var ICONS={
 bank:'<path d="M3 21h18M4 10h16M12 3l9 7H3l9-7zM6 10v8M10 10v8M14 10v8M18 10v8"/>',
 users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -775,6 +796,7 @@ document.getElementById('hero-refresh').innerHTML=icon('refresh','sm')+'<span>Ac
 var mn=[['mnav-overview','chart'],['mnav-candidats','users'],['mnav-postes','settings']];
 mn.forEach(function(m){var el=document.getElementById(m[0]);el.innerHTML=icon(m[1],'sm')+'<span>'+el.textContent+'</span>';});
 }
+/* ================= UTILS ================= */
 function escHtml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function parseJSONField(r){if(!r)return null;try{return typeof r==='string'?JSON.parse(r):r;}catch(e){return null;}}
 function fmtDate(iso){if(!iso)return '-';try{return new Date(iso).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});}catch(e){return '-';}}
@@ -807,6 +829,7 @@ function getDecision(s,flags,p){var v=parseInt(s)||0;if(flags&&flags.length>0)re
 function getDisplayStatus(c){var st=c.statut;if(st==='retenu'||st==='entretien'||st==='rejete')return st;var f=c.flags_eliminatoires_parsed||[];if(f.length>0)return 'rejete';var v=parseInt(c.score)||0,se=getSeuils(c.poste);if(v>=se.prioritaire)return 'retenu';if(v>=se.potentiel)return 'entretien';return 'rejete';}
 function badgePill(s){var cls={en_attente:'badge-pending',retenu:'badge-retained',rejete:'badge-rejected',entretien:'badge-interview'};var lbl={en_attente:'En attente',retenu:'Retenu',rejete:'Rejeté',entretien:'Entretien'};return '<span class="badge '+(cls[s]||'badge-pending')+'">'+(lbl[s]||s)+'</span>';}
 function scoreBarHTML(score,max){var pct=Math.max(0,Math.min(100,Math.round(score/max*100)));var cls=pct>=75?'hi':pct>=50?'mid':'lo';return '<div class="score-wrap"><div class="score-line"><span class="score-num">'+score+'<small>/'+max+'</small></span><span style="font-size:.7rem;color:var(--ink-4);font-weight:700">'+pct+'%</span></div><div class="score-bar"><div class="score-bar-fill '+cls+'" style="width:'+pct+'%"></div></div></div>';}
+/* ================= AUTH / GATE ================= */
 function enterApp(){
 document.getElementById('auth-gate').hidden=true;
 document.getElementById('navbar').hidden=false;
@@ -837,10 +860,11 @@ var res=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'ap
 var d=await res.json().catch(function(){return{};});
 if(res.ok&&d.token){jwtToken=d.token;nomRH=d.nom||'Recruteur';localStorage.setItem('rh_token',jwtToken);localStorage.setItem('rh_nom',nomRH);DEMO=false;enterApp();}
 else{err.textContent=d.error||'Identifiants incorrects.';err.classList.add('show');}
-}catch(ex){err.textContent='Serveur injoignable.';err.classList.add('show');setConn('off','Hors ligne');}
+}catch(ex){err.textContent='Serveur injoignable. Vérifiez votre connexion ou explorez la démo.';err.classList.add('show');setConn('off','Hors ligne');}
 btn.disabled=false;btn.innerHTML='<span>Se connecter</span>';
 });
 document.getElementById('gate-demo-btn').addEventListener('click',function(){DEMO=true;nomRH='Recruteur Démo';enterApp();});
+/* ================= SIDEBAR / SECTIONS ================= */
 function toggleSidebar(){
 var layout=document.getElementById('dash-layout');layout.classList.toggle('collapsed');
 localStorage.setItem('sidebar_collapsed',layout.classList.contains('collapsed')?'1':'0');
@@ -858,6 +882,7 @@ if(name==='candidats')applyFilters();
 if(name==='postes')fetchAdminPostes();
 window.scrollTo({top:0,behavior:'smooth'});
 }
+/* ================= DEMO SEED ================= */
 var DEMO_GRILLES={
 "Chef de Division MRC (Multinationale et Regionale Corporate)":{experience_corporate_mrc:3,management_equipe_corporate:3,produits_corporate:2,coherence_parcours:2,anglais_atteste:2,qualite_cv:1,lettre_motivation:1},
 "Chargé de Trade Finance":{maitrise_instruments_trade:3,connaissance_regles_usances:2,conformite_reglementaire:2,maitrise_outils_swift:2,relation_clientele_entreprises:2,coherence_progression_parcours:2,qualite_cv_lettre:1},
@@ -882,30 +907,30 @@ return out;
 function demoSeed(){
 var now=Date.now();
 var rows=[
-["Mahamat Seid","Ahmat","Chef de Division MRC (Multinationale et Regionale Corporate)",12,null,2,["Portefeuille MNC de 42 clients grands comptes chez Ecobank (NBI +18 % sur 2 ans)","Management d'une équipe corporate de 6 chargés d'affaires","Anglais professionnel attesté — séjour Lagos, TOEFL 102","Structuration de lignes de trésorerie et trade finance multi-banques"],["CV sans mention de wallet share par client"],"Profil corporate senior, management confirmé et anglais solide. À convoquer en priorité."],
+["Mahamat Seid","Ahmat","Chef de Division MRC (Multinationale et Regionale Corporate)",12,null,2,["Portefeuille MNC de 42 clients grands comptes chez Ecobank (NBI +18 % sur 2 ans)","Management d'une équipe corporate de 6 chargés d'affaires","Anglais professionnel attesté (séjour Lagos, TOEFL 102)","Structuration de lignes de trésorerie et trade finance multi-banques"],["CV sans mention de wallet share par client"],"Profil corporate senior, management confirmé et anglais solide. À convoquer en priorité."],
 ["Abdelkerim","Fatimé","Chargé de Trade Finance",11,null,4,["Traitement autonome de crédits documentaires import/export (120 dossiers/an)","Maîtrise UCP 600, URDG 758 et Incoterms 2020","Suivi des apurements et domiciliation conforme BEAC/CEMAC","SWIFT MT 700 / MT 760 / MT 103 opérationnel"],["Peu d'exposition aux garanties stand-by complexes"],"Technicité documentaire solide, conformité réglementaire maîtrisée. Entretien prioritaire."],
-["Ngaralbaye","Jean-Baptiste","Chef de Division MRC (Multinationale et Regionale Corporate)",9,null,6,["Gestion d'un portefeuille PME devenu corporate (14 grands comptes)","Chef d'agence par intérim — encadrement de 9 collaborateurs","Parcours bancaire cohérent de 11 ans"],["Anglais mentionné comme 'notions' — insuffisant pour le segment MRC","Pas de structuration de financements complexes"],"Potentiel réel mais l'anglais et la technicité corporate restent à évaluer en entretien."],
+["Ngaralbaye","Jean-Baptiste","Chef de Division MRC (Multinationale et Regionale Corporate)",9,null,6,["Gestion d'un portefeuille PME devenu corporate (14 grands comptes)","Chef d'agence par intérim, encadrement de 9 collaborateurs","Parcours bancaire cohérent de 11 ans"],["Anglais mentionné comme 'notions' : insuffisant pour le segment MRC","Pas de structuration de financements complexes"],"Potentiel réel mais l'anglais et la technicité corporate restent à évaluer en entretien."],
 ["Mbainaissem","Clarisse","Chargé de Trade Finance",8,null,7,["Remises documentaires et encaissements internationaux (3 ans)","Connaissance des règles UCP 600","Rigueur documentaire et suivi des dossiers"],["SWIFT non mentionné explicitement","Aucune certification ICC (CDCS/CSDG)"],"Base documentaire correcte ; vérifier la pratique SWIFT et la réglementation des changes."],
 ["Djibrine","Oumar","Chef de Division MRC (Multinationale et Regionale Corporate)",6,["Aucune mention de la maitrise de l'anglais (critere obligatoire pour ce poste)","Profil exclusivement retail, microfinance ou back-office sans exposition au segment corporate"],9,["12 ans d'expérience bancaire, dont 5 en gestion d'agence retail"],["Anglais absent du CV","Aucune exposition au segment grands comptes"],"Rejet automatique : critères éliminatoires MRC non satisfaits (anglais, corporate)."],
-["Koutou","Sandrine","Data Analyst Finance",12,null,3,["Dashboards Power BI (DAX, Power Query) pour la Direction Financière","Analyses Budget / Réalisé / N-1 présentées au comité de gestion","SQL avancé sur base Oracle — réconciliation multi-sources","Automatisation de reportings mensuels (gain de 6 jours/mois)"],["Expérience hors secteur bancaire (télécoms)"],"Profil data/finance très solide, outils BI maîtrisés. Prioritaire malgré l'exposition bancaire à confirmer."],
+["Koutou","Sandrine","Data Analyst Finance",12,null,3,["Dashboards Power BI (DAX, Power Query) pour la Direction Financière","Analyses Budget / Réalisé / N-1 présentées au comité de gestion","SQL avancé sur base Oracle, réconciliation multi-sources","Automatisation de reportings mensuels (gain de 6 jours/mois)"],["Expérience hors secteur bancaire (télécoms)"],"Profil data/finance très solide, outils BI maîtrisés. Prioritaire malgré l'exposition bancaire à confirmer."],
 ["Haroun","Ibrahim","Chargé de Trade Finance",5,["Aucune connaissance des instruments documentaires (credits documentaires, remises, garanties bancaires)","Aucune familiarite avec les outils SWIFT ou les applications bancaires de traitement"],12,["Expérience administrative en back-office bancaire (4 ans)"],["Aucune exposition aux opérations documentaires","SWIFT et UCP 600 absents du parcours"],"Rejet : le cœur technique du poste (instruments documentaires, SWIFT) n'est pas couvert."],
-["Pamoumba","Élodie","Data Analyst Finance",8,null,10,["Contrôle de gestion junior — reporting mensuel et suivi budgétaire","Excel avancé (TCD, Power Query) certifié","SQL intermédiaire, bases Power BI"],["Pas d'exposition aux données bancaires (PNB, NPL)","Expérience de 2 ans seulement"],"Potentiel à évaluer : bases solides, exposition bancaire et BI à approfondir."],
-["Deudibe","Michel","Responsable Administration de Credit",10,null,5,["Instruction de dossiers de crédit PME et corporate (8 ans)","Mise en place et suivi des garanties — FLEXCUBE","Reporting portefeuille et suivi NPL/provisions","Encadrement de 3 gestionnaires administration"],["Certification crédit non mentionnée"],"Profil administration crédit complet, seuil prioritaire atteint. À retenir."],
-["Zakaria","Amina","Archiviste (Administration Credit)",6,null,8,["Gestion d'archives physiques et électroniques en service crédit","GED (Alfresco) — classification et indexation","Rigueur et confidentialité des dossiers bancaires"],["Pas de certification archivage formelle"],"Seuil prioritaire atteint pour un poste d'archiviste. Profil opérationnel."],
-["Ngarmadji","Patrick","IT Reseau & Infrastructure",8,null,6,["Administration Cisco (CCNA certifié) — 40 équipements","Virtualisation VMware et supervision Zabbix","Expérience en banque (core banking T24)"],["Management d'équipe non documenté"],"Technique réseau solide avec exposition bancaire. Prioritaire."],
-["Halima","Hadjé","Auditeur interne",7,null,11,["Missions d'audit opérationnel en microfinance","Rapports d'audit avec recommandations suivies","Connaissance des normes IIA"],["Pas de certification CIA","Expérience bancaire limitée (microfinance)"],"Potentiel à évaluer en entretien — vérifier la profondeur des missions et le secteur bancaire."],
-["Mbaitoubam","Rodrigue","Chef de Division MRC (Multinationale et Regionale Corporate)",10,null,4,["Portefeuille grandes entreprises (28 clients) chez UBA","Management de 4 chargés d'affaires corporate","Anglais professionnel — partenariats régionaux Nigeria/Ghana"],["Réalisations peu chiffrées (NBI, encours non précisés)"],"Profil corporate solide, anglais confirmé. Entretien pour vérifier les résultats chiffrés."],
-["Kémilngar","Nathalie","Chargé de Trade Finance",12,null,1,["Crédits documentaires confirmés et transferables — 200 dossiers/an","CDCS (ICC) certifiée 2024","Apurements BEAC et conformité LCB-FT en environnement CEMAC","MT 700/760/103 + plateforme trade_OMNI"],["—"],"Référence trade finance : certification ICC, volumes et conformité. Prioritaire absolue."],
+["Pamoumba","Élodie","Data Analyst Finance",8,null,10,["Contrôle de gestion junior, reporting mensuel et suivi budgétaire","Excel avancé (TCD, Power Query) certifié","SQL intermédiaire, bases Power BI"],["Pas d'exposition aux données bancaires (PNB, NPL)","Expérience de 2 ans seulement"],"Potentiel à évaluer : bases solides, exposition bancaire et BI à approfondir."],
+["Deudibe","Michel","Responsable Administration de Credit",10,null,5,["Instruction de dossiers de crédit PME et corporate (8 ans)","Mise en place et suivi des garanties (FLEXCUBE)","Reporting portefeuille et suivi NPL/provisions","Encadrement de 3 gestionnaires administration"],["Certification crédit non mentionnée"],"Profil administration crédit complet, seuil prioritaire atteint. À retenir."],
+["Zakaria","Amina","Archiviste (Administration Credit)",6,null,8,["Gestion d'archives physiques et électroniques en service crédit","GED (Alfresco), classification et indexation","Rigueur et confidentialité des dossiers bancaires"],["Pas de certification archivage formelle"],"Seuil prioritaire atteint pour un poste d'archiviste. Profil opérationnel."],
+["Ngarmadji","Patrick","IT Reseau & Infrastructure",8,null,6,["Administration Cisco (CCNA certifié), 40 équipements","Virtualisation VMware et supervision Zabbix","Expérience en banque (core banking T24)"],["Management d'équipe non documenté"],"Technique réseau solide avec exposition bancaire. Prioritaire."],
+["Halima","Hadjé","Auditeur interne",7,null,11,["Missions d'audit opérationnel en microfinance","Rapports d'audit avec recommandations suivies","Connaissance des normes IIA"],["Pas de certification CIA","Expérience bancaire limitée (microfinance)"],"Potentiel à évaluer en entretien, vérifier la profondeur des missions et le secteur bancaire."],
+["Mbaitoubam","Rodrigue","Chef de Division MRC (Multinationale et Regionale Corporate)",10,null,4,["Portefeuille grandes entreprises (28 clients) chez UBA","Management de 4 chargés d'affaires corporate","Anglais professionnel, partenariats régionaux Nigeria/Ghana"],["Réalisations peu chiffrées (NBI, encours non précisés)"],"Profil corporate solide, anglais confirmé. Entretien pour vérifier les résultats chiffrés."],
+["Kémilngar","Nathalie","Chargé de Trade Finance",12,null,1,["Crédits documentaires confirmés et transferables (200 dossiers/an)","CDCS (ICC) certifiée 2024","Apurements BEAC et conformité LCB-FT en environnement CEMAC","MT 700/760/103 + plateforme trade OMNI"],[],"Référence trade finance : certification ICC, volumes et conformité. Prioritaire absolue."],
 ["Abakar","Youssouf","Analyste Credit CCB",8,null,9,["Analyse financière de dossiers PME (ratios, bilans, flux)","Rapports d'analyse avec recommandations argumentées","Maîtrise des normes IFRS de base"],["Pas de certification analyse financière"],"Seuil prioritaire atteint. Analyste crédit opérationnel."],
-["Ndouba","Cécile","Senior Finance Officer",6,null,14,["Comptabilité générale et reporting trimestriel (5 ans)","Participation aux budgets et forecasts"],["Pas d'expérience bancaire","Outils BI non mentionnés"],"Potentiel à évaluer — vérifier l'exposition au reporting bancaire et aux normes prudentielles."],
-["Ramadou","Denis","Market Risk Officer",7,null,7,["Suivi des risques de taux et de change — reporting VaR","Stress tests trimestriels pour la Direction des Risques","Connaissance Bâle III / COBAC"],["Pas de certification FRM/PRM"],"Seuil prioritaire atteint. Profil risques de marché opérationnel."],
-["Tchombé","Mariam","Chargé de Trade Finance",0,'en_attente',0,[],[],[],"Candidature reçue — analyse en attente de traitement."],
-["Banguira","Serge","Chef de Division MRC (Multinationale et Regionale Corporate)",0,'en_attente',1,[],[],[],"Candidature reçue — analyse en attente de traitement."],
+["Ndouba","Cécile","Senior Finance Officer",6,null,14,["Comptabilité générale et reporting trimestriel (5 ans)","Participation aux budgets et forecasts"],["Pas d'expérience bancaire","Outils BI non mentionnés"],"Potentiel à évaluer, vérifier l'exposition au reporting bancaire et aux normes prudentielles."],
+["Ramadou","Denis","Market Risk Officer",7,null,7,["Suivi des risques de taux et de change, reporting VaR","Stress tests trimestriels pour la Direction des Risques","Connaissance Bâle III / COBAC"],["Pas de certification FRM/PRM"],"Seuil prioritaire atteint. Profil risques de marché opérationnel."],
+["Tchombé","Mariam","Chargé de Trade Finance",0,'en_attente',0,[],[],[],"Candidature reçue, analyse en attente de traitement."],
+["Banguira","Serge","Chef de Division MRC (Multinationale et Regionale Corporate)",0,'en_attente',1,[],[],[],"Candidature reçue, analyse en attente de traitement."],
 ["Mbaïnodji","Alphonsine","Data Analyst Finance",11,null,2,["Power BI + SQL sur données bancaires (PNB, NPL par agence)","Automatisation ETL des reportings réglementaires","Analyse d'écarts présentée à la Direction Générale"],["Python mentionné sans projet concret"],"Profil data bancaire complet. Seuil prioritaire atteint."],
 ["Nadjilem","Kevin","IT Reseau & Infrastructure",4,["Aucune certification IT reconnue"],16,["Support technique et helpdesk (2 ans)"],["Aucune certification (CCNA ou équivalent)","Pas d'administration réseau documentée"],"Rejet : certification et administration réseau absentes."],
-["Diallo","Fatoumata","Responsable Administration de Credit",8,null,6,["Suivi administratif des dossiers de crédit et garanties","Core Banking Amplitude — 5 ans","Procédures de crédit COBAC"],["Management d'équipe non documenté"],"Potentiel à évaluer pour un poste de responsable — vérifier la dimension supervision."],
+["Diallo","Fatoumata","Responsable Administration de Credit",8,null,6,["Suivi administratif des dossiers de crédit et garanties","Core Banking Amplitude, 5 ans","Procédures de crédit COBAC"],["Management d'équipe non documenté"],"Potentiel à évaluer pour un poste de responsable, vérifier la dimension supervision."],
 ["Banga","Olivier","Chef service finance",9,null,3,["Supervision comptable et reporting financier (7 ans)","Management d'une équipe de 5 comptables","Normes IFRS et reporting prudentiel bancaire"],["Certification finance non mentionnée"],"Seuil prioritaire atteint. Chef service finance expérimenté."],
-["Ousmane","Zara","Chargé de Trade Finance",9,null,5,["Garanties bancaires (bid bond, performance bond) — 3 ans","Remises documentaires export","LCB-FT et KYC appliqués au quotidien"],["Crédits documentaires complexes peu traités","Pas de certification ICC"],"Potentiel à évaluer — base trade solide, approfondir la technicité documentaire."]
+["Ousmane","Zara","Chargé de Trade Finance",9,null,5,["Garanties bancaires (bid bond, performance bond), 3 ans","Remises documentaires export","LCB-FT et KYC appliqués au quotidien"],["Crédits documentaires complexes peu traités","Pas de certification ICC"],"Potentiel à évaluer, base trade solide, approfondir la technicité documentaire."]
 ];
 return rows.map(function(r,i){
 var poste=r[2],score=r[3],override=r[4],days=r[5],flags=r[6],pf=r[7],pv=r[8],syn=r[9];
@@ -949,10 +974,13 @@ signaux_forts:["Certification reconnue (ICC, CFA, CCNA, CIA…)","Expérience en
 points_attention:["Expériences très courtes sans progression","CV sans résultats chiffrés","Trous inexpliqués dans le parcours"]};
 });
 }
+/* ================= DATA FETCH ================= */
 async function syncPostesConfig(){
 if(DEMO){allPostesConfig=demoPostesConfig();return;}
 try{
-var res=await fetch(API+'/admin/postes',{headers:authH()});if(!res.ok)return;
+var res=await fetch(API+'/admin/postes',{headers:authH()});
+if(handleAuthStatus(res))return;
+if(!res.ok)return;
 var rows=await res.json();
 rows.forEach(function(p){var s=p.seuils||{};POSTES_CONFIG[p.poste]={max:p.score_max_total||14,prioritaire:s.prioritaire!==undefined?s.prioritaire:11,potentiel:s.potentiel!==undefined?s.potentiel:7};});
 }catch(e){console.warn('syncPostesConfig:',e);}
@@ -960,7 +988,12 @@ rows.forEach(function(p){var s=p.seuils||{};POSTES_CONFIG[p.poste]={max:p.score_
 async function fetchPostesActifs(){
 if(DEMO){postesActifs=allPostesConfig.filter(function(p){return p.is_actif;}).map(function(p){return p.poste;});}
 else{
-try{var res=await fetch(API+'/postes',{headers:authH()});if(res.ok){var d=await res.json();postesActifs=d.postes_actifs||[];}}catch(e){console.warn(e);}
+try{
+var res=await fetch(API+'/postes',{headers:authH()});
+if(handleAuthStatus(res))return;
+if(res.ok){var d=await res.json();postesActifs=d.postes_actifs||[];}
+else{postesActifs=[];}
+}catch(e){console.warn(e);postesActifs=[];}
 }
 var sel=document.getElementById('reanalyze-poste-select');
 while(sel.options.length>1)sel.remove(1);
@@ -976,7 +1009,7 @@ finishLoad();return;
 showLoading('Chargement des candidats…','Récupération des dossiers');
 try{
 var res=await fetch(API+'/recruteur/candidats',{headers:authH()});
-if(res.status===401){hideLoading();logout();return;}
+if(handleAuthStatus(res)){hideLoading();return;}
 if(!res.ok){throw new Error('HTTP '+res.status);}
 allCandidats=await res.json();
 allCandidats.forEach(function(c){
@@ -990,10 +1023,10 @@ setConn('online','En ligne');
 finishLoad();
 }catch(e){
 console.error(e);setConn('off','Hors ligne');
-showToast('Erreur de connexion au serveur','error');
-document.getElementById('candidats-tbody').innerHTML='<tr><td colspan="8"><div class="empty-state">'+icon('alert')+'<p>Impossible de charger les données</p><div class="sub"><button class="btn btn-primary btn-sm" style="margin-top:.8rem" onclick="fetchCandidats()">Réessayer</button> <button class="btn btn-violet btn-sm" style="margin-top:.8rem" onclick="switchToDemo()">Passer en mode démo</button></div></div></td></tr>';
+showToast('Service indisponible : impossible de charger les candidats','error');
+document.getElementById('candidats-tbody').innerHTML='<tr><td colspan="8"><div class="empty-state">'+icon('alert')+'<p>Service indisponible</p><div class="sub">Le serveur ne répond pas. Vérifiez votre connexion ou réessayez dans quelques instants.</div></div><div style="margin-top:.8rem"><button class="btn btn-primary btn-sm" onclick="fetchCandidats()">Réessayer</button> <button class="btn btn-violet btn-sm" onclick="switchToDemo()">Passer en mode démo</button></div></td></tr>';
 document.getElementById('context-banner').className='context-banner warn';
-document.querySelector('#context-banner .cb-text').textContent='Serveur injoignable — réessayez ou explorez la démo.';
+document.querySelector('#context-banner .cb-text').textContent='Service indisponible. Réessayez ou explorez la démo.';
 }finally{hideLoading();}
 }
 function switchToDemo(){DEMO=true;nomRH='Recruteur Démo';document.getElementById('demo-banner').style.display='flex';setConn('demo','Démo');document.getElementById('nav-nom').textContent=nomRH;document.getElementById('sidebar-nom').textContent=nomRH;allPostesConfig=demoPostesConfig();fetchPostesActifs();fetchCandidats();}
@@ -1017,6 +1050,7 @@ while(sel.options.length>1)sel.remove(1);
 ps.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=shortPoste(p);sel.appendChild(o);});
 });
 }
+/* ================= STATS / CHARTS ================= */
 function computeStats(){
 var total=allCandidats.length,p=0,r=0,e=0,j=0,counts={};
 allCandidats.forEach(function(c){
@@ -1033,8 +1067,8 @@ document.getElementById('donut-total').textContent=total;
 renderDonut({total:total,en_attente:p,retenu:r,entretien:e,rejete:j});
 renderChips({total:total,en_attente:p,retenu:r,entretien:e,rejete:j});
 var cb=document.getElementById('context-banner');
-if(p>0){cb.className='context-banner warn';cb.querySelector('.cb-text').innerHTML='<strong>'+p+' dossier(s)</strong> en attente d\'analyse — lancez une réanalyse si besoin.';}
-else{cb.className='context-banner ok';cb.querySelector('.cb-text').innerHTML='Tout est à jour — <strong>'+total+' dossiers</strong> analysés.';}
+if(p>0){cb.className='context-banner warn';cb.querySelector('.cb-text').innerHTML='<strong>'+p+' dossier(s)</strong> en attente d\'analyse, lancez une réanalyse si besoin.';}
+else{cb.className='context-banner ok';cb.querySelector('.cb-text').innerHTML='Tout est à jour : <strong>'+total+' dossiers</strong> analysés.';}
 var by=Object.keys(counts).map(function(k){return{poste:k,n:counts[k]};}).sort(function(a,b){return b.n-a.n;});
 renderBarChart(by);
 }
@@ -1062,6 +1096,7 @@ var cur=document.getElementById('f-statut').value;
 document.getElementById('chips-bar').innerHTML=c.map(function(x){return '<button class="chip'+(x.k===cur?' active':'')+'" onclick="quickFilter(\''+x.k+'\')">'+x.l+' <span class="chip-count">'+x.v+'</span></button>';}).join('');
 }
 function quickFilter(s){document.getElementById('f-statut').value=s;showSection('candidats',document.getElementById('nav-candidats'));applyFilters();}
+/* ================= FILTERS / TABLE ================= */
 function applyFilters(){
 var q=document.getElementById('f-search').value.toLowerCase().trim(),
 p=document.getElementById('f-poste').value,st=document.getElementById('f-statut').value,
@@ -1144,6 +1179,7 @@ h+='<tr style="cursor:pointer" onclick="openModal(\''+x.id+'\')"><td><div class=
 c.innerHTML=h+'</tbody></table></div>';
 }
 function refreshAll(){fetchPostesActifs();fetchCandidats();if(!DEMO)checkReanalyzeStatus();}
+/* ================= SELECTION / BULK ================= */
 function toggleSelect(id,checked){if(checked)selection.add(id);else selection.delete(id);updateBulkBar();renderTable();}
 function toggleSelectAll(checked){
 var start=(currentPage-1)*pageSize,slice=filteredData.slice(start,start+pageSize);
@@ -1169,7 +1205,11 @@ previous.push({id:c.id,statut:c.statut,note:c.note});
 var note=c.note||(statut==='rejete'?'Rejeté manuellement par le recruteur':'');
 if(DEMO){c.statut=statut;c.note=note;c.decision=getDecision(c.score,c.flags_eliminatoires_parsed||[],c.poste);}
 else{
-try{await fetch(API+'/recruteur/candidats/'+c.id+'/statut',{method:'PUT',headers:authH(),body:JSON.stringify({statut:statut,note:note})});c.statut=statut;c.note=note;}catch(e){}
+try{
+var res=await fetch(API+'/recruteur/candidats/'+c.id+'/statut',{method:'PUT',headers:authH(),body:JSON.stringify({statut:statut,note:note})});
+if(handleAuthStatus(res)){hideLoading();return;}
+c.statut=statut;c.note=note;
+}catch(e){}
 }
 }
 hideLoading();selection.clear();updateBulkBar();applyFilters();computeStats();renderRecent(allCandidats);
@@ -1182,6 +1222,7 @@ else{try{await fetch(API+'/recruteur/candidats/'+pv.id+'/statut',{method:'PUT',h
 applyFilters();computeStats();renderRecent(allCandidats);showToast('Action annulée','info');
 });
 }
+/* ================= SAVED VIEWS ================= */
 function renderViewsSelect(){
 var sel=document.getElementById('views-select');
 while(sel.options.length>1)sel.remove(1);
@@ -1211,6 +1252,7 @@ document.getElementById('f-date-end').value=v.de||'';document.getElementById('f-
 document.getElementById('f-sort').value=v.sort||'score_desc';pageSize=v.pageSize||20;document.getElementById('page-size').value=String(pageSize);
 applyFilters();showToast('Vue « '+v.name+' » appliquée','info');
 }
+/* ================= MODAL CANDIDAT ================= */
 function closeModal(){document.getElementById('modal-candidat').classList.remove('open');currentC=null;}
 function openModal(id){
 var c=allCandidats.find(function(x){return x.id===id;});
@@ -1225,7 +1267,7 @@ if(c.lettre_filename)files.push('<button class="fichier-btn" onclick="downloadFi
 (c.attestation_filenames_parsed||[]).forEach(function(a){files.push('<button class="fichier-btn" onclick="downloadFile(\''+a+'\')">'+icon('file','sm')+'Certificat</button>');});
 document.getElementById('modal-fichiers').innerHTML=files.join('');
 document.getElementById('modal-decision-text').textContent=getDecision(c.score,f,c.poste);
-document.getElementById('modal-decision-motif').textContent=f.length>0?f.length+' critère(s) éliminatoire(s) non satisfait(s) — rejet automatique.':(d.synthese_recruteur||'Décision basée sur le score global.');
+document.getElementById('modal-decision-motif').textContent=f.length>0?f.length+' critère(s) éliminatoire(s) non satisfait(s), rejet automatique.':(d.synthese_recruteur||'Décision basée sur le score global.');
 document.getElementById('decision-hero').className='decision-hero '+(st==='retenu'?'green':st==='entretien'?'amber':st==='rejete'?'red':'');
 renderScoreBig(c);renderAnalyseResume(c);renderMotifs(c);
 document.getElementById('modal-note').value=c.note||'';
@@ -1252,7 +1294,7 @@ var f=c.flags_eliminatoires_parsed||[],d=c.analyse_details_parsed||{},sb=c.score
 var v=parseInt(c.score)||0,max=getScoreMax(c.poste);
 var pf=d.points_forts||sb.points_forts||[],pv=d.points_vigilance||sb.points_vigilance||[],syn=d.synthese_recruteur||'';
 var html='';
-if(f.length>0){html+='<div class="alert-block elim"><strong>Critères éliminatoires non satisfaits</strong><ul>'+f.map(function(x){return '<li>'+escHtml(x)+'</li>';}).join('')+'</ul><div style="margin-top:.4rem">Score conservé : <b>'+v+'/'+max+'</b> — rejet automatique.</div></div>';}
+if(f.length>0){html+='<div class="alert-block elim"><strong>Critères éliminatoires non satisfaits</strong><ul>'+f.map(function(x){return '<li>'+escHtml(x)+'</li>';}).join('')+'</ul><div style="margin-top:.4rem">Score conservé : <b>'+v+'/'+max+'</b>, rejet automatique.</div></div>';}
 else if(syn){html+='<div class="alert-block info"><strong>Synthèse</strong>'+escHtml(syn)+'</div>';}
 if(pf.length)html+='<div class="alert-block fort"><strong>Points forts</strong><ul>'+pf.map(function(x){return '<li>'+escHtml(x)+'</li>';}).join('')+'</ul></div>';
 if(pv.length)html+='<div class="alert-block vigil"><strong>Points de vigilance</strong><ul>'+pv.map(function(x){return '<li>'+escHtml(x)+'</li>';}).join('')+'</ul></div>';
@@ -1265,6 +1307,7 @@ var note=document.getElementById('modal-note').value;
 if(DEMO){currentC.note=note;showToast('Note enregistrée','success');return;}
 try{
 var res=await fetch(API+'/recruteur/candidats/'+currentC.id+'/statut',{method:'PUT',headers:authH(),body:JSON.stringify({statut:currentC.statut,note:note})});
+if(handleAuthStatus(res))return;
 if(res.ok){currentC.note=note;showToast('Note enregistrée','success');}else showToast('Erreur d\'enregistrement','error');
 }catch(e){showToast('Erreur connexion','error');}
 }
@@ -1282,6 +1325,7 @@ if(DEMO){applyLocal(statut,note);}
 else{
 try{
 var res=await fetch(API+'/recruteur/candidats/'+id+'/statut',{method:'PUT',headers:authH(),body:JSON.stringify({statut:statut,note:note})});
+if(handleAuthStatus(res))return;
 if(!res.ok){var d=await res.json().catch(function(){return{};});showToast(d.error||'Erreur','error');return;}
 applyLocal(statut,note);
 }catch(e){showToast('Erreur connexion','error');return;}
@@ -1293,6 +1337,7 @@ applyFilters();computeStats();renderRecent(allCandidats);showToast('Statut resta
 });
 closeModal();applyFilters();computeStats();renderRecent(allCandidats);
 }
+/* ================= REANALYZE ================= */
 async function confirmReanalyzeOne(){
 if(!currentC)return;
 var ok=await showConfirm("Relancer l'analyse de cette candidature ?",'Confirmation de réanalyse','⟳','info');
@@ -1301,11 +1346,14 @@ var id=currentC.id;
 if(DEMO){closeModal();demoReanalyze([id]);return;}
 try{
 var res=await fetch(API+'/recruteur/reanalyze-one/'+id,{method:'POST',headers:authH()});
+if(handleAuthStatus(res))return;
 if(res.ok){
 showToast('Analyse relancée','success');closeModal();
 var t=setInterval(async function(){
 try{
-var rr=await fetch(API+'/recruteur/candidats/'+id,{headers:authH()});var cd=await rr.json();
+var rr=await fetch(API+'/recruteur/candidats/'+id,{headers:authH()});
+if(handleAuthStatus(rr)){clearInterval(t);return;}
+var cd=await rr.json();
 if(cd.analyse_status==='completed'||cd.analyse_status==='error'){
 clearInterval(t);
 var idx=allCandidats.findIndex(function(x){return x.id===id;});
@@ -1326,10 +1374,14 @@ if(!ok)return;
 if(DEMO){demoReanalyze([id]);return;}
 try{
 var res=await fetch(API+'/recruteur/reanalyze-one/'+id,{method:'POST',headers:authH()});
+if(handleAuthStatus(res))return;
 if(res.ok){
 showToast('Analyse relancée','success');
 var t=setInterval(async function(){
-try{var rr=await fetch(API+'/recruteur/candidats/'+id,{headers:authH()});var cd=await rr.json();
+try{
+var rr=await fetch(API+'/recruteur/candidats/'+id,{headers:authH()});
+if(handleAuthStatus(rr)){clearInterval(t);return;}
+var cd=await rr.json();
 if(cd.analyse_status==='completed'||cd.analyse_status==='error'){clearInterval(t);fetchCandidats();showToast('Analyse terminée','success');}
 }catch(e){}
 },4000);
@@ -1348,12 +1400,15 @@ demoReanalyze(ids);return;
 }
 var url=p?API+'/recruteur/reanalyze-poste/'+encodeURIComponent(p):API+'/recruteur/reanalyze-all';
 showToast('Lancement de la réanalyse…','info');
-fetch(url,{method:'POST',headers:authH()}).then(function(r){return r.json();}).then(function(d){
+fetch(url,{method:'POST',headers:authH()}).then(async function(r){
+if(handleAuthStatus(r))return Promise.reject('auth');
+return r.json();
+}).then(function(d){
 if(d.reanalyzed_count!==undefined&&d.reanalyzed_count>0){showToast('Réanalyse lancée : '+d.reanalyzed_count+' candidats','success');startReanalyzePolling();}
 else if(d.message&&d.message.indexOf('Aucun')!==-1)showToast(d.message,'info');
 else showToast(d.message||'Erreur lors de la réanalyse','warning');
 fetchCandidats();
-}).catch(function(e){showToast('Erreur: '+e.message,'error');});
+}).catch(function(e){if(e!=='auth')showToast('Erreur: '+e.message,'error');});
 }
 function demoReanalyze(ids){
 if(!ids.length){showToast('Aucun dossier à réanalyser','info');return;}
@@ -1382,7 +1437,9 @@ applyFilters();computeStats();renderRecent(allCandidats);showToast('Réanalyse t
 function startReanalyzePolling(){if(reanalyzePollingInterval)clearInterval(reanalyzePollingInterval);checkReanalyzeStatus();reanalyzePollingInterval=setInterval(checkReanalyzeStatus,3000);setTimeout(function(){if(reanalyzePollingInterval){clearInterval(reanalyzePollingInterval);reanalyzePollingInterval=null;}},300000);}
 async function checkReanalyzeStatus(){
 try{
-var r=await fetch(API+'/recruteur/reanalyze-status',{headers:authH()});if(!r.ok)return;
+var r=await fetch(API+'/recruteur/reanalyze-status',{headers:authH()});
+if(handleAuthStatus(r))return;
+if(!r.ok)return;
 var d=await r.json();updateProgressWidget(d.processed||0,d.total||0,d.in_progress);
 var el=document.getElementById('reanalyze-status');
 if(d.in_progress&&d.total>0){el.style.display='inline-flex';el.textContent=d.processed+'/'+d.total;}
@@ -1411,6 +1468,7 @@ document.getElementById('floating-progress-detail').textContent='Tous les dossie
 setTimeout(function(){w.classList.remove('active');},6000);
 }else w.classList.remove('active');
 }
+/* ================= EMAIL ================= */
 function openEmailModal(){if(!currentC){showToast('Aucun candidat','error');return;}buildEmail();document.getElementById('modal-email').classList.add('open');}
 function quickEmail(id){var c=allCandidats.find(function(x){return x.id===id;});if(!c)return;currentC=c;buildEmail();document.getElementById('modal-email').classList.add('open');}
 function buildEmail(){
@@ -1432,11 +1490,12 @@ var to=currentC?currentC.email:'',sub=document.getElementById('ep-subject').valu
 navigator.clipboard.writeText('À: '+to+'\nObjet: '+sub+'\n'+b).then(function(){showToast('Email copié','success');}).catch(function(){showToast('Sélectionnez le texte et Ctrl+C','info');});
 }
 function openMailClient(){if(!currentC)return;window.open('mailto:'+encodeURIComponent(currentC.email)+'?subject='+encodeURIComponent(document.getElementById('ep-subject').value)+'&body='+encodeURIComponent(document.getElementById('ep-body').value));}
+/* ================= FILES / EXPORTS ================= */
 async function downloadFile(fn){
 if(!fn)return;
 if(DEMO){
 var c=allCandidats.find(function(x){return x.cv_filename===fn||x.lettre_filename===fn||(x.attestation_filenames_parsed||[]).indexOf(fn)!==-1;});
-var txt='RECRUTBANK — DOCUMENT DE DÉMONSTRATION\n=====================================\nFichier : '+fn+'\n';
+var txt='RECRUTBANK : DOCUMENT DE DÉMONSTRATION\n=====================================\nFichier : '+fn+'\n';
 if(c)txt+='\nCandidat : '+c.prenom+' '+c.nom+'\nPoste : '+c.poste+'\nScore : '+c.score+'/'+getScoreMax(c.poste)+'\nDécision : '+getDecision(c.score,c.flags_eliminatoires_parsed||[],c.poste)+'\nSynthèse : '+((c.analyse_details_parsed||{}).synthese_recruteur||'');
 downloadBlob(new Blob([txt],{type:'text/plain;charset=utf-8'}),fn.replace(/\.[^.]+$/,'')+'_demo.txt');
 showToast('Document de démonstration téléchargé','info');return;
@@ -1444,6 +1503,7 @@ showToast('Document de démonstration téléchargé','info');return;
 try{
 showToast('Chargement du fichier…','info');
 var res=await fetch(API+'/recruteur/uploads/'+encodeURIComponent(fn),{headers:{'Authorization':'Bearer '+jwtToken,'X-API-KEY':API_KEY}});
+if(handleAuthStatus(res))return;
 if(!res.ok)throw new Error(res.status);
 var blob=await res.blob();var url=URL.createObjectURL(blob);window.open(url,'_blank');
 setTimeout(function(){URL.revokeObjectURL(url);},60000);
@@ -1465,7 +1525,7 @@ return p;
 }
 async function confirmExport(format){
 var labels={excel:'Excel',csv:'CSV',pdf:'PDF',word:'Word'};
-var ok=await showConfirm('Générer le rapport au format '+labels[format]+' ?','Export de rapport','📊','info');
+var ok=await showConfirm('Générer le rapport au format '+labels[format]+' ?','Export de rapport','⚙','info');
 if(!ok)return;
 await exportReport(format);
 }
@@ -1497,13 +1557,13 @@ if(format==='csv'){
 var csv='\uFEFF'+[REPORT_HEADERS].concat(rows).map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(';');}).join('\r\n');
 downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'rapport_demo_'+ts+'.csv');
 }else if(format==='excel'||format==='word'){
-var html='<html><head><meta charset="utf-8"><style>body{font-family:Segoe UI,Arial}table{border-collapse:collapse;width:100%}th{background:#0e2a47;color:#fff;padding:6px;font-size:11px}td{border:1px solid #cbd5e1;padding:5px;font-size:11px}h1{color:#0e2a47}</style></head><body><h1>Rapport de candidatures — RecrutBank (démo)</h1><p>Généré le '+new Date().toLocaleString('fr-FR')+' — '+list.length+' candidat(s)</p><table><tr>'+REPORT_HEADERS.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+escHtml(v)+'</td>';}).join('')+'</tr>';}).join('')+'</table></body></html>';
+var html='<html><head><meta charset="utf-8"><style>body{font-family:Segoe UI,Arial}table{border-collapse:collapse;width:100%}th{background:#0e2a47;color:#fff;padding:6px;font-size:11px}td{border:1px solid #cbd5e1;padding:5px;font-size:11px}h1{color:#0e2a47}</style></head><body><h1>Rapport de candidatures RecrutBank (démo)</h1><p>Généré le '+new Date().toLocaleString('fr-FR')+', '+list.length+' candidat(s)</p><table><tr>'+REPORT_HEADERS.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+escHtml(v)+'</td>';}).join('')+'</tr>';}).join('')+'</table></body></html>';
 if(format==='excel')downloadBlob(new Blob([html],{type:'application/vnd.ms-excel'}),'rapport_demo_'+ts+'.xls');
 else downloadBlob(new Blob([html],{type:'application/msword'}),'rapport_demo_'+ts+'.doc');
 }else{
 var w=window.open('','_blank');
 if(!w){showToast('Autorisez les pop-ups pour le PDF','warning');return;}
-w.document.write('<html><head><meta charset="utf-8"><title>Rapport RecrutBank</title><style>body{font-family:Segoe UI,Arial;padding:24px;color:#0f172a}h1{color:#0e2a47;font-size:20px}table{border-collapse:collapse;width:100%;margin-top:14px}th{background:#0e2a47;color:#fff;padding:6px;font-size:10px;text-align:left}td{border:1px solid #cbd5e1;padding:5px;font-size:10px}tr:nth-child(even){background:#f4f6fb}@media print{button{display:none}}</style></head><body><h1>Rapport de candidatures — RecrutBank (démo)</h1><p>Généré le '+new Date().toLocaleString('fr-FR')+' — '+list.length+' candidat(s)</p><button onclick="window.print()" style="padding:8px 16px;background:#0e2a47;color:#fff;border:none;border-radius:6px;cursor:pointer">Imprimer / Enregistrer en PDF</button><table><tr>'+REPORT_HEADERS.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+escHtml(v)+'</td>';}).join('')+'</tr>';}).join('')+'</table></body></html>');
+w.document.write('<html><head><meta charset="utf-8"><title>Rapport RecrutBank</title><style>body{font-family:Segoe UI,Arial;padding:24px;color:#0f172a}h1{color:#0e2a47;font-size:20px}table{border-collapse:collapse;width:100%;margin-top:14px}th{background:#0e2a47;color:#fff;padding:6px;font-size:10px;text-align:left}td{border:1px solid #cbd5e1;padding:5px;font-size:10px}tr:nth-child(even){background:#f4f6fb}@media print{button{display:none}}</style></head><body><h1>Rapport de candidatures RecrutBank (démo)</h1><p>Généré le '+new Date().toLocaleString('fr-FR')+', '+list.length+' candidat(s)</p><button onclick="window.print()" style="padding:8px 16px;background:#0e2a47;color:#fff;border:none;border-radius:6px;cursor:pointer">Imprimer / Enregistrer en PDF</button><table><tr>'+REPORT_HEADERS.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+escHtml(v)+'</td>';}).join('')+'</tr>';}).join('')+'</table></body></html>');
 w.document.close();setTimeout(function(){w.print();},400);
 }
 showToast('Rapport '+format.toUpperCase()+' généré (démo)','success');return;
@@ -1512,6 +1572,7 @@ try{
 var url=API+'/recruteur/export/'+format+'?'+getExportParams().toString();
 showLoading('Génération du rapport '+format.toUpperCase()+'…','Préparation du fichier');
 var r=await fetch(url,{headers:authH()});
+if(handleAuthStatus(r)){hideLoading();return;}
 if(!r.ok){hideLoading();var e=await r.json().catch(function(){return{};});throw new Error(e.error||'Erreur');}
 var blob=await r.blob();
 var ext={excel:'xlsx',csv:'csv',pdf:'pdf',word:'docx'};
@@ -1519,6 +1580,7 @@ downloadBlob(blob,'rapport_'+ts+'.'+(ext[format]||'xlsx'));
 hideLoading();showToast('Rapport téléchargé','success');
 }catch(error){hideLoading();showToast('Erreur: '+error.message,'error');}
 }
+/* ================= ZIP (real + demo) ================= */
 async function confirmDownloadZip(){
 var ok=await showConfirm('Télécharger les dossiers candidats en ZIP ?','Téléchargement ZIP','📦','info');
 if(!ok)return;
@@ -1537,7 +1599,7 @@ showToast('Génération trop longue. Cliquez « Reprendre le dernier ZIP » dans
 }
 try{
 var st=await fetch(API+'/recruteur/dossiers/zip/status/'+jobId,{headers:authH()});
-if(st.status===401){clearInterval(zipPollingInterval);logout();return;}
+if(handleAuthStatus(st)){clearInterval(zipPollingInterval);return;}
 if(st.status===404){
 clearInterval(zipPollingInterval);fp.classList.remove('active');hideLoading();
 localStorage.removeItem('last_zip_job');localStorage.removeItem('last_zip_poste');
@@ -1568,6 +1630,7 @@ var fp=document.getElementById('floating-progress');
 try{
 var dlHeaders=authH();delete dlHeaders['Content-Type'];
 var dlRes=await fetch(API+'/recruteur/dossiers/zip/download/'+jobId+'?token='+encodeURIComponent(jwtToken),{headers:dlHeaders});
+if(handleAuthStatus(dlRes))return;
 if(!dlRes.ok){var errBody=await dlRes.json().catch(function(){return{};});throw new Error(errBody.error||('HTTP '+dlRes.status));}
 var blob=await dlRes.blob();
 downloadBlob(blob,'Dossiers_Candidats'+(posteLabel?'_'+posteLabel.replace(/[^A-Za-z0-9_-]+/g,'_'):'')+'.zip');
@@ -1586,6 +1649,7 @@ var ds=document.getElementById('dossier-date-start').value;if(ds)p.append('date_
 var de=document.getElementById('dossier-date-end').value;if(de)p.append('date_end',de);
 showLoading('Démarrage de la génération ZIP…','Téléchargement des fichiers');
 var sr=await fetch(API+'/recruteur/dossiers/zip/start?'+p.toString(),{headers:authH()});
+if(handleAuthStatus(sr)){hideLoading();return;}
 if(!sr.ok){hideLoading();var errData=await sr.json().catch(function(){return{};});throw new Error(errData.error||'Erreur lors du démarrage');}
 var sd=await sr.json();
 zipJobId=sd.job_id;
@@ -1596,13 +1660,14 @@ startZipPolling(zipJobId,v);
 }catch(error){hideLoading();showToast('Erreur: '+error.message,'error');}
 }
 async function resumeLastZip(){
-if(DEMO){showToast('En mode démo, le ZIP est régénéré instantanément — utilisez « Télécharger ZIP ».','info');return;}
+if(DEMO){showToast('En mode démo, le ZIP est régénéré instantanément, utilisez « Télécharger ZIP ».','info');return;}
 var jobId=localStorage.getItem('last_zip_job');
 var posteLabel=localStorage.getItem('last_zip_poste')||'';
 if(!jobId){showToast('Aucun ZIP en attente à reprendre','info');return;}
 try{
 showLoading('Vérification du dernier ZIP…','');
 var st=await fetch(API+'/recruteur/dossiers/zip/status/'+jobId,{headers:authH()});
+if(handleAuthStatus(st)){hideLoading();return;}
 if(!st.ok){
 hideLoading();localStorage.removeItem('last_zip_job');localStorage.removeItem('last_zip_poste');
 showToast('Le dernier ZIP a expiré. Relancez le téléchargement.','error');return;
@@ -1613,11 +1678,12 @@ else if(d.status==='error'){
 hideLoading();localStorage.removeItem('last_zip_job');localStorage.removeItem('last_zip_poste');
 showToast('Erreur ZIP: '+(d.error||'Inconnue'),'error');
 }else{
-hideLoading();showToast('Génération en cours ('+(d.progress||0)+'/'+(d.total||0)+') — reprise du suivi','info');
+hideLoading();showToast('Génération en cours ('+(d.progress||0)+'/'+(d.total||0)+'), reprise du suivi','info');
 startZipPolling(jobId,posteLabel);
 }
 }catch(e){hideLoading();showToast('Erreur: '+e.message,'error');}
 }
+/* --- Client-side ZIP writer (store method, UTF-8) for demo mode --- */
 var CRC_TABLE=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;})();
 function crc32(u8){var c=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c=CRC_TABLE[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
 function buildZip(files){
@@ -1658,9 +1724,9 @@ var enc=new TextEncoder(),files=[];
 for(var i=0;i<list.length;i++){
 var c=list[i],d=c.analyse_details_parsed||{};
 var folder=String(c.numero_dossier)+'_'+(c.nom+'_'+c.prenom).replace(/\s+/g,'_');
-var fiche='RECRUTBANK — FICHE CANDIDAT (DÉMONSTRATION)\n==========================================\nNom : '+c.nom+'\nPrénom : '+c.prenom+'\nEmail : '+c.email+'\nTéléphone : '+(c.telephone||'-')+'\nPoste : '+c.poste+'\nN° dossier : '+c.numero_dossier+'\nDate : '+fmtDate(c.date_candidature)+'\nStatut : '+getDisplayStatus(c)+'\nScore : '+c.score+'/'+getScoreMax(c.poste)+'\nDécision : '+getDecision(c.score,c.flags_eliminatoires_parsed||[],c.poste)+'\nSYNTHÈSE\n'+(d.synthese_recruteur||'-')+'\nPOINTS FORTS\n'+(d.points_forts||[]).map(function(x){return '• '+x;}).join('\n')+'\nPOINTS DE VIGILANCE\n'+(d.points_vigilance||[]).map(function(x){return '• '+x;}).join('\n');
+var fiche='RECRUTBANK : FICHE CANDIDAT (DEMONSTRATION)\n==========================================\nNom : '+c.nom+'\nPrénom : '+c.prenom+'\nEmail : '+c.email+'\nTéléphone : '+(c.telephone||'-')+'\nPoste : '+c.poste+'\nN° dossier : '+c.numero_dossier+'\nDate : '+fmtDate(c.date_candidature)+'\nStatut : '+getDisplayStatus(c)+'\nScore : '+c.score+'/'+getScoreMax(c.poste)+'\nDécision : '+getDecision(c.score,c.flags_eliminatoires_parsed||[],c.poste)+'\nSYNTHÈSE\n'+(d.synthese_recruteur||'-')+'\nPOINTS FORTS\n'+(d.points_forts||[]).map(function(x){return '• '+x;}).join('\n')+'\nPOINTS DE VIGILANCE\n'+(d.points_vigilance||[]).map(function(x){return '• '+x;}).join('\n');
 var sb=c.score_breakdown_parsed||{},sous=sb.sous_scores||{};
-var scores='DÉTAIL DU SCORE — '+c.prenom+' '+c.nom+'\n==========================================\n'+Object.keys(sous).map(function(k){return k.replace(/_/g,' ')+' : '+sous[k];}).join('\n')+'\nTOTAL : '+c.score+' / '+getScoreMax(c.poste)+'\nMoteur : '+(sb.model_used||'-');
+var scores='DÉTAIL DU SCORE : '+c.prenom+' '+c.nom+'\n==========================================\n'+Object.keys(sous).map(function(k){return k.replace(/_/g,' ')+' : '+sous[k];}).join('\n')+'\nTOTAL : '+c.score+' / '+getScoreMax(c.poste)+'\nMoteur : '+(sb.model_used||'-');
 files.push({name:folder+'/Fiche_Candidat.txt',data:enc.encode(fiche)});
 files.push({name:folder+'/Detail_Score.txt',data:enc.encode(scores)});
 var pct=Math.round((i+1)/list.length*100);
@@ -1674,29 +1740,24 @@ var blob=buildZip(files);
 downloadBlob(blob,'Dossiers_Candidats_Demo'+(posteLabel?'_'+posteLabel.replace(/[^A-Za-z0-9_-]+/g,'_'):'')+'.zip');
 fp.classList.add('completed');
 document.getElementById('floating-progress-title').textContent='ZIP prêt !';
-document.getElementById('floating-progress-detail').textContent=list.length+' dossiers — '+Math.round(blob.size/1024)+' Ko';
+document.getElementById('floating-progress-detail').textContent=list.length+' dossiers ('+Math.round(blob.size/1024)+' Ko)';
 setTimeout(function(){fp.classList.remove('active');},3500);
 showToast('ZIP de démonstration téléchargé ('+list.length+' dossiers)','success');
 }
+/* ================= POSTES ADMIN ================= */
 async function fetchAdminPostes(){
 var tbody=document.getElementById('postes-tbody');
 tbody.innerHTML='<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--ink-4)">Chargement…</td></tr>';
 if(DEMO){if(!allPostesConfig.length)allPostesConfig=demoPostesConfig();renderPostesTable();return;}
 try{
 var res=await fetch(API+'/admin/postes',{headers:authH()});
-if(!res.ok)throw new Error('Erreur');
-var rows=await res.json();
-if(!rows||!rows.length){
-allPostesConfig=demoPostesConfig();
-showToast('Aucun poste configuré sur le serveur — affichage des postes par défaut','info');
-}else{
-allPostesConfig=rows;
-}
-renderPostesTable();
+if(handleAuthStatus(res))return;
+if(!res.ok)throw new Error('Erreur '+res.status);
+allPostesConfig=await res.json();renderPostesTable();
 }catch(e){
-allPostesConfig=demoPostesConfig();
-renderPostesTable();
-showToast('Erreur de chargement — affichage des postes par défaut','warning');
+allPostesConfig=[];
+tbody.innerHTML='<tr><td colspan="5"><div class="empty-state">'+icon('alert')+'<p>Service indisponible</p><div class="sub">Impossible de charger les postes depuis le serveur. Vérifiez votre connexion ou réessayez dans quelques instants.</div><button class="btn btn-primary btn-sm" style="margin-top:.8rem" onclick="fetchAdminPostes()">Réessayer</button></div></td></tr>';
+showToast('Service indisponible : postes non chargés','error');
 }
 }
 function renderPostesTable(){
@@ -1734,6 +1795,7 @@ return;
 showLoading('Suppression…','');
 try{
 var res=await fetch(API+'/admin/postes/'+encodeURIComponent(posteName),{method:'DELETE',headers:authH()});
+if(handleAuthStatus(res)){hideLoading();return;}
 if(res.ok){showToast('Poste supprimé avec succès','success');delete POSTES_CONFIG[posteName];fetchAdminPostes();}
 else{var err=await res.json();showToast(err.error||'Erreur lors de la suppression','error');}
 }catch(e){showToast('Erreur de connexion','error');}
@@ -1821,19 +1883,21 @@ if(DEMO){
 var idx=allPostesConfig.findIndex(function(p){return p.poste===nom;});
 if(idx!==-1)allPostesConfig[idx]=payload;else allPostesConfig.push(payload);
 POSTES_CONFIG[nom]={max:payload.score_max_total,prioritaire:payload.seuils.prioritaire,potentiel:payload.seuils.potentiel};
-closePosteModal();renderPostesTable();fetchPostesActifs();showToast('✅ Poste sauvegardé (démo)','success');return;
+closePosteModal();renderPostesTable();fetchPostesActifs();showToast('Poste sauvegardé (démo)','success');return;
 }
 showLoading('Sauvegarde en cours…','Mise à jour de la configuration');
 try{
 var res=await fetch(API+'/admin/postes',{method:'POST',headers:authH(),body:JSON.stringify(payload)});
+if(handleAuthStatus(res)){hideLoading();return;}
 if(res.ok){
-showToast('✅ Poste sauvegardé avec succès !','success');
+showToast('Poste sauvegardé avec succès !','success');
 closePosteModal();fetchAdminPostes();
 POSTES_CONFIG[nom]={max:payload.score_max_total,prioritaire:payload.seuils.prioritaire,potentiel:payload.seuils.potentiel};
 }else{var err=await res.json();showToast(err.error||'Erreur lors de la sauvegarde','error');}
 }catch(e){showToast('Erreur de connexion','error');}
 finally{hideLoading();}
 }
+/* ================= KEYBOARD / GLOBAL ================= */
 document.addEventListener('keydown',function(e){
 if(e.key==='Escape'){
 if(document.getElementById('confirm-overlay').classList.contains('open')){closeConfirm(false);return;}
@@ -1847,6 +1911,7 @@ if(document.getElementById('section-candidats').style.display!=='none'){e.preven
 document.querySelectorAll('.modal-overlay').forEach(function(ov){
 ov.addEventListener('click',function(e){if(e.target===ov){ov.classList.remove('open');if(ov.id==='modal-candidat')currentC=null;if(ov.id==='modal-poste')posteEnEdition=null;}});
 });
+/* ================= INIT ================= */
 async function init(){
 renderViewsSelect();
 await syncPostesConfig();
@@ -1858,7 +1923,8 @@ setInterval(function(){if(document.getElementById('floating-progress').classList
 }
 }
 injectIcons();
-enterApp();
+/* ✅ Au chargement : token valide -> dashboard, sinon page de connexion */
+if(jwtToken){enterApp();}else{showGate();}
 </script>
 </body>
 </html>
