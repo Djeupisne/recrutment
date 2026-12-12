@@ -395,7 +395,7 @@ tbody tr:last-child td{border-bottom:none}
 <div class="nav-right">
 <span class="conn-chip" id="conn-chip"><span class="conn-dot"></span><span id="conn-label">En ligne</span></span>
 <span class="nav-user" id="nav-nom"></span>
-<button class="nav-logout" onclick="logout()" id="btn-logout">Déconnexion</button>
+<button class="nav-logout" onclick="confirmLogout()" id="btn-logout">Déconnexion</button>
 </div>
 </nav>
 <div class="mobile-nav" id="mobile-nav" hidden>
@@ -761,13 +761,20 @@ document.getElementById('demo-banner').style.display=DEMO?'flex':'none';
 setConn(DEMO?'demo':'online',DEMO?'Démo':'En ligne');
 init();
 }
-function logout(){
+/* ✅ CONFIRMATION DE DÉCONNEXION */
+async function confirmLogout(){
+var ok=await showConfirm('Êtes-vous sûr de vouloir vous déconnecter ?\nVous devrez vous reconnecter pour accéder au tableau de bord.','Confirmation de déconnexion','🔒','warning');
+if(!ok)return;
+executeLogout();
+}
+function executeLogout(){
 localStorage.removeItem('rh_token');localStorage.removeItem('rh_nom');
 jwtToken=null;DEMO=false;allCandidats=[];selection.clear();updateBulkBar();
 if(zipPollingInterval)clearInterval(zipPollingInterval);
 if(reanalyzePollingInterval)clearInterval(reanalyzePollingInterval);
 if(demoReanalyzeTimer)clearInterval(demoReanalyzeTimer);
-goToLogin();
+showToast('Déconnexion réussie. À bientôt !','success');
+setTimeout(goToLogin,500);
 }
 function toggleSidebar(){
 var layout=document.getElementById('dash-layout');layout.classList.toggle('collapsed');
