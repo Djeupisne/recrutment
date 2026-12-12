@@ -50,6 +50,7 @@ linear-gradient(180deg,#f6f8fc,#eef2f8)}
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
 .ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ic.sm{width:15px;height:15px}.ic.lg{width:22px;height:22px}
+/* ---------- NAVBAR ---------- */
 .navbar{position:sticky;top:0;z-index:1000;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 1.6rem;background:var(--grad-brand);color:#fff;box-shadow:0 6px 24px rgba(14,42,71,.28)}
 .navbar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06) 40%,transparent 70%);pointer-events:none}
 .brand{display:flex;align-items:center;gap:.8rem;position:relative}
@@ -66,42 +67,7 @@ linear-gradient(180deg,#f6f8fc,#eef2f8)}
 .nav-user{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.92)}
 .nav-logout{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;padding:.45rem .85rem;border-radius:9px;font-size:.78rem;font-weight:700;transition:.18s}
 .nav-logout:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
-.gate{position:fixed;inset:0;z-index:6000;display:flex;background:var(--paper)}
-.gate[hidden]{display:none}
-.gate-brand{flex:1.1;background:var(--grad-brand);color:#fff;padding:3.5rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
-.gate-brand::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.35),transparent 65%);top:-160px;right:-160px;animation:drift 18s ease-in-out infinite alternate}
-.gate-brand::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.3),transparent 65%);bottom:-140px;left:-120px}
-.gate-brand>*{position:relative}
-.gate-logo{display:flex;align-items:center;gap:.9rem;margin-bottom:2.6rem}
-.gate-logo .brand-icon{width:52px;height:52px;border-radius:15px}
-.gate-logo .brand-name{font-size:1.5rem}
-.gate-h1{font-size:2.5rem;font-weight:800;letter-spacing:-1px;line-height:1.12;max-width:520px}
-.gate-h1 em{font-style:normal;background:linear-gradient(90deg,#67e8f9,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.gate-sub{margin-top:1rem;font-size:1rem;color:rgba(255,255,255,.82);max-width:460px}
-.gate-feats{margin-top:2.4rem;display:flex;flex-direction:column;gap:.9rem}
-.gate-feat{display:flex;gap:.8rem;align-items:flex-start;font-size:.9rem;color:rgba(255,255,255,.9)}
-.gate-feat .ic{color:#67e8f9;margin-top:2px}
-.gate-feat b{display:block;font-size:.92rem}
-.gate-feat span{color:rgba(255,255,255,.7);font-size:.8rem}
-.gate-panel{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--surface)}
-.gate-card{width:100%;max-width:400px}
-.gate-card h2{font-size:1.5rem;font-weight:800;letter-spacing:-.4px}
-.gate-card .sub{color:var(--ink-3);font-size:.88rem;margin:.3rem 0 1.6rem}
-.gate-field{margin-bottom:1rem}
-.gate-field label{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-2);margin-bottom:.4rem}
-.gate-input{width:100%;padding:.75rem .9rem;border:1.5px solid var(--line);border-radius:11px;font-size:.92rem;background:var(--surface-2);transition:.18s}
-.gate-input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.12)}
-.gate-error{display:none;background:var(--red-soft);border:1px solid #fecaca;color:#991b1b;font-size:.82rem;font-weight:600;padding:.6rem .8rem;border-radius:10px;margin-bottom:1rem}
-.gate-error.show{display:block;animation:shake .4s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.gate-submit{width:100%;padding:.85rem;border:none;border-radius:11px;background:var(--grad-brand);color:#fff;font-size:.95rem;font-weight:800;letter-spacing:.2px;box-shadow:0 8px 22px rgba(29,78,216,.35);transition:.2s;display:flex;align-items:center;justify-content:center;gap:.5rem}
-.gate-submit:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(29,78,216,.45)}
-.gate-submit:disabled{opacity:.6;transform:none;cursor:wait}
-.gate-divider{display:flex;align-items:center;gap:.8rem;margin:1.3rem 0;color:var(--ink-4);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}
-.gate-divider::before,.gate-divider::after{content:"";flex:1;height:1px;background:var(--line)}
-.gate-demo{width:100%;padding:.8rem;border:1.5px dashed var(--violet);border-radius:11px;background:var(--violet-soft);color:var(--violet);font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:.2s}
-.gate-demo:hover{background:var(--violet);color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(124,58,237,.3)}
-.gate-note{margin-top:1.1rem;font-size:.74rem;color:var(--ink-4);text-align:center}
+/* ---------- LAYOUT ---------- */
 .dash-layout{display:grid;grid-template-columns:var(--sidebar) 1fr;min-height:calc(100vh - var(--nav-h));transition:grid-template-columns .3s ease}
 .dash-layout.collapsed{grid-template-columns:var(--sidebar-min) 1fr}
 .sidebar{background:var(--surface);border-right:1px solid var(--line);position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;z-index:100}
@@ -129,6 +95,7 @@ linear-gradient(180deg,#f6f8fc,#eef2f8)}
 .mobile-nav{display:none;position:sticky;top:var(--nav-h);z-index:900;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:.55rem .9rem;gap:.5rem}
 .mnav-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.6rem;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:.8rem;font-weight:700;transition:.16s}
 .mnav-btn.active{background:var(--grad-brand);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(29,78,216,.3)}
+/* ---------- HEADERS / BANNERS ---------- */
 .page-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
 .dash-title{font-size:1.7rem;font-weight:800;letter-spacing:-.5px}
 .dash-subtitle{color:var(--ink-3);font-size:.88rem;margin-top:.2rem}
@@ -148,6 +115,7 @@ linear-gradient(180deg,#f6f8fc,#eef2f8)}
 .context-banner.warn{background:var(--amber-soft);border:1px solid #fde68a;color:#92400e}
 .context-banner.demo{background:var(--violet-soft);border:1px solid #ddd6fe;color:#5b21b6}
 .context-banner .ic{flex:none}
+/* ---------- STATS ---------- */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.4rem}
 .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.2rem;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;cursor:pointer;transition:transform .22s,box-shadow .22s;text-align:left}
 .stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
@@ -162,6 +130,7 @@ linear-gradient(180deg,#f6f8fc,#eef2f8)}
 .stat-card.amber .stat-value{color:var(--amber-2)}.stat-card.green .stat-value{color:var(--green-2)}.stat-card.red .stat-value{color:var(--red-2)}.stat-card.violet .stat-value{color:var(--violet)}
 .stat-label{font-size:.7rem;color:var(--ink-3);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-top:.4rem}
 .stat-hint{font-size:.72rem;color:var(--ink-4);margin-top:.25rem}
+/* ---------- CHARTS ---------- */
 .chart-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:1rem;margin-bottom:1.4rem}
 .chart-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:1.3rem;box-shadow:var(--shadow-sm)}
 .chart-box h4{font-size:.95rem;font-weight:800;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
@@ -183,6 +152,7 @@ linear-gradient(180deg,#f6f8fc,#eef2f8)}
 .bar-track{flex:1;height:12px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:7px;overflow:hidden}
 .bar-fill{height:100%;border-radius:7px;transition:width .7s cubic-bezier(.2,.8,.2,1);min-width:5px}
 .bar-val{width:36px;text-align:right;font-weight:800;font-size:.86rem;color:var(--navy-2)}
+/* ---------- ACTION BANDS ---------- */
 .action-section{border-radius:var(--r-lg);padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:#fff;position:relative;overflow:hidden}
 .action-section::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);top:-120px;right:-40px;pointer-events:none}
 .action-section.export{background:var(--grad-brand)}
@@ -198,6 +168,7 @@ linear-gradient(180deg,#f6f8fc,#eef2f8)}
 .export-btn.solid{background:#fff;color:var(--navy-2);border-color:#fff}
 .export-btn.solid:hover{background:#eef2ff}
 .export-btn.solid.green{color:var(--green-2)}.export-btn.solid.amber{color:var(--amber-2)}
+/* ---------- CARDS / FILTERS / TABLE ---------- */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
 .card-header{padding:1rem 1.3rem;border-bottom:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem}
 .card-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:.5rem}
@@ -246,6 +217,7 @@ tbody tr:last-child td{border-bottom:none}
 .synth-cell{max-width:270px;font-size:.77rem;color:var(--ink-2);line-height:1.45}
 .synth-cell .elim{color:var(--red-2);font-weight:700}
 .row-check{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+/* ---------- BUTTONS ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.52rem 1rem;border:1px solid transparent;border-radius:9px;font-weight:700;font-size:.82rem;transition:.16s;text-decoration:none;white-space:nowrap}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
 .btn:active{transform:translateY(0)}
@@ -269,6 +241,7 @@ tbody tr:last-child td{border-bottom:none}
 .empty-state .ic{width:44px;height:44px;margin:0 auto .8rem;color:var(--ink-4);opacity:.6}
 .empty-state p{font-size:.9rem;font-weight:600}
 .empty-state .sub{font-size:.78rem;margin-top:.3rem;font-weight:400}
+/* ---------- PAGINATION / BULK ---------- */
 .pagination-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;padding:.9rem 1.3rem;border-top:1px solid var(--line-2);background:var(--surface-2)}
 .page-info{font-size:.8rem;color:var(--ink-2);font-weight:600}
 .page-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
@@ -281,6 +254,7 @@ tbody tr:last-child td{border-bottom:none}
 .bulk-bar{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120px);z-index:1400;background:var(--navy);color:#fff;border-radius:14px;padding:.7rem 1rem;display:flex;align-items:center;gap:.7rem;box-shadow:var(--shadow-lg);transition:transform .3s cubic-bezier(.2,.8,.2,1);flex-wrap:wrap;max-width:calc(100vw - 2rem)}
 .bulk-bar.show{transform:translateX(-50%) translateY(0)}
 .bulk-count{font-weight:800;font-size:.85rem;background:rgba(255,255,255,.15);padding:.3rem .7rem;border-radius:8px}
+/* ---------- MODALS ---------- */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,25,45,.55);backdrop-filter:blur(6px);z-index:2000;justify-content:center;align-items:center;padding:1.2rem}
 .modal-overlay.open{display:flex}
 .modal{background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);max-height:92vh;overflow:hidden;display:flex;flex-direction:column;animation:modalIn .28s cubic-bezier(.2,.8,.2,1);max-width:980px;width:100%}
@@ -363,6 +337,7 @@ tbody tr:last-child td{border-bottom:none}
 .critere-section h5{font-size:.84rem;font-weight:800;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
 .critere-section .help{font-size:.72rem;color:var(--ink-4);margin-bottom:.6rem;font-style:italic}
 .total-pill{margin-top:.8rem;padding:.6rem;border-radius:8px;font-size:.82rem;font-weight:800;background:rgba(37,99,235,.1);color:var(--blue);transition:.2s}
+/* ---------- CONFIRM / LOADING / TOAST / PROGRESS ---------- */
 .confirm-overlay{display:none;position:fixed;inset:0;background:rgba(10,25,45,.6);backdrop-filter:blur(6px);z-index:4000;justify-content:center;align-items:center;padding:1rem}
 .confirm-overlay.open{display:flex}
 .confirm-box{background:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow-lg);max-width:440px;width:100%;padding:2.1rem 2rem;animation:modalIn .25s;text-align:center}
@@ -397,6 +372,7 @@ tbody tr:last-child td{border-bottom:none}
 .progress-bar-fill{background:var(--grad-amber);height:100%;width:0%;transition:width .5s;border-radius:5px}
 .floating-progress.completed .progress-bar-fill{background:var(--grad-green)}
 .fp-detail{font-size:.76rem;color:var(--ink-3);line-height:1.5}
+/* ---------- ANIMATIONS / RESPONSIVE ---------- */
 .reveal{animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -408,7 +384,6 @@ tbody tr:last-child td{border-bottom:none}
 .dash-main{padding:1.1rem}
 .action-section{flex-direction:column;align-items:stretch}
 .export-controls{justify-content:flex-start}
-.gate-brand{display:none}
 .bar-label{width:120px;min-width:120px}
 }
 @media (max-width:576px){
@@ -427,30 +402,6 @@ tbody tr:last-child td{border-bottom:none}
 </head>
 <body>
 <div class="bg-mesh"></div><div class="grain"></div>
-<!-- ============ AUTH GATE ============ -->
-<div class="gate" id="auth-gate" hidden>
-<div class="gate-brand">
-<div class="gate-logo"><div class="brand-icon" id="gate-logo"></div><div><div class="brand-name">RecrutBank</div><div class="brand-tag">Espace Recruteur</div></div></div>
-<h1 class="gate-h1">Le recrutement bancaire, <em>piloté par l'analyse automatique.</em></h1>
-<p class="gate-sub">Analyse automatique des CV, scoring multicritère, décisions traçables et exports prêts pour le comité, dans un seul tableau de bord.</p>
-<div class="gate-feats" id="gate-feats"></div>
-</div>
-<div class="gate-panel">
-<div class="gate-card">
-<h2>Connexion recruteur</h2>
-<p class="sub">Accédez au pilotage des candidatures et des postes.</p>
-<div class="gate-error" id="gate-error"></div>
-<form id="gate-form">
-<div class="gate-field"><label for="gate-email">Email professionnel</label><input class="gate-input" id="gate-email" type="email" autocomplete="username" placeholder="vous@banque.com" required></div>
-<div class="gate-field"><label for="gate-password">Mot de passe</label><input class="gate-input" id="gate-password" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
-<button class="gate-submit" id="gate-login-btn" type="submit"><span>Se connecter</span></button>
-</form>
-<div class="gate-divider">ou</div>
-<button class="gate-demo" id="gate-demo-btn" type="button">Explorer la démo interactive</button>
-<p class="gate-note">La démo charge des dossiers fictifs réalistes, sans serveur.</p>
-</div>
-</div>
-</div>
 <!-- ============ NAVBAR ============ -->
 <nav class="navbar" id="navbar" hidden>
 <div class="brand"><div class="brand-icon" id="brand-icon"></div><div><div class="brand-name">RecrutBank</div><div class="brand-tag">Espace Recruteur</div></div></div>
@@ -690,6 +641,7 @@ tbody tr:last-child td{border-bottom:none}
 <script>
 /* ================= CONFIG & STATE ================= */
 var API=window.location.hostname==="localhost"?"http://localhost:5000/api":"https://backend1-1-lwnw.onrender.com/api";
+var LOGIN_PAGE="login.html"; /* page de connexion classique */
 var API_KEY='cle-secrete-cdotchad-2024';
 var DEMO=false;
 var jwtToken=localStorage.getItem('rh_token')||null;
@@ -741,11 +693,12 @@ function isMRC(p){return p&&p.indexOf('MRC')!==-1;}
 function getScoreMax(p){return (POSTES_CONFIG[p]||{max:10}).max;}
 function getSeuils(p){return POSTES_CONFIG[p]||{max:10,prioritaire:8,potentiel:6};}
 function authH(){return{'Authorization':'Bearer '+jwtToken,'Content-Type':'application/json','X-API-KEY':API_KEY};}
-/* ✅ FIX 422 : Flask-JWT-Extended renvoie 422 quand le token est expiré/invalide */
+/* ✅ 401 ET 422 : session expirée -> redirection vers la page de connexion classique */
+function goToLogin(){window.location.href=LOGIN_PAGE;}
 function handleAuthStatus(res){
 if(res&&(res.status===401||res.status===422)){
-showToast('Session expirée. Veuillez vous reconnecter.','warning');
-logout();
+showToast('Session expirée. Reconnexion en cours…','warning');
+setTimeout(goToLogin,900);
 return true;
 }
 return false;
@@ -775,14 +728,8 @@ inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 
 };
 function icon(n,cls){return '<svg class="ic '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||'')+'</svg>';}
 function injectIcons(){
-document.getElementById('gate-logo').innerHTML=icon('bank','lg');
 document.getElementById('brand-icon').innerHTML=icon('bank','lg');
 document.getElementById('btn-logout').innerHTML=icon('logout','sm')+'<span>Déconnexion</span>';
-document.getElementById('gate-feats').innerHTML=[
-['spark','Analyse multicritère automatisée','Moteur multicritère, scoring sur 14, critères éliminatoires tracés.'],
-['shield','Décisions auditables','Chaque score est justifié par des citations du CV et de la lettre.'],
-['download','Exports & dossiers ZIP','Excel, CSV, PDF, Word et pièces jointes regroupées en un clic.']
-].map(function(f){return '<div class="gate-feat">'+icon(f[0])+'<div><b>'+f[1]+'</b><span>'+f[2]+'</span></div></div>';}).join('');
 var sideIcons=['chart','users','settings'];
 ['nav-overview','nav-candidats','nav-postes'].forEach(function(id,i){document.querySelector('#'+id+' .nav-ic').innerHTML=icon(sideIcons[i]);});
 var statIcons=['users','clock','check','calendar','x'];
@@ -829,9 +776,8 @@ function getDecision(s,flags,p){var v=parseInt(s)||0;if(flags&&flags.length>0)re
 function getDisplayStatus(c){var st=c.statut;if(st==='retenu'||st==='entretien'||st==='rejete')return st;var f=c.flags_eliminatoires_parsed||[];if(f.length>0)return 'rejete';var v=parseInt(c.score)||0,se=getSeuils(c.poste);if(v>=se.prioritaire)return 'retenu';if(v>=se.potentiel)return 'entretien';return 'rejete';}
 function badgePill(s){var cls={en_attente:'badge-pending',retenu:'badge-retained',rejete:'badge-rejected',entretien:'badge-interview'};var lbl={en_attente:'En attente',retenu:'Retenu',rejete:'Rejeté',entretien:'Entretien'};return '<span class="badge '+(cls[s]||'badge-pending')+'">'+(lbl[s]||s)+'</span>';}
 function scoreBarHTML(score,max){var pct=Math.max(0,Math.min(100,Math.round(score/max*100)));var cls=pct>=75?'hi':pct>=50?'mid':'lo';return '<div class="score-wrap"><div class="score-line"><span class="score-num">'+score+'<small>/'+max+'</small></span><span style="font-size:.7rem;color:var(--ink-4);font-weight:700">'+pct+'%</span></div><div class="score-bar"><div class="score-bar-fill '+cls+'" style="width:'+pct+'%"></div></div></div>';}
-/* ================= AUTH / GATE ================= */
+/* ================= AUTH / SESSION ================= */
 function enterApp(){
-document.getElementById('auth-gate').hidden=true;
 document.getElementById('navbar').hidden=false;
 document.getElementById('mobile-nav').hidden=false;
 document.getElementById('dash-layout').hidden=false;
@@ -842,28 +788,14 @@ document.getElementById('demo-banner').style.display=DEMO?'flex':'none';
 setConn(DEMO?'demo':'online',DEMO?'Démo':'En ligne');
 init();
 }
-function showGate(){document.getElementById('auth-gate').hidden=false;document.getElementById('navbar').hidden=true;document.getElementById('mobile-nav').hidden=true;document.getElementById('dash-layout').hidden=true;}
 function logout(){
 localStorage.removeItem('rh_token');localStorage.removeItem('rh_nom');
 jwtToken=null;DEMO=false;allCandidats=[];selection.clear();updateBulkBar();
 if(zipPollingInterval)clearInterval(zipPollingInterval);
 if(reanalyzePollingInterval)clearInterval(reanalyzePollingInterval);
 if(demoReanalyzeTimer)clearInterval(demoReanalyzeTimer);
-showGate();
+goToLogin();
 }
-document.getElementById('gate-form').addEventListener('submit',async function(e){
-e.preventDefault();
-var btn=document.getElementById('gate-login-btn'),err=document.getElementById('gate-error');
-err.classList.remove('show');btn.disabled=true;btn.innerHTML='<span>Connexion…</span>';
-try{
-var res=await fetch(API+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('gate-email').value.trim(),password:document.getElementById('gate-password').value})});
-var d=await res.json().catch(function(){return{};});
-if(res.ok&&d.token){jwtToken=d.token;nomRH=d.nom||'Recruteur';localStorage.setItem('rh_token',jwtToken);localStorage.setItem('rh_nom',nomRH);DEMO=false;enterApp();}
-else{err.textContent=d.error||'Identifiants incorrects.';err.classList.add('show');}
-}catch(ex){err.textContent='Serveur injoignable. Vérifiez votre connexion ou explorez la démo.';err.classList.add('show');setConn('off','Hors ligne');}
-btn.disabled=false;btn.innerHTML='<span>Se connecter</span>';
-});
-document.getElementById('gate-demo-btn').addEventListener('click',function(){DEMO=true;nomRH='Recruteur Démo';enterApp();});
 /* ================= SIDEBAR / SECTIONS ================= */
 function toggleSidebar(){
 var layout=document.getElementById('dash-layout');layout.classList.toggle('collapsed');
@@ -920,7 +852,7 @@ var rows=[
 ["Ngarmadji","Patrick","IT Reseau & Infrastructure",8,null,6,["Administration Cisco (CCNA certifié), 40 équipements","Virtualisation VMware et supervision Zabbix","Expérience en banque (core banking T24)"],["Management d'équipe non documenté"],"Technique réseau solide avec exposition bancaire. Prioritaire."],
 ["Halima","Hadjé","Auditeur interne",7,null,11,["Missions d'audit opérationnel en microfinance","Rapports d'audit avec recommandations suivies","Connaissance des normes IIA"],["Pas de certification CIA","Expérience bancaire limitée (microfinance)"],"Potentiel à évaluer en entretien, vérifier la profondeur des missions et le secteur bancaire."],
 ["Mbaitoubam","Rodrigue","Chef de Division MRC (Multinationale et Regionale Corporate)",10,null,4,["Portefeuille grandes entreprises (28 clients) chez UBA","Management de 4 chargés d'affaires corporate","Anglais professionnel, partenariats régionaux Nigeria/Ghana"],["Réalisations peu chiffrées (NBI, encours non précisés)"],"Profil corporate solide, anglais confirmé. Entretien pour vérifier les résultats chiffrés."],
-["Kémilngar","Nathalie","Chargé de Trade Finance",12,null,1,["Crédits documentaires confirmés et transferables (200 dossiers/an)","CDCS (ICC) certifiée 2024","Apurements BEAC et conformité LCB-FT en environnement CEMAC","MT 700/760/103 + plateforme trade OMNI"],[],"Référence trade finance : certification ICC, volumes et conformité. Prioritaire absolue."],
+["Kémilngar","Nathalie","Chargé de Trade Finance",12,null,1,["Crédits documentaires confirmés et transferables (200 dossiers/an)","CDCS (ICC) certifiée 2024","Apurements BEAC et conformité LCB-FT en environnement CEMAC","MT 700/760/103 + plateforme trade OMNI"],["Aucun point de vigilance majeur"],"Référence trade finance : certification ICC, volumes et conformité. Prioritaire absolue."],
 ["Abakar","Youssouf","Analyste Credit CCB",8,null,9,["Analyse financière de dossiers PME (ratios, bilans, flux)","Rapports d'analyse avec recommandations argumentées","Maîtrise des normes IFRS de base"],["Pas de certification analyse financière"],"Seuil prioritaire atteint. Analyste crédit opérationnel."],
 ["Ndouba","Cécile","Senior Finance Officer",6,null,14,["Comptabilité générale et reporting trimestriel (5 ans)","Participation aux budgets et forecasts"],["Pas d'expérience bancaire","Outils BI non mentionnés"],"Potentiel à évaluer, vérifier l'exposition au reporting bancaire et aux normes prudentielles."],
 ["Ramadou","Denis","Market Risk Officer",7,null,7,["Suivi des risques de taux et de change, reporting VaR","Stress tests trimestriels pour la Direction des Risques","Connaissance Bâle III / COBAC"],["Pas de certification FRM/PRM"],"Seuil prioritaire atteint. Profil risques de marché opérationnel."],
@@ -930,7 +862,7 @@ var rows=[
 ["Nadjilem","Kevin","IT Reseau & Infrastructure",4,["Aucune certification IT reconnue"],16,["Support technique et helpdesk (2 ans)"],["Aucune certification (CCNA ou équivalent)","Pas d'administration réseau documentée"],"Rejet : certification et administration réseau absentes."],
 ["Diallo","Fatoumata","Responsable Administration de Credit",8,null,6,["Suivi administratif des dossiers de crédit et garanties","Core Banking Amplitude, 5 ans","Procédures de crédit COBAC"],["Management d'équipe non documenté"],"Potentiel à évaluer pour un poste de responsable, vérifier la dimension supervision."],
 ["Banga","Olivier","Chef service finance",9,null,3,["Supervision comptable et reporting financier (7 ans)","Management d'une équipe de 5 comptables","Normes IFRS et reporting prudentiel bancaire"],["Certification finance non mentionnée"],"Seuil prioritaire atteint. Chef service finance expérimenté."],
-["Ousmane","Zara","Chargé de Trade Finance",9,null,5,["Garanties bancaires (bid bond, performance bond), 3 ans","Remises documentaires export","LCB-FT et KYC appliqués au quotidien"],["Crédits documentaires complexes peu traités","Pas de certification ICC"],"Potentiel à évaluer, base trade solide, approfondir la technicité documentaire."]
+["Ousmane","Zara","Chargé de Trade Finance",9,null,5,["Garanties bancaires (bid bond, performance bond), 3 ans","Remises documentaires export","LCB-FT et KYC appliqués au quotidien"],["Crédits documentaires complexes peu traités","Pas de certification ICC"],"Potentiel à évaluer : base trade solide, approfondir la technicité documentaire."]
 ];
 return rows.map(function(r,i){
 var poste=r[2],score=r[3],override=r[4],days=r[5],flags=r[6],pf=r[7],pv=r[8],syn=r[9];
@@ -1024,9 +956,9 @@ finishLoad();
 }catch(e){
 console.error(e);setConn('off','Hors ligne');
 showToast('Service indisponible : impossible de charger les candidats','error');
-document.getElementById('candidats-tbody').innerHTML='<tr><td colspan="8"><div class="empty-state">'+icon('alert')+'<p>Service indisponible</p><div class="sub">Le serveur ne répond pas. Vérifiez votre connexion ou réessayez dans quelques instants.</div></div><div style="margin-top:.8rem"><button class="btn btn-primary btn-sm" onclick="fetchCandidats()">Réessayer</button> <button class="btn btn-violet btn-sm" onclick="switchToDemo()">Passer en mode démo</button></div></td></tr>';
+document.getElementById('candidats-tbody').innerHTML='<tr><td colspan="8"><div class="empty-state">'+icon('alert')+'<p>Service indisponible</p><div class="sub">Le serveur ne répond pas. Vérifiez votre connexion ou réessayez dans quelques instants.</div></div><div style="margin-top:.8rem"><button class="btn btn-primary btn-sm" onclick="fetchCandidats()">Réessayer</button></div></td></tr>';
 document.getElementById('context-banner').className='context-banner warn';
-document.querySelector('#context-banner .cb-text').textContent='Service indisponible. Réessayez ou explorez la démo.';
+document.querySelector('#context-banner .cb-text').textContent='Service indisponible. Réessayez dans quelques instants.';
 }finally{hideLoading();}
 }
 function switchToDemo(){DEMO=true;nomRH='Recruteur Démo';document.getElementById('demo-banner').style.display='flex';setConn('demo','Démo');document.getElementById('nav-nom').textContent=nomRH;document.getElementById('sidebar-nom').textContent=nomRH;allPostesConfig=demoPostesConfig();fetchPostesActifs();fetchCandidats();}
@@ -1923,8 +1855,8 @@ setInterval(function(){if(document.getElementById('floating-progress').classList
 }
 }
 injectIcons();
-/* ✅ Au chargement : token valide -> dashboard, sinon page de connexion */
-if(jwtToken){enterApp();}else{showGate();}
+/* ✅ Pas de token -> page de connexion classique ; token valide -> dashboard */
+if(jwtToken){enterApp();}else{goToLogin();}
 </script>
 </body>
 </html>
