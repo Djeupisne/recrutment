@@ -309,6 +309,11 @@ tbody tr:last-child td{border-bottom:none}
 .seuil-box input:focus{outline:none;border-color:var(--blue)}
 .seuil-box.prioritaire input{color:var(--green-2)}
 .seuil-box.potentiel input{color:var(--amber-2)}
+.seuil-rejet-box{background:var(--red-soft);border:1px solid #fecaca;border-radius:10px;padding:1rem;text-align:center;margin-bottom:.8rem}
+.seuil-rejet-box .seuil-label{font-size:.7rem;font-weight:800;color:#991b1b;text-transform:uppercase;letter-spacing:.6px;margin-bottom:.5rem}
+.seuil-rejet-box input{width:100%;border:2px solid #fecaca;border-radius:8px;padding:.55rem;font-size:1.5rem;font-weight:800;text-align:center;color:#991b1b;background:#fff}
+.seuil-rejet-box input:focus{outline:none;border-color:#dc2626}
+.seuil-rejet-box .help{font-size:.72rem;color:#991b1b;margin-top:.3rem}
 .toggle-statut{display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem;background:var(--surface-2);border-radius:10px;border:1px solid var(--line)}
 .toggle-switch{position:relative;width:52px;height:28px;flex:none}
 .toggle-switch input{opacity:0;width:0;height:0}
@@ -323,6 +328,24 @@ tbody tr:last-child td{border-bottom:none}
 .critere-section h5{font-size:.84rem;font-weight:800;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
 .critere-section .help{font-size:.72rem;color:var(--ink-4);margin-bottom:.6rem;font-style:italic}
 .total-pill{margin-top:.8rem;padding:.6rem;border-radius:8px;font-size:.82rem;font-weight:800;background:rgba(37,99,235,.1);color:var(--blue);transition:.2s}
+.section-bc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:.8rem}
+.section-bc-box{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.section-bc-box h5{font-size:.84rem;font-weight:800;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.section-bc-box .help{font-size:.72rem;color:var(--ink-4);margin-bottom:.6rem;font-style:italic}
+.import-zone{border:2px dashed var(--line);border-radius:12px;padding:1.5rem;text-align:center;background:var(--surface-2);transition:all .2s;cursor:pointer}
+.import-zone:hover{border-color:var(--blue);background:rgba(37,99,235,.04)}
+.import-zone.dragover{border-color:var(--blue);background:rgba(37,99,235,.08);transform:scale(1.01)}
+.import-zone .ic{width:32px;height:32px;color:var(--blue);margin-bottom:.5rem}
+.import-zone p{font-size:.85rem;color:var(--ink-2);margin:.3rem 0}
+.import-zone small{font-size:.72rem;color:var(--ink-4)}
+.import-preview{margin-top:1rem;padding:1rem;background:var(--green-soft);border:1px solid #bbf7d0;border-radius:10px;text-align:left}
+.import-preview .ip-title{font-weight:800;color:var(--green-2);font-size:.9rem;margin-bottom:.5rem}
+.import-preview .ip-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.5rem;font-size:.78rem}
+.import-preview .ip-stat{background:#fff;padding:.4rem .6rem;border-radius:6px;border:1px solid var(--line)}
+.import-preview .ip-stat strong{color:var(--navy-2)}
+.import-loading{display:none;margin-top:1rem;padding:1rem;background:rgba(37,99,235,.08);border-radius:10px;text-align:center}
+.import-loading.active{display:block}
+.import-loading .spin{display:inline-block;animation:spin 1s linear infinite;margin-right:.5rem}
 .confirm-overlay{display:none;position:fixed;inset:0;background:rgba(10,25,45,.6);backdrop-filter:blur(6px);z-index:4000;justify-content:center;align-items:center;padding:1rem}
 .confirm-overlay.open{display:flex}
 .confirm-box{background:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow-lg);max-width:440px;width:100%;padding:2.1rem 2rem;animation:modalIn .25s;text-align:center}
@@ -359,25 +382,6 @@ tbody tr:last-child td{border-bottom:none}
 .fp-detail{font-size:.76rem;color:var(--ink-3);line-height:1.5}
 .reveal{animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-
-/* =====================================================================
-   IMPORT GRILLE - Styles pour la zone d'import Word/PDF
-   ===================================================================== */
-.import-zone{border:2px dashed var(--line);border-radius:12px;padding:1.5rem;text-align:center;background:var(--surface-2);transition:all .2s;cursor:pointer}
-.import-zone:hover{border-color:var(--blue);background:rgba(37,99,235,.04)}
-.import-zone.dragover{border-color:var(--blue);background:rgba(37,99,235,.08);transform:scale(1.01)}
-.import-zone .ic{width:32px;height:32px;color:var(--blue);margin-bottom:.5rem}
-.import-zone p{font-size:.85rem;color:var(--ink-2);margin:.3rem 0}
-.import-zone small{font-size:.72rem;color:var(--ink-4)}
-.import-preview{margin-top:1rem;padding:1rem;background:var(--green-soft);border:1px solid #bbf7d0;border-radius:10px;text-align:left}
-.import-preview .ip-title{font-weight:800;color:var(--green-2);font-size:.9rem;margin-bottom:.5rem}
-.import-preview .ip-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.5rem;font-size:.78rem}
-.import-preview .ip-stat{background:#fff;padding:.4rem .6rem;border-radius:6px;border:1px solid var(--line)}
-.import-preview .ip-stat strong{color:var(--navy-2)}
-.import-loading{display:none;margin-top:1rem;padding:1rem;background:rgba(37,99,235,.08);border-radius:10px;text-align:center}
-.import-loading.active{display:block}
-.import-loading .spin{display:inline-block;animation:spin 1s linear infinite;margin-right:.5rem}
-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media (max-width:1100px){.chart-grid{grid-template-columns:1fr}}
 @media (max-width:992px){
@@ -396,6 +400,7 @@ tbody tr:last-child td{border-bottom:none}
 .td-actions .btn{width:100%}
 .stats-grid{grid-template-columns:repeat(2,1fr)}
 .seuils-grid{grid-template-columns:1fr}
+.section-bc-grid{grid-template-columns:1fr}
 .nav-user{display:none}
 .hero h1{font-size:1.25rem}
 .search-wrap{max-width:none}
@@ -596,12 +601,10 @@ tbody tr:last-child td{border-bottom:none}
 <div class="form-group"><label>📝 Description courte</label><input type="text" id="poste-desc" class="form-control" placeholder="Ex: Pilotage du segment MNC/Corporate" style="width:100%"><div class="help-text">Une phrase pour décrire le poste (affichée sur le portail candidat)</div></div>
 <hr class="section-divider">
 
-<!-- =====================================================================
-     IMPORT AUTOMATIQUE DE GRILLE DEPUIS WORD/PDF
-     ===================================================================== -->
+<!-- IMPORT GRILLE WORD/PDF -->
 <div class="critere-section">
 <h5>📄 Importer depuis un fichier Word/PDF</h5>
-<div class="help">Chargez votre grille de présélection (Word ou PDF). Le système reconnaîtra automatiquement les critères, le scoring et les seuils.</div>
+<div class="help">Chargez votre grille de présélection (Word ou PDF). Le système reconnaîtra automatiquement les sections A, B, C, le scoring (intitulés exacts) et les seuils.</div>
 <div class="import-zone" id="import-zone" onclick="document.getElementById('import-file-input').click()">
 <svg class="ic lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -637,13 +640,60 @@ tbody tr:last-child td{border-bottom:none}
 <div class="seuil-box potentiel"><div class="seuil-label">🟡 Potentiel à évaluer</div><input type="number" id="seuil-potentiel" value="7" min="0" max="100"><div class="help-text">Score minimum pour être convoqué en entretien</div></div>
 </div>
 <div class="help-text" style="margin-top:.5rem">En dessous du seuil « Potentiel », le candidat est automatiquement rejeté</div></div>
+
+<!-- SEUIL DE REJET EXPLICITE -->
+<div class="seuil-rejet-box">
+<div class="seuil-label">🚫 Seuil de rejet automatique</div>
+<input type="number" id="seuil-rejet" value="7" min="0" max="100">
+<div class="help">Score en dessous duquel le candidat est automatiquement rejeté (généralement égal au seuil "Potentiel")</div>
+</div>
+
 <hr class="section-divider">
-<div class="critere-section"><h5>🔴 Critères éliminatoires</h5><div class="help">Si un candidat ne respecte PAS l'un de ces critères, il est automatiquement rejeté.</div><div class="critere-list" id="liste-eliminatoire"></div><button class="add-critere-btn" onclick="ajouterCritere('liste-eliminatoire')">＋ Ajouter un critère</button></div>
-<div class="critere-section"><h5>🟠 Points à vérifier dans le CV</h5><div class="help">Éléments que le système doit rechercher dans le CV.</div><div class="critere-list" id="liste-a-verifier"></div><button class="add-critere-btn" onclick="ajouterCritere('liste-a-verifier')">＋ Ajouter un point</button></div>
-<div class="critere-section"><h5>🟡 Signaux forts (candidat prioritaire)</h5><div class="help">Éléments qui font monter le score.</div><div class="critere-list" id="liste-signaux-forts"></div><button class="add-critere-btn" onclick="ajouterCritere('liste-signaux-forts')">＋ Ajouter un signal</button></div>
-<div class="critere-section"><h5>⚠️ Points d'attention</h5><div class="help">Éléments qui doivent alerter le recruteur.</div><div class="critere-list" id="liste-points-attention"></div><button class="add-critere-btn" onclick="ajouterCritere('liste-points-attention')">＋ Ajouter un point</button></div>
+
+<!-- SECTION A -->
+<div class="critere-section"><h5>🔴 A. Critères éliminatoires</h5><div class="help">Si un candidat ne respecte PAS l'un de ces critères, il est automatiquement rejeté.</div><div class="critere-list" id="liste-eliminatoire"></div><button class="add-critere-btn" onclick="ajouterCritere('liste-eliminatoire')">＋ Ajouter un critère</button></div>
+<div class="critere-section"><h5>🟠 A. Points à vérifier dans le CV</h5><div class="help">Éléments que le système doit rechercher dans le CV.</div><div class="critere-list" id="liste-a-verifier"></div><button class="add-critere-btn" onclick="ajouterCritere('liste-a-verifier')">＋ Ajouter un point</button></div>
+<div class="critere-section"><h5>🟡 A. Signaux forts (candidat prioritaire)</h5><div class="help">Éléments qui font monter le score.</div><div class="critere-list" id="liste-signaux-forts"></div><button class="add-critere-btn" onclick="ajouterCritere('liste-signaux-forts')">＋ Ajouter un signal</button></div>
+<div class="critere-section"><h5>⚠️ A. Points d'attention</h5><div class="help">Éléments qui doivent alerter le recruteur.</div><div class="critere-list" id="liste-points-attention"></div><button class="add-critere-btn" onclick="ajouterCritere('liste-points-attention')">＋ Ajouter un point</button></div>
+
 <hr class="section-divider">
-<div class="critere-section"><h5>📊 Grille de notation</h5><div class="help">Définissez les critères de notation et leur score maximum. La somme doit égaler le score total.</div><div id="liste-scores-max"></div><button class="add-critere-btn" onclick="ajouterScore()">＋ Ajouter un critère de notation</button>
+
+<!-- SECTION B : LETTRE -->
+<div class="section-bc-grid">
+<div class="section-bc-box">
+<h5>✔️ B. Lettre - Utile si</h5>
+<div class="help">Éléments qui rendent la lettre de motivation pertinente.</div>
+<div class="critere-list" id="liste-lettre-utile"></div>
+<button class="add-critere-btn" onclick="ajouterCritere('liste-lettre-utile')">＋ Ajouter</button>
+</div>
+<div class="section-bc-box">
+<h5>❌ B. Lettre - Pénalisante si</h5>
+<div class="help">Éléments qui rendent la lettre rédhibitoire.</div>
+<div class="critere-list" id="liste-lettre-penalisante"></div>
+<button class="add-critere-btn" onclick="ajouterCritere('liste-lettre-penalisante')">＋ Ajouter</button>
+</div>
+</div>
+
+<!-- SECTION C : DIPLÔMES -->
+<div class="section-bc-grid">
+<div class="section-bc-box">
+<h5>✔️ C. Diplômes - Profil ciblé</h5>
+<div class="help">Diplômes et formations recherchés.</div>
+<div class="critere-list" id="liste-diplomes-cibles"></div>
+<button class="add-critere-btn" onclick="ajouterCritere('liste-diplomes-cibles')">＋ Ajouter</button>
+</div>
+<div class="section-bc-box">
+<h5>ℹ️ C. Diplômes - À relativiser</h5>
+<div class="help">Éléments non déterminants pour ce poste.</div>
+<div class="critere-list" id="liste-diplomes-relativiser"></div>
+<button class="add-critere-btn" onclick="ajouterCritere('liste-diplomes-relativiser')">＋ Ajouter</button>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- SCORING -->
+<div class="critere-section"><h5>📊 Grille de notation</h5><div class="help">Définissez les critères de notation et leur score maximum. La somme doit égaler le score total. Les intitulés exacts sont conservés.</div><div id="liste-scores-max"></div><button class="add-critere-btn" onclick="ajouterScore()">＋ Ajouter un critère de notation</button>
 <div class="total-pill" id="total-pill">Total actuel : <span id="total-scores">0</span> / <span id="total-max">14</span></div></div>
 </div>
 <div class="modal-footer"><button class="btn btn-primary" onclick="confirmSavePoste()">💾 Sauvegarder le poste</button><button class="btn btn-outline" onclick="closePosteModal()">Annuler</button></div>
@@ -1508,7 +1558,7 @@ downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'rapport_demo_'+ts+
 }else if(format==='excel'||format==='word'){
 var html='<html><head><meta charset="utf-8"><style>body{font-family:Segoe UI,Arial}table{border-collapse:collapse;width:100%}th{background:#0e2a47;color:#fff;padding:6px;font-size:11px}td{border:1px solid #cbd5e1;padding:5px;font-size:11px}h1{color:#0e2a47}</style></head><body><h1>Rapport de candidatures RecrutBank (démo)</h1><p>Généré le '+new Date().toLocaleString('fr-FR')+', '+list.length+' candidat(s)</p><table><tr>'+REPORT_HEADERS.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(v){return '<td>'+escHtml(v)+'</td>';}).join('')+'</tr>';}).join('')+'</table></body></html>';
 if(format==='excel')downloadBlob(new Blob([html],{type:'application/vnd.ms-excel'}),'rapport_demo_'+ts+'.xls');
-else downloadBlob(new Blob([html],{type:'application/msword'}),'rapport_demo_'+ts+'.doc');
+else downloadBlob(new Blob([html],{type:'application/msword'}),'rapport_demo_'+ts+'.doc';
 }else{
 var w=window.open('','_blank');
 if(!w){showToast('Autorisez les pop-ups pour le PDF','warning');return;}
@@ -1711,10 +1761,6 @@ tbody.innerHTML='<tr><td colspan="5"><div class="empty-state">'+icon('alert')+'<
 showToast('Service indisponible : postes non chargés','error');
 }
 }
-
-// =====================================================================
-// ✅ RENDU TABLE POSTES AVEC 3 BOUTONS (Modifier, Clôturer/Rouvrir, Supprimer)
-// =====================================================================
 function renderPostesTable(){
 var tbody=document.getElementById('postes-tbody');
 if(!allPostesConfig.length){tbody.innerHTML='<tr><td colspan="5"><div class="empty-state">'+icon('settings')+'<p>Aucun poste configuré</p><div class="sub">Ajoutez un premier poste pour lancer le recrutement.</div></div></td></tr>';return;}
@@ -1742,126 +1788,142 @@ if(poste)openPosteModal(poste);
 // ✅ SUPPRESSION AVEC 2 OPTIONS (Clôturer / Supprimer définitivement)
 // =====================================================================
 async function confirmDeletePoste(posteName){
-if(DEMO){
-var hasCandidats=allCandidats.some(function(c){return c.poste===posteName;});
-var candCount=hasCandidats?allCandidats.filter(function(c){return c.poste===posteName;}).length:0;
-if(candCount>0){openDeleteChoiceModal(posteName,candCount);return;}
-var ok=await showConfirm('Êtes-vous sûr de vouloir supprimer le poste « '+posteName+' » ?','Confirmation de suppression','🗑️','danger');
-if(!ok)return;
-allPostesConfig=allPostesConfig.filter(function(p){return p.poste!==posteName;});
-delete POSTES_CONFIG[posteName];renderPostesTable();fetchPostesActifs();
-showToast('Poste supprimé','success');
-return;
-}
-try{
-var res=await fetch(API+'/admin/postes/'+encodeURIComponent(posteName),{method:'DELETE',headers:authH()});
-if(handleAuthStatus(res))return;
-if(res.status===400){
-var err=await res.json();
-if(err.has_candidatures){openDeleteChoiceModal(posteName,err.candidature_count);return;}
-showToast(err.error||'Erreur','error');
-return;
-}
-if(res.ok){
-showToast('Poste supprimé avec succès','success');
-delete POSTES_CONFIG[posteName];
-fetchAdminPostes();
-}else{
-var err2=await res.json();
-showToast(err2.error||'Erreur lors de la suppression','error');
-}
-}catch(e){showToast('Erreur de connexion','error');}
+    if(DEMO){
+        var hasCandidats = allCandidats.some(function(c){return c.poste===posteName;});
+        var candCount = hasCandidats ? allCandidats.filter(function(c){return c.poste===posteName;}).length : 0;
+        if(candCount > 0){
+            openDeleteChoiceModal(posteName, candCount);
+            return;
+        }
+        var ok = await showConfirm('Êtes-vous sûr de vouloir supprimer le poste « '+posteName+' » ?','Confirmation de suppression','🗑️','danger');
+        if(!ok)return;
+        allPostesConfig = allPostesConfig.filter(function(p){return p.poste!==posteName;});
+        delete POSTES_CONFIG[posteName];
+        renderPostesTable();
+        fetchPostesActifs();
+        showToast('Poste supprimé','success');
+        return;
+    }
+    
+    try{
+        var res = await fetch(API+'/admin/postes/'+encodeURIComponent(posteName),{method:'DELETE',headers:authH()});
+        if(handleAuthStatus(res))return;
+        
+        if(res.status === 400){
+            var err = await res.json();
+            if(err.has_candidatures){
+                openDeleteChoiceModal(posteName, err.candidature_count);
+                return;
+            }
+            showToast(err.error||'Erreur','error');
+            return;
+        }
+        
+        if(res.ok){
+            showToast('Poste supprimé avec succès','success');
+            delete POSTES_CONFIG[posteName];
+            fetchAdminPostes();
+        }else{
+            var err2 = await res.json();
+            showToast(err2.error||'Erreur lors de la suppression','error');
+        }
+    }catch(e){
+        showToast('Erreur de connexion','error');
+    }
 }
 
 // =====================================================================
 // ✅ MODAL DE CHOIX : Clôturer OU Supprimer définitivement
 // =====================================================================
-function openDeleteChoiceModal(posteName,candCount){
-var existing=document.getElementById('modal-delete-choice');
-if(existing)existing.remove();
-var modal=document.createElement('div');
-modal.className='modal-overlay open';
-modal.id='modal-delete-choice';
-modal.innerHTML='<div class="modal" style="max-width:520px">'+
-'<div class="modal-header"><h3>🗑️ Action pour « '+escHtml(posteName)+' »</h3><button class="modal-close" onclick="document.getElementById(\'modal-delete-choice\').remove()" aria-label="Fermer">×</button></div>'+
-'<div class="modal-body">'+
-'<div class="alert-block vigil" style="background:var(--amber-soft);border-color:var(--amber);color:#92400e;margin-bottom:1rem"><strong>⚠️ '+candCount+' candidature(s) existent pour ce poste</strong><p style="margin-top:.4rem;font-size:.82rem">Choisissez l\'action appropriée :</p></div>'+
-'<div style="display:flex;flex-direction:column;gap:.7rem">'+
-'<button class="btn btn-warning" style="justify-content:flex-start;text-align:left;padding:.8rem 1rem" onclick="cloturerPoste(\''+escHtml(posteName).replace(/'/g,"\\'")+'\');document.getElementById(\'modal-delete-choice\').remove()"><div><div style="font-weight:800">🔒 Clôturer le poste <span style="font-size:.7rem;background:var(--green-soft);color:var(--green-2);padding:2px 6px;border-radius:4px;margin-left:.4rem">RECOMMANDÉ</span></div><div style="font-size:.75rem;font-weight:400;margin-top:.3rem;opacity:.85">Le poste ne recevra plus de candidatures. Les dossiers existants sont conservés et consultables.</div></div></button>'+
-'<button class="btn btn-danger" style="justify-content:flex-start;text-align:left;padding:.8rem 1rem" onclick="supprimerDefinitivement(\''+escHtml(posteName).replace(/'/g,"\\'")+'\');document.getElementById(\'modal-delete-choice\').remove()"><div><div style="font-weight:800">🗑️ Supprimer définitivement <span style="font-size:.7rem;background:var(--red-soft);color:var(--red-2);padding:2px 6px;border-radius:4px;margin-left:.4rem">IRRÉVERSIBLE</span></div><div style="font-size:.75rem;font-weight:400;margin-top:.3rem;opacity:.85">Le poste ET les '+candCount+' candidature(s) seront supprimés. Action irréversible.</div></div></button>'+
-'</div></div>'+
-'<div class="modal-footer"><button class="btn btn-ghost btn-sm" onclick="document.getElementById(\'modal-delete-choice\').remove()">Annuler</button></div>'+
-'</div>';
-document.body.appendChild(modal);
-modal.addEventListener('click',function(e){if(e.target===modal)modal.remove();});
+function openDeleteChoiceModal(posteName, candCount){
+    var existing = document.getElementById('modal-delete-choice');
+    if(existing) existing.remove();
+    
+    var modal = document.createElement('div');
+    modal.className = 'modal-overlay open';
+    modal.id = 'modal-delete-choice';
+    modal.innerHTML = '<div class="modal" style="max-width:520px">'+
+        '<div class="modal-header"><h3>🗑️ Action pour « '+escHtml(posteName)+' »</h3><button class="modal-close" onclick="document.getElementById(\'modal-delete-choice\').remove()" aria-label="Fermer">×</button></div>'+
+        '<div class="modal-body">'+
+        '<div class="alert-block vigil" style="background:var(--amber-soft);border-color:var(--amber);color:#92400e;margin-bottom:1rem"><strong>⚠️ '+candCount+' candidature(s) existent pour ce poste</strong><p style="margin-top:.4rem;font-size:.82rem">Choisissez l\'action appropriée :</p></div>'+
+        '<div style="display:flex;flex-direction:column;gap:.7rem">'+
+        '<button class="btn btn-warning" style="justify-content:flex-start;text-align:left;padding:.8rem 1rem" onclick="cloturerPoste(\''+escHtml(posteName).replace(/'/g,"\\'")+'\');document.getElementById(\'modal-delete-choice\').remove()"><div><div style="font-weight:800">🔒 Clôturer le poste <span style="font-size:.7rem;background:var(--green-soft);color:var(--green-2);padding:2px 6px;border-radius:4px;margin-left:.4rem">RECOMMANDÉ</span></div><div style="font-size:.75rem;font-weight:400;margin-top:.3rem;opacity:.85">Le poste ne recevra plus de candidatures. Les dossiers existants sont conservés et consultables.</div></div></button>'+
+        '<button class="btn btn-danger" style="justify-content:flex-start;text-align:left;padding:.8rem 1rem" onclick="supprimerDefinitivement(\''+escHtml(posteName).replace(/'/g,"\\'")+'\');document.getElementById(\'modal-delete-choice\').remove()"><div><div style="font-weight:800">🗑️ Supprimer définitivement <span style="font-size:.7rem;background:var(--red-soft);color:var(--red-2);padding:2px 6px;border-radius:4px;margin-left:.4rem">IRRÉVERSIBLE</span></div><div style="font-size:.75rem;font-weight:400;margin-top:.3rem;opacity:.85">Le poste ET les '+candCount+' candidature(s) seront supprimés. Action irréversible.</div></div></button>'+
+        '</div></div>'+
+        '<div class="modal-footer"><button class="btn btn-ghost btn-sm" onclick="document.getElementById(\'modal-delete-choice\').remove()">Annuler</button></div>'+
+        '</div>';
+    document.body.appendChild(modal);
+    modal.addEventListener('click',function(e){if(e.target===modal)modal.remove();});
 }
 
 // =====================================================================
 // ✅ CLÔTURER / ROUVRIR UN POSTE (sans supprimer les candidatures)
 // =====================================================================
 async function cloturerPoste(posteName){
-if(DEMO){
-var poste=allPostesConfig.find(function(p){return p.poste===posteName;});
-if(poste){
-poste.is_actif=!poste.is_actif;
-renderPostesTable();
-fetchPostesActifs();
-showToast(poste.is_actif?'Poste rouvert':'Poste clôturé','success');
-}
-return;
-}
-showLoading('Mise à jour du statut…','Le poste ne recevra plus de candidatures');
-try{
-var poste=allPostesConfig.find(function(p){return p.poste===posteName;});
-if(!poste){hideLoading();return;}
-var payload=Object.assign({},poste,{is_actif:false});
-var res=await fetch(API+'/admin/postes',{method:'POST',headers:authH(),body:JSON.stringify(payload)});
-if(handleAuthStatus(res)){hideLoading();return;}
-if(res.ok){
-showToast('Poste clôturé avec succès','success');
-fetchAdminPostes();
-}else{
-var err=await res.json();
-showToast(err.error||'Erreur','error');
-}
-}catch(e){showToast('Erreur de connexion','error');}
-finally{hideLoading();}
+    if(DEMO){
+        var poste = allPostesConfig.find(function(p){return p.poste===posteName;});
+        if(poste){
+            poste.is_actif = !poste.is_actif;
+            renderPostesTable();
+            fetchPostesActifs();
+            showToast(poste.is_actif?'Poste rouvert':'Poste clôturé','success');
+        }
+        return;
+    }
+    showLoading('Mise à jour du statut…','Le poste ne recevra plus de candidatures');
+    try{
+        var poste = allPostesConfig.find(function(p){return p.poste===posteName;});
+        if(!poste){hideLoading();return;}
+        var payload = Object.assign({}, poste, {is_actif: !poste.is_actif});
+        var res = await fetch(API+'/admin/postes',{method:'POST',headers:authH(),body:JSON.stringify(payload)});
+        if(handleAuthStatus(res)){hideLoading();return;}
+        if(res.ok){
+            showToast(poste.is_actif?'Poste rouvert avec succès':'Poste clôturé avec succès','success');
+            fetchAdminPostes();
+        }else{
+            var err = await res.json();
+            showToast(err.error||'Erreur','error');
+        }
+    }catch(e){showToast('Erreur de connexion','error');}
+    finally{hideLoading();}
 }
 
 // =====================================================================
 // ✅ SUPPRESSION DÉFINITIVE (poste + candidatures) avec double confirmation
 // =====================================================================
 async function supprimerDefinitivement(posteName){
-var ok=await showConfirm(
-'⚠️ SUPPRESSION DÉFINITIVE\n\nLe poste « '+posteName+' » et TOUTES ses candidatures seront supprimés.\n\nCette action est IRRÉVERSIBLE et ne peut pas être annulée.\n\nÊtes-vous ABSOLUMENT sûr ?',
-'Suppression définitive',
-'🗑️',
-'danger'
-);
-if(!ok)return;
-if(DEMO){
-allPostesConfig=allPostesConfig.filter(function(p){return p.poste!==posteName;});
-allCandidats=allCandidats.filter(function(c){return c.poste!==posteName;});
-delete POSTES_CONFIG[posteName];
-renderPostesTable();fetchPostesActifs();applyFilters();computeStats();renderRecent(allCandidats);
-showToast('Poste et candidatures supprimés','success');
-return;
-}
-showLoading('Suppression définitive…','Cette action est irréversible');
-try{
-var res=await fetch(API+'/admin/postes/'+encodeURIComponent(posteName)+'?force=true',{method:'DELETE',headers:authH()});
-if(handleAuthStatus(res)){hideLoading();return;}
-if(res.ok){
-showToast('Poste supprimé définitivement','success');
-delete POSTES_CONFIG[posteName];
-fetchAdminPostes();
-fetchCandidats();
-}else{
-var err=await res.json();
-showToast(err.error||'Erreur','error');
-}
-}catch(e){showToast('Erreur de connexion','error');}
-finally{hideLoading();}
+    var ok = await showConfirm(
+        '⚠️ SUPPRESSION DÉFINITIVE\n\nLe poste « '+posteName+' » et TOUTES ses candidatures seront supprimés.\n\nCette action est IRRÉVERSIBLE et ne peut pas être annulée.\n\nÊtes-vous ABSOLUMENT sûr ?',
+        'Suppression définitive',
+        '🗑️',
+        'danger'
+    );
+    if(!ok)return;
+    
+    if(DEMO){
+        allPostesConfig = allPostesConfig.filter(function(p){return p.poste!==posteName;});
+        allCandidats = allCandidats.filter(function(c){return c.poste!==posteName;});
+        delete POSTES_CONFIG[posteName];
+        renderPostesTable();fetchPostesActifs();applyFilters();computeStats();renderRecent(allCandidats);
+        showToast('Poste et candidatures supprimés','success');
+        return;
+    }
+    
+    showLoading('Suppression définitive…','Cette action est irréversible');
+    try{
+        var res = await fetch(API+'/admin/postes/'+encodeURIComponent(posteName)+'?force=true',{method:'DELETE',headers:authH()});
+        if(handleAuthStatus(res)){hideLoading();return;}
+        if(res.ok){
+            showToast('Poste supprimé définitivement','success');
+            delete POSTES_CONFIG[posteName];
+            fetchAdminPostes();
+            fetchCandidats();
+        }else{
+            var err = await res.json();
+            showToast(err.error||'Erreur','error');
+        }
+    }catch(e){showToast('Erreur de connexion','error');}
+    finally{hideLoading();}
 }
 
 function updateToggleLabel(){
@@ -1896,29 +1958,40 @@ else if(total>maxTotal){pill.style.background='var(--red-soft)';pill.style.color
 else{pill.style.background='rgba(37,99,235,.1)';pill.style.color='var(--blue)';}
 }
 document.getElementById('poste-score-max').addEventListener('input',calculerTotalScores);
+
+// =====================================================================
+// ✅ MODAL POSTE : gestion des sections B et C + seuil_rejet
+// =====================================================================
 function openPosteModal(posteData){
-posteData=posteData||null;posteEnEdition=posteData;
-document.getElementById('modal-poste-title').textContent=posteData?'✏️ Modifier le poste':'＋ Ajouter un nouveau poste';
-document.getElementById('poste-nom').value=posteData?posteData.poste:'';
-document.getElementById('poste-desc').value=posteData?(posteData.description||''):'';
-document.getElementById('poste-is-actif').checked=posteData?(posteData.is_actif===true):true;
-document.getElementById('poste-score-max').value=posteData?(posteData.score_max_total||14):14;
-updateToggleLabel();
-var seuils=posteData?(posteData.seuils||{}):{};
-document.getElementById('seuil-prioritaire').value=seuils.prioritaire!==undefined?seuils.prioritaire:11;
-document.getElementById('seuil-potentiel').value=seuils.potentiel!==undefined?seuils.potentiel:7;
-['liste-eliminatoire','liste-a-verifier','liste-signaux-forts','liste-points-attention','liste-scores-max'].forEach(function(id){document.getElementById(id).innerHTML='';});
-if(posteData){
-(posteData.eliminatoire||[]).forEach(function(c){ajouterCritere('liste-eliminatoire',c);});
-(posteData.a_verifier||[]).forEach(function(c){ajouterCritere('liste-a-verifier',c);});
-(posteData.signaux_forts||[]).forEach(function(c){ajouterCritere('liste-signaux-forts',c);});
-(posteData.points_attention||[]).forEach(function(c){ajouterCritere('liste-points-attention',c);});
-var scoresMax=posteData.scores_max||{};
-Object.keys(scoresMax).forEach(function(key){ajouterScore(key,scoresMax[key]);});
-}
-calculerTotalScores();
-cancelImport();
-document.getElementById('modal-poste').classList.add('open');
+    posteData=posteData||null;posteEnEdition=posteData;
+    document.getElementById('modal-poste-title').textContent=posteData?'✏️ Modifier le poste':'＋ Ajouter un nouveau poste';
+    document.getElementById('poste-nom').value=posteData?posteData.poste:'';
+    document.getElementById('poste-desc').value=posteData?(posteData.description||''):'';
+    document.getElementById('poste-is-actif').checked=posteData?(posteData.is_actif===true):true;
+    document.getElementById('poste-score-max').value=posteData?(posteData.score_max_total||14):14;
+    updateToggleLabel();
+    var seuils=posteData?(posteData.seuils||{}):{};
+    document.getElementById('seuil-prioritaire').value=seuils.prioritaire!==undefined?seuils.prioritaire:11;
+    document.getElementById('seuil-potentiel').value=seuils.potentiel!==undefined?seuils.potentiel:7;
+    document.getElementById('seuil-rejet').value=posteData?(posteData.seuil_rejet!==undefined?posteData.seuil_rejet:seuils.potentiel||7):7;
+    ['liste-eliminatoire','liste-a-verifier','liste-signaux-forts','liste-points-attention','liste-scores-max',
+     'liste-lettre-utile','liste-lettre-penalisante','liste-diplomes-cibles','liste-diplomes-relativiser']
+    .forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML='';});
+    if(posteData){
+        (posteData.eliminatoire||[]).forEach(function(c){ajouterCritere('liste-eliminatoire',c);});
+        (posteData.a_verifier||[]).forEach(function(c){ajouterCritere('liste-a-verifier',c);});
+        (posteData.signaux_forts||[]).forEach(function(c){ajouterCritere('liste-signaux-forts',c);});
+        (posteData.points_attention||[]).forEach(function(c){ajouterCritere('liste-points-attention',c);});
+        (posteData.lettre_utile||[]).forEach(function(c){ajouterCritere('liste-lettre-utile',c);});
+        (posteData.lettre_penalisante||[]).forEach(function(c){ajouterCritere('liste-lettre-penalisante',c);});
+        (posteData.diplomes_cibles||[]).forEach(function(c){ajouterCritere('liste-diplomes-cibles',c);});
+        (posteData.diplomes_relativiser||[]).forEach(function(c){ajouterCritere('liste-diplomes-relativiser',c);});
+        var scoresMax=posteData.scores_max||{};
+        Object.keys(scoresMax).forEach(function(key){ajouterScore(key,scoresMax[key]);});
+    }
+    calculerTotalScores();
+    cancelImport();
+    document.getElementById('modal-poste').classList.add('open');
 }
 function closePosteModal(){document.getElementById('modal-poste').classList.remove('open');posteEnEdition=null;}
 function getCriteres(listeId){
@@ -1931,133 +2004,160 @@ var items=document.querySelectorAll('#liste-scores-max .critere-item'),result={}
 items.forEach(function(item){var inputs=item.querySelectorAll('input');var nom=inputs[0].value.trim();var val=parseInt(inputs[1].value)||0;if(nom)result[nom]=val;});
 return result;
 }
+
+// =====================================================================
+// ✅ SAUVEGARDE POSTE : inclut seuil_rejet + sections B et C
+// =====================================================================
 async function confirmSavePoste(){
-var nom=document.getElementById('poste-nom').value.trim();
-if(!nom){showToast('Le nom du poste est obligatoire','error');return;}
-var totalScores=parseInt(document.getElementById('total-scores').textContent)||0;
-var maxTotal=parseInt(document.getElementById('poste-score-max').value)||14;
-var isEdit=!!posteEnEdition;
-var warningText=totalScores!==maxTotal?'⚠️ Attention : la somme des critères de notation ('+totalScores+') ne correspond pas au score maximum ('+maxTotal+').':'';
-var ok=await showConfirm('Confirmer la '+(isEdit?'modification':'création')+' du poste « '+nom+' » ?'+(warningText?'\n'+warningText:''),'Confirmation de sauvegarde','💾','warning');
-if(!ok)return;
-var payload={poste:nom,description:document.getElementById('poste-desc').value.trim(),is_actif:document.getElementById('poste-is-actif').checked,score_max_total:maxTotal,
-seuils:{prioritaire:parseInt(document.getElementById('seuil-prioritaire').value)||11,potentiel:parseInt(document.getElementById('seuil-potentiel').value)||7},
-scores_max:getScoresMax(),eliminatoire:getCriteres('liste-eliminatoire'),a_verifier:getCriteres('liste-a-verifier'),signaux_forts:getCriteres('liste-signaux-forts'),points_attention:getCriteres('liste-points-attention')};
-if(DEMO){
-var idx=allPostesConfig.findIndex(function(p){return p.poste===nom;});
-if(idx!==-1)allPostesConfig[idx]=payload;else allPostesConfig.push(payload);
-POSTES_CONFIG[nom]={max:payload.score_max_total,prioritaire:payload.seuils.prioritaire,potentiel:payload.seuils.potentiel};
-closePosteModal();renderPostesTable();fetchPostesActifs();showToast('Poste sauvegardé (démo)','success');return;
-}
-showLoading('Sauvegarde en cours…','Mise à jour de la configuration');
-try{
-var res=await fetch(API+'/admin/postes',{method:'POST',headers:authH(),body:JSON.stringify(payload)});
-if(handleAuthStatus(res)){hideLoading();return;}
-if(res.ok){
-showToast('Poste sauvegardé avec succès !','success');
-closePosteModal();fetchAdminPostes();
-POSTES_CONFIG[nom]={max:payload.score_max_total,prioritaire:payload.seuils.prioritaire,potentiel:payload.seuils.potentiel};
-}else{var err=await res.json();showToast(err.error||'Erreur lors de la sauvegarde','error');}
-}catch(e){showToast('Erreur de connexion','error');}
-finally{hideLoading();}
+    var nom=document.getElementById('poste-nom').value.trim();
+    if(!nom){showToast('Le nom du poste est obligatoire','error');return;}
+    var totalScores=parseInt(document.getElementById('total-scores').textContent)||0;
+    var maxTotal=parseInt(document.getElementById('poste-score-max').value)||14;
+    var isEdit=!!posteEnEdition;
+    var warningText=totalScores!==maxTotal?'⚠️ Attention : la somme des critères de notation ('+totalScores+') ne correspond pas au score maximum ('+maxTotal+').':'';
+    var ok=await showConfirm('Confirmer la '+(isEdit?'modification':'création')+' du poste « '+nom+' » ?'+(warningText?'\n'+warningText:''),'Confirmation de sauvegarde','💾','warning');
+    if(!ok)return;
+    var seuilPotentiel=parseInt(document.getElementById('seuil-potentiel').value)||7;
+    var seuilRejet=parseInt(document.getElementById('seuil-rejet').value);
+    if(isNaN(seuilRejet)||seuilRejet<=0)seuilRejet=seuilPotentiel;
+    var payload={poste:nom,description:document.getElementById('poste-desc').value.trim(),is_actif:document.getElementById('poste-is-actif').checked,score_max_total:maxTotal,
+        seuils:{prioritaire:parseInt(document.getElementById('seuil-prioritaire').value)||11,potentiel:seuilPotentiel},
+        seuil_rejet:seuilRejet,
+        scores_max:getScoresMax(),
+        eliminatoire:getCriteres('liste-eliminatoire'),
+        a_verifier:getCriteres('liste-a-verifier'),
+        signaux_forts:getCriteres('liste-signaux-forts'),
+        points_attention:getCriteres('liste-points-attention'),
+        lettre_utile:getCriteres('liste-lettre-utile'),
+        lettre_penalisante:getCriteres('liste-lettre-penalisante'),
+        diplomes_cibles:getCriteres('liste-diplomes-cibles'),
+        diplomes_relativiser:getCriteres('liste-diplomes-relativiser')};
+    if(DEMO){
+        var idx=allPostesConfig.findIndex(function(p){return p.poste===nom;});
+        if(idx!==-1)allPostesConfig[idx]=payload;else allPostesConfig.push(payload);
+        POSTES_CONFIG[nom]={max:payload.score_max_total,prioritaire:payload.seuils.prioritaire,potentiel:payload.seuils.potentiel};
+        closePosteModal();renderPostesTable();fetchPostesActifs();showToast('Poste sauvegardé (démo)','success');return;
+    }
+    showLoading('Sauvegarde en cours…','Mise à jour de la configuration');
+    try{
+        var res=await fetch(API+'/admin/postes',{method:'POST',headers:authH(),body:JSON.stringify(payload)});
+        if(handleAuthStatus(res)){hideLoading();return;}
+        if(res.ok){
+            showToast('Poste sauvegardé avec succès !','success');
+            closePosteModal();fetchAdminPostes();
+            POSTES_CONFIG[nom]={max:payload.score_max_total,prioritaire:payload.seuils.prioritaire,potentiel:payload.seuils.potentiel};
+        }else{var err=await res.json();showToast(err.error||'Erreur lors de la sauvegarde','error');}
+    }catch(e){showToast('Erreur de connexion','error');}
+    finally{hideLoading();}
 }
 
 // =====================================================================
-// ✅ IMPORT AUTOMATIQUE DE GRILLE DEPUIS WORD/PDF
+// ✅ IMPORT GRILLE WORD/PDF (avec sections B, C, scoring exact, seuil_rejet)
 // =====================================================================
 function handleImportFile(file){
-if(!file)return;
-var ext=file.name.split('.').pop().toLowerCase();
-if(['docx','doc','pdf'].indexOf(ext)===-1){showToast('Format non supporté. Utilisez .docx ou .pdf','error');return;}
-if(file.size>10*1024*1024){showToast('Fichier trop volumineux (max 10 Mo)','error');return;}
-var zone=document.getElementById('import-zone');
-var loading=document.getElementById('import-loading');
-var preview=document.getElementById('import-preview');
-zone.style.display='none';
-preview.style.display='none';
-loading.classList.add('active');
-var formData=new FormData();
-formData.append('file',file);
-fetch(API+'/admin/postes/import-grille',{
-method:'POST',
-headers:{'Authorization':'Bearer '+jwtToken},
-body:formData
-}).then(function(res){
-if(handleAuthStatus(res))throw new Error('auth');
-if(!res.ok)throw new Error('HTTP '+res.status);
-return res.json();
-}).then(function(data){
-importedGrilleData=data;
-loading.classList.remove('active');
-showImportPreview(data);
-}).catch(function(err){
-loading.classList.remove('active');
-zone.style.display='block';
-showToast('Erreur : '+(err.message||'Impossible d\'analyser le fichier'),'error');
-});
+    if(!file)return;
+    var ext=file.name.split('.').pop().toLowerCase();
+    if(['docx','doc','pdf'].indexOf(ext)===-1){showToast('Format non supporté. Utilisez .docx ou .pdf','error');return;}
+    if(file.size>10*1024*1024){showToast('Fichier trop volumineux (max 10 Mo)','error');return;}
+    var zone=document.getElementById('import-zone');
+    var loading=document.getElementById('import-loading');
+    var preview=document.getElementById('import-preview');
+    zone.style.display='none';
+    preview.style.display='none';
+    loading.classList.add('active');
+    var formData=new FormData();
+    formData.append('file',file);
+    fetch(API+'/admin/postes/import-grille',{
+        method:'POST',
+        headers:{'Authorization':'Bearer '+jwtToken},
+        body:formData
+    }).then(function(res){
+        if(handleAuthStatus(res))throw new Error('auth');
+        if(!res.ok)throw new Error('HTTP '+res.status);
+        return res.json();
+    }).then(function(data){
+        importedGrilleData=data;
+        loading.classList.remove('active');
+        showImportPreview(data);
+    }).catch(function(err){
+        loading.classList.remove('active');
+        zone.style.display='block';
+        showToast('Erreur : '+(err.message||'Impossible d\'analyser le fichier'),'error');
+    });
 }
 function showImportPreview(data){
-var preview=document.getElementById('import-preview');
-var stats=document.getElementById('import-stats');
-var statsHtml='';
-if(data.poste)statsHtml+='<div class="ip-stat"><strong>Poste :</strong> '+escHtml(data.poste)+'</div>';
-statsHtml+='<div class="ip-stat"><strong>Éliminatoires :</strong> '+(data.eliminatoire||[]).length+'</div>';
-statsHtml+='<div class="ip-stat"><strong>À vérifier :</strong> '+(data.a_verifier||[]).length+'</div>';
-statsHtml+='<div class="ip-stat"><strong>Signaux forts :</strong> '+(data.signaux_forts||[]).length+'</div>';
-statsHtml+='<div class="ip-stat"><strong>Points attention :</strong> '+(data.points_attention||[]).length+'</div>';
-statsHtml+='<div class="ip-stat"><strong>Critères scoring :</strong> '+Object.keys(data.scores_max||{}).length+'</div>';
-statsHtml+='<div class="ip-stat"><strong>Score max :</strong> '+(data.score_max_total||14)+'</div>';
-statsHtml+='<div class="ip-stat"><strong>Seuils :</strong> ≥'+(data.seuils&&data.seuils.prioritaire?data.seuils.prioritaire:11)+' / ≥'+(data.seuils&&data.seuils.potentiel?data.seuils.potentiel:7)+'</div>';
-stats.innerHTML=statsHtml;
-preview.style.display='block';
+    var preview=document.getElementById('import-preview');
+    var stats=document.getElementById('import-stats');
+    var statsHtml='';
+    if(data.poste)statsHtml+='<div class="ip-stat"><strong>Poste :</strong> '+escHtml(data.poste)+'</div>';
+    statsHtml+='<div class="ip-stat"><strong>Éliminatoires :</strong> '+(data.eliminatoire||[]).length+'</div>';
+    statsHtml+='<div class="ip-stat"><strong>À vérifier :</strong> '+(data.a_verifier||[]).length+'</div>';
+    statsHtml+='<div class="ip-stat"><strong>Signaux forts :</strong> '+(data.signaux_forts||[]).length+'</div>';
+    statsHtml+='<div class="ip-stat"><strong>Points attention :</strong> '+(data.points_attention||[]).length+'</div>';
+    statsHtml+='<div class="ip-stat"><strong>Critères scoring :</strong> '+Object.keys(data.scores_max||{}).length+'</div>';
+    statsHtml+='<div class="ip-stat"><strong>Score max :</strong> '+(data.score_max_total||14)+'</div>';
+    statsHtml+='<div class="ip-stat"><strong>Seuils :</strong> ≥'+(data.seuils&&data.seuils.prioritaire?data.seuils.prioritaire:11)+' / ≥'+(data.seuils&&data.seuils.potentiel?data.seuils.potentiel:7)+' / Rejet &lt;'+(data.seuil_rejet||(data.seuils&&data.seuils.potentiel)||7)+'</div>';
+    statsHtml+='<div class="ip-stat"><strong>Lettre utile :</strong> '+(data.lettre_utile||[]).length+'</div>';
+    statsHtml+='<div class="ip-stat"><strong>Lettre pénalisante :</strong> '+(data.lettre_penalisante||[]).length+'</div>';
+    statsHtml+='<div class="ip-stat"><strong>Diplômes ciblés :</strong> '+(data.diplomes_cibles||[]).length+'</div>';
+    statsHtml+='<div class="ip-stat"><strong>Diplômes à relativiser :</strong> '+(data.diplomes_relativiser||[]).length+'</div>';
+    stats.innerHTML=statsHtml;
+    preview.style.display='block';
 }
 function applyImportedGrille(){
-if(!importedGrilleData)return;
-var d=importedGrilleData;
-var nomField=document.getElementById('poste-nom');
-if(d.poste&&(!nomField.value||nomField.value.trim()==='')){nomField.value=d.poste;}
-if(d.description){document.getElementById('poste-desc').value=d.description;}
-if(d.score_max_total){document.getElementById('poste-score-max').value=d.score_max_total;}
-if(d.seuils){
-document.getElementById('seuil-prioritaire').value=d.seuils.prioritaire||11;
-document.getElementById('seuil-potentiel').value=d.seuils.potentiel||7;
-}
-['liste-eliminatoire','liste-a-verifier','liste-signaux-forts','liste-points-attention','liste-scores-max'].forEach(function(id){document.getElementById(id).innerHTML='';});
-(d.eliminatoire||[]).forEach(function(c){ajouterCritere('liste-eliminatoire',c);});
-(d.a_verifier||[]).forEach(function(c){ajouterCritere('liste-a-verifier',c);});
-(d.signaux_forts||[]).forEach(function(c){ajouterCritere('liste-signaux-forts',c);});
-(d.points_attention||[]).forEach(function(c){ajouterCritere('liste-points-attention',c);});
-if(d.scores_max&&typeof d.scores_max==='object'){
-Object.keys(d.scores_max).forEach(function(key){
-var nomLisible=key.replace(/_/g,' ').replace(/\b\w/g,function(l){return l.toUpperCase();});
-ajouterScore(nomLisible,d.scores_max[key]);
-});
-}
-calculerTotalScores();
-cancelImport();
-showToast('Grille importée avec succès ! Vérifiez et ajustez si besoin.','success');
+    if(!importedGrilleData)return;
+    var d=importedGrilleData;
+    var nomField=document.getElementById('poste-nom');
+    if(d.poste&&(!nomField.value||nomField.value.trim()==='')){nomField.value=d.poste;}
+    if(d.description){document.getElementById('poste-desc').value=d.description;}
+    if(d.score_max_total){document.getElementById('poste-score-max').value=d.score_max_total;}
+    if(d.seuils){
+        document.getElementById('seuil-prioritaire').value=d.seuils.prioritaire||11;
+        document.getElementById('seuil-potentiel').value=d.seuils.potentiel||7;
+    }
+    if(d.seuil_rejet!==undefined){document.getElementById('seuil-rejet').value=d.seuil_rejet;}
+    else if(d.seuils&&d.seuils.potentiel){document.getElementById('seuil-rejet').value=d.seuils.potentiel;}
+    ['liste-eliminatoire','liste-a-verifier','liste-signaux-forts','liste-points-attention','liste-scores-max',
+     'liste-lettre-utile','liste-lettre-penalisante','liste-diplomes-cibles','liste-diplomes-relativiser']
+    .forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML='';});
+    (d.eliminatoire||[]).forEach(function(c){ajouterCritere('liste-eliminatoire',c);});
+    (d.a_verifier||[]).forEach(function(c){ajouterCritere('liste-a-verifier',c);});
+    (d.signaux_forts||[]).forEach(function(c){ajouterCritere('liste-signaux-forts',c);});
+    (d.points_attention||[]).forEach(function(c){ajouterCritere('liste-points-attention',c);});
+    (d.lettre_utile||[]).forEach(function(c){ajouterCritere('liste-lettre-utile',c);});
+    (d.lettre_penalisante||[]).forEach(function(c){ajouterCritere('liste-lettre-penalisante',c);});
+    (d.diplomes_cibles||[]).forEach(function(c){ajouterCritere('liste-diplomes-cibles',c);});
+    (d.diplomes_relativiser||[]).forEach(function(c){ajouterCritere('liste-diplomes-relativiser',c);});
+    if(d.scores_max&&typeof d.scores_max==='object'){
+        Object.keys(d.scores_max).forEach(function(key){
+            ajouterScore(key,d.scores_max[key]);
+        });
+    }
+    calculerTotalScores();
+    cancelImport();
+    showToast('Grille importée avec succès ! Vérifiez et ajustez si besoin.','success');
 }
 function cancelImport(){
-importedGrilleData=null;
-document.getElementById('import-zone').style.display='block';
-document.getElementById('import-loading').classList.remove('active');
-document.getElementById('import-preview').style.display='none';
-var input=document.getElementById('import-file-input');
-if(input)input.value='';
+    importedGrilleData=null;
+    document.getElementById('import-zone').style.display='block';
+    document.getElementById('import-loading').classList.remove('active');
+    document.getElementById('import-preview').style.display='none';
+    var input=document.getElementById('import-file-input');
+    if(input)input.value='';
 }
 (function(){
-var zone=document.getElementById('import-zone');
-if(!zone)return;
-['dragenter','dragover'].forEach(function(evt){
-zone.addEventListener(evt,function(e){e.preventDefault();e.stopPropagation();zone.classList.add('dragover');});
-});
-['dragleave','drop'].forEach(function(evt){
-zone.addEventListener(evt,function(e){e.preventDefault();e.stopPropagation();zone.classList.remove('dragover');});
-});
-zone.addEventListener('drop',function(e){
-var files=e.dataTransfer.files;
-if(files&&files[0])handleImportFile(files[0]);
-});
+    var zone=document.getElementById('import-zone');
+    if(!zone)return;
+    ['dragenter','dragover'].forEach(function(evt){
+        zone.addEventListener(evt,function(e){e.preventDefault();e.stopPropagation();zone.classList.add('dragover');});
+    });
+    ['dragleave','drop'].forEach(function(evt){
+        zone.addEventListener(evt,function(e){e.preventDefault();e.stopPropagation();zone.classList.remove('dragover');});
+    });
+    zone.addEventListener('drop',function(e){
+        var files=e.dataTransfer.files;
+        if(files&&files[0])handleImportFile(files[0]);
+    });
 })();
 
 document.addEventListener('keydown',function(e){
@@ -2065,7 +2165,7 @@ if(e.key==='Escape'){
 if(document.getElementById('confirm-overlay').classList.contains('open')){closeConfirm(false);return;}
 ['modal-view','modal-email','modal-poste','modal-candidat','modal-delete-choice'].forEach(function(id){
 var el=document.getElementById(id);
-if(el)el.classList.remove('open');
+if(el) el.classList.remove('open');
 });
 currentC=null;posteEnEdition=null;
 }
