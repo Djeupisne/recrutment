@@ -228,6 +228,7 @@ tbody tr:last-child td{border-bottom:none}
 .btn-text{background:transparent;border:none;font-size:.78rem;font-weight:700;padding:.35rem .6rem;border-radius:6px}
 .btn-text.modifier{color:var(--blue)}.btn-text.modifier:hover{background:rgba(37,99,235,.1)}
 .btn-text.supprimer{color:var(--red-2)}.btn-text.supprimer:hover{background:var(--red-soft)}
+.btn-text.cloturer{color:var(--amber-2)}.btn-text.cloturer:hover{background:var(--amber-soft)}
 .td-actions{display:flex;gap:.25rem;flex-wrap:wrap}
 .empty-state{text-align:center;padding:3rem 1rem;color:var(--ink-4)}
 .empty-state .ic{width:44px;height:44px;margin:0 auto .8rem;color:var(--ink-4);opacity:.6}
@@ -1677,6 +1678,7 @@ return '<tr><td><strong>'+escHtml(p.poste)+'</strong><br><small style="color:var
 '<td>'+statusBadge+'</td><td style="text-align:center;font-weight:800;color:var(--navy-2)">'+(p.score_max_total||14)+'</td>'+
 '<td style="text-align:center;font-size:.8rem;font-weight:700">≥'+seuils.prioritaire+' / ≥'+seuils.potentiel+'</td>'+
 '<td class="td-actions"><button class="btn-text modifier" onclick="confirmEditPoste(decodeURIComponent(\''+enc+'\'))">Modifier</button>'+
+'<button class="btn-text cloturer" onclick="cloturerPoste(decodeURIComponent(\''+enc+'\'))">'+(isActif?'Clôturer':'Rouvrir')+'</button>'+
 '<button class="btn-text supprimer" onclick="confirmDeletePoste(decodeURIComponent(\''+enc+'\'))">Supprimer</button></td></tr>';
 }).join('');
 }
@@ -1686,27 +1688,180 @@ if(!ok)return;
 var poste=allPostesConfig.find(function(p){return p.poste===posteName;});
 if(poste)openPosteModal(poste);
 }
+
+// =====================================================================
+// ✅ MODIFICATION : SUPPRESSION AVEC 2 OPTIONS (Clôturer / Supprimer définitivement)
+// =====================================================================
 async function confirmDeletePoste(posteName){
-var ok=await showConfirm('Êtes-vous sûr de vouloir supprimer le poste « '+posteName+' » ?\n⚠️ Cette action est irréversible.\nSi des candidatures existent pour ce poste, la suppression sera refusée.','Confirmation de suppression','🗑️','danger');
-if(!ok)return;
-var backup=allPostesConfig.find(function(p){return p.poste===posteName;});
-if(DEMO){
-var hasCandidats=allCandidats.some(function(c){return c.poste===posteName;});
-if(hasCandidats){showToast('Impossible : des candidatures existent pour ce poste. Clôturez-le plutôt.','error');return;}
-allPostesConfig=allPostesConfig.filter(function(p){return p.poste!==posteName;});
-delete POSTES_CONFIG[posteName];renderPostesTable();fetchPostesActifs();
-showToast('Poste supprimé','success','Annuler',function(){if(backup){allPostesConfig.push(backup);POSTES_CONFIG[backup.poste]={max:backup.score_max_total,prioritaire:backup.seuils.prioritaire,potentiel:backup.seuils.potentiel};renderPostesTable();fetchPostesActifs();showToast('Poste restauré','info');}});
-return;
+    if(DEMO){
+        var hasCandidats = allCandidats.some(function(c){return c.poste===posteName;});
+        var candCount = hasCandidats ? allCandidats.filter(function(c){return c.poste===posteName;}).length : 0;
+        if(candCount > 0){
+            openDeleteChoiceModal(posteName, candCount);
+            return;
+        }
+        var ok = await showConfirm('Êtes-vous sûr de vouloir supprimer le poste « '+posteName+' » ?','Confirmation de suppression','🗑️','danger');
+        if(!ok)return;
+        allPostesConfig = allPostesConfig.filter(function(p){return p.poste!==posteName;});
+        delete POSTES_CONFIG[posteName];
+        renderPostesTable();
+        fetchPostesActifs();
+        showToast('Poste supprimé','success');
+        return;
+    }
+    
+    try{
+        var res = await fetch(API+'/admin/postes/'+encodeURIComponent(posteName),{method:'DELETE',headers:authH()});
+        if(handleAuthStatus(res))return;
+        
+        if(res.status === 400){
+            var err = await res.json();
+            if(err.has_candidatures){
+                openDeleteChoiceModal(posteName, err.candidature_count);
+                return;
+            }
+            showToast(err.error||'Erreur','error');
+            return;
+        }
+        
+        if(res.ok){
+            showToast('Poste supprimé avec succès','success');
+            delete POSTES_CONFIG[posteName];
+            fetchAdminPostes();
+        }else{
+            var err2 = await res.json();
+            showToast(err2.error||'Erreur lors de la suppression','error');
+        }
+    }catch(e){
+        showToast('Erreur de connexion','error');
+    }
 }
-showLoading('Suppression…','');
-try{
-var res=await fetch(API+'/admin/postes/'+encodeURIComponent(posteName),{method:'DELETE',headers:authH()});
-if(handleAuthStatus(res)){hideLoading();return;}
-if(res.ok){showToast('Poste supprimé avec succès','success');delete POSTES_CONFIG[posteName];fetchAdminPostes();}
-else{var err=await res.json();showToast(err.error||'Erreur lors de la suppression','error');}
-}catch(e){showToast('Erreur de connexion','error');}
-finally{hideLoading();}
+
+// =====================================================================
+// ✅ NOUVELLE FONCTION : Modal de choix entre Clôturer et Supprimer
+// =====================================================================
+function openDeleteChoiceModal(posteName, candCount){
+    var existing = document.getElementById('modal-delete-choice');
+    if(existing) existing.remove();
+    
+    var modal = document.createElement('div');
+    modal.className = 'modal-overlay open';
+    modal.id = 'modal-delete-choice';
+    modal.innerHTML = `
+        <div class="modal" style="max-width:520px">
+            <div class="modal-header">
+                <h3>🗑️ Action pour « ${escHtml(posteName)} »</h3>
+                <button class="modal-close" onclick="document.getElementById('modal-delete-choice').remove()" aria-label="Fermer">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert-block vigil" style="background:var(--amber-soft);border-color:var(--amber);color:#92400e;margin-bottom:1rem">
+                    <strong>⚠️ ${candCount} candidature(s) existent pour ce poste</strong>
+                    <p style="margin-top:.4rem;font-size:.82rem">Choisissez l'action appropriée :</p>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:.7rem">
+                    <button class="btn btn-warning" style="justify-content:flex-start;text-align:left;padding:.8rem 1rem" onclick="cloturerPoste('${escHtml(posteName).replace(/'/g,"\\'")}');document.getElementById('modal-delete-choice').remove()">
+                        <div>
+                            <div style="font-weight:800">🔒 Clôturer le poste <span style="font-size:.7rem;background:var(--green-soft);color:var(--green-2);padding:2px 6px;border-radius:4px;margin-left:.4rem">RECOMMANDÉ</span></div>
+                            <div style="font-size:.75rem;font-weight:400;margin-top:.3rem;opacity:.85">Le poste ne recevra plus de candidatures. Les dossiers existants sont conservés et consultables.</div>
+                        </div>
+                    </button>
+                    <button class="btn btn-danger" style="justify-content:flex-start;text-align:left;padding:.8rem 1rem" onclick="supprimerDefinitivement('${escHtml(posteName).replace(/'/g,"\\'")}');document.getElementById('modal-delete-choice').remove()">
+                        <div>
+                            <div style="font-weight:800">🗑️ Supprimer définitivement <span style="font-size:.7rem;background:var(--red-soft);color:var(--red-2);padding:2px 6px;border-radius:4px;margin-left:.4rem">IRRÉVERSIBLE</span></div>
+                            <div style="font-size:.75rem;font-weight:400;margin-top:.3rem;opacity:.85">Le poste ET les ${candCount} candidature(s) seront supprimés. Action irréversible.</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost btn-sm" onclick="document.getElementById('modal-delete-choice').remove()">Annuler</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function(e){ if(e.target===modal) modal.remove(); });
 }
+
+// =====================================================================
+// ✅ NOUVELLE FONCTION : Clôturer un poste (sans supprimer les candidatures)
+// =====================================================================
+async function cloturerPoste(posteName){
+    if(DEMO){
+        var poste = allPostesConfig.find(function(p){return p.poste===posteName;});
+        if(poste){
+            poste.is_actif = !poste.is_actif;
+            renderPostesTable();
+            fetchPostesActifs();
+            showToast(poste.is_actif?'Poste rouvert':'Poste clôturé','success');
+        }
+        return;
+    }
+    showLoading('Mise à jour du statut…','Le poste ne recevra plus de candidatures');
+    try{
+        var poste = allPostesConfig.find(function(p){return p.poste===posteName;});
+        if(!poste){hideLoading();return;}
+        var payload = Object.assign({}, poste, {is_actif: false});
+        var res = await fetch(API+'/admin/postes',{method:'POST',headers:authH(),body:JSON.stringify(payload)});
+        if(handleAuthStatus(res)){hideLoading();return;}
+        if(res.ok){
+            showToast('Poste clôturé avec succès','success');
+            fetchAdminPostes();
+        }else{
+            var err = await res.json();
+            showToast(err.error||'Erreur','error');
+        }
+    }catch(e){
+        showToast('Erreur de connexion','error');
+    }finally{
+        hideLoading();
+    }
+}
+
+// =====================================================================
+// ✅ NOUVELLE FONCTION : Supprimer définitivement (poste + candidatures)
+// =====================================================================
+async function supprimerDefinitivement(posteName){
+    var ok = await showConfirm(
+        '⚠️ SUPPRESSION DÉFINITIVE\n\nLe poste « '+posteName+' » et TOUTES ses candidatures seront supprimés.\n\nCette action est IRRÉVERSIBLE et ne peut pas être annulée.\n\nÊtes-vous ABSOLUMENT sûr ?',
+        'Suppression définitive',
+        '🗑️',
+        'danger'
+    );
+    if(!ok)return;
+    
+    if(DEMO){
+        allPostesConfig = allPostesConfig.filter(function(p){return p.poste!==posteName;});
+        allCandidats = allCandidats.filter(function(c){return c.poste!==posteName;});
+        delete POSTES_CONFIG[posteName];
+        renderPostesTable();
+        fetchPostesActifs();
+        applyFilters();
+        computeStats();
+        renderRecent(allCandidats);
+        showToast('Poste et candidatures supprimés','success');
+        return;
+    }
+    
+    showLoading('Suppression définitive…','Cette action est irréversible');
+    try{
+        var res = await fetch(API+'/admin/postes/'+encodeURIComponent(posteName)+'?force=true',{method:'DELETE',headers:authH()});
+        if(handleAuthStatus(res)){hideLoading();return;}
+        if(res.ok){
+            showToast('Poste supprimé définitivement','success');
+            delete POSTES_CONFIG[posteName];
+            fetchAdminPostes();
+            fetchCandidats();
+        }else{
+            var err = await res.json();
+            showToast(err.error||'Erreur','error');
+        }
+    }catch(e){
+        showToast('Erreur de connexion','error');
+    }finally{
+        hideLoading();
+    }
+}
+
 function updateToggleLabel(){
 var isChecked=document.getElementById('poste-is-actif').checked;
 var label=document.getElementById('toggle-label-text');
@@ -1779,8 +1934,8 @@ if(!nom){showToast('Le nom du poste est obligatoire','error');return;}
 var totalScores=parseInt(document.getElementById('total-scores').textContent)||0;
 var maxTotal=parseInt(document.getElementById('poste-score-max').value)||14;
 var isEdit=!!posteEnEdition;
-var warningText=totalScores!==maxTotal?'\n⚠️ Attention : la somme des critères de notation ('+totalScores+') ne correspond pas au score maximum ('+maxTotal+').':'';
-var ok=await showConfirm('Confirmer la '+(isEdit?'modification':'création')+' du poste « '+nom+' » ?'+warningText,'Confirmation de sauvegarde','💾','warning');
+var warningText=totalScores!==maxTotal?'⚠️ Attention : la somme des critères de notation ('+totalScores+') ne correspond pas au score maximum ('+maxTotal+').':'';
+var ok=await showConfirm('Confirmer la '+(isEdit?'modification':'création')+' du poste « '+nom+' » ?'+(warningText?'\n'+warningText:''),'Confirmation de sauvegarde','💾','warning');
 if(!ok)return;
 var payload={poste:nom,description:document.getElementById('poste-desc').value.trim(),is_actif:document.getElementById('poste-is-actif').checked,score_max_total:maxTotal,
 seuils:{prioritaire:parseInt(document.getElementById('seuil-prioritaire').value)||11,potentiel:parseInt(document.getElementById('seuil-potentiel').value)||7},
@@ -1806,7 +1961,10 @@ finally{hideLoading();}
 document.addEventListener('keydown',function(e){
 if(e.key==='Escape'){
 if(document.getElementById('confirm-overlay').classList.contains('open')){closeConfirm(false);return;}
-['modal-view','modal-email','modal-poste','modal-candidat'].forEach(function(id){document.getElementById(id).classList.remove('open');});
+['modal-view','modal-email','modal-poste','modal-candidat','modal-delete-choice'].forEach(function(id){
+var el=document.getElementById(id);
+if(el) el.classList.remove('open');
+});
 currentC=null;posteEnEdition=null;
 }
 if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
