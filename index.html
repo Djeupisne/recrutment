@@ -55,6 +55,7 @@ select option:disabled{color:#aaa;background:#f5f5f5;font-style:italic}
 .poste-card.closed::after{content:"🔒 Clôturé";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(26,58,92,.9);color:white;padding:.5rem 1rem;border-radius:8px;font-weight:700;font-size:.9rem;letter-spacing:.05em;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:10}
 .sync-indicator{font-size:.72rem;color:#64748b;margin-left:.5rem;font-weight:600}
 .sync-indicator.live{color:#16a34a}
+.sync-alert{grid-column:1/-1;padding:.8rem 1rem;border-radius:8px;background:#fef3c7;color:#92400e;border:1px solid #fde68a;margin-bottom:1rem;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
 </style>
 </head>
 <body>
@@ -223,6 +224,10 @@ select option:disabled{color:#aaa;background:#f5f5f5;font-style:italic}
 const API = 'https://backend1-1-lwnw.onrender.com/api';
 const API_KEY = 'cle-secrete-cdotchad-2024';
 
+// =====================================================================
+// ✅ POSTES_INFO - Métadonnées visuelles (icônes, badges, etc.)
+// Les descriptions et statuts viennent maintenant de Supabase via /api/postes
+// =====================================================================
 const POSTES_INFO = {
     "Chargé de Trade Finance": {
         icon: "💱",
@@ -246,8 +251,7 @@ const POSTES_INFO = {
         category: "corporate",
         senior: true,
         highlight: "corporate",
-        badge: "management",
-        closed: true
+        badge: "management"
     },
     "Data Analyst Finance": {
         icon: "📊",
@@ -255,109 +259,102 @@ const POSTES_INFO = {
         category: "finance",
         senior: false,
         highlight: "data-finance",
-        badge: "data-finance",
-        closed: true
+        badge: "data-finance"
     },
     "Responsable Administration de Credit": {
         icon: "🏛️",
         desc: "Gestion portefeuille, conformité COBAC/IFRS",
         category: "credit",
-        senior: false,
-        closed: true
+        senior: false
     },
     "Analyste Credit CCB": {
         icon: "📊",
         desc: "Analyse financière, montage et suivi de crédits",
         category: "credit",
-        senior: false,
-        closed: true
+        senior: false
     },
     "Archiviste (Administration Credit)": {
         icon: "🗂️",
         desc: "Gestion documentaire et archivage des dossiers",
         category: "credit",
-        senior: false,
-        closed: true
+        senior: false
     },
     "Senior Finance Officer": {
         icon: "💰",
         desc: "Pilotage financier et reporting senior",
         category: "finance",
-        senior: true,
-        closed: true
+        senior: true
     },
     "Market Risk Officer": {
         icon: "📈",
         desc: "Gestion et modélisation des risques de marché",
         category: "risque",
-        senior: false,
-        closed: true
+        senior: false
     },
     "IT Reseau & Infrastructure": {
         icon: "🖥️",
         desc: "Administration réseau, sécurité et infrastructure",
         category: "it",
         senior: false,
-        badge: "technique",
-        closed: true
+        badge: "technique"
     },
     "Auditeur interne": {
         icon: "🔍",
         desc: "Audit interne et contrôle des processus",
         category: "audit",
-        senior: false,
-        closed: true
+        senior: false
     },
     "Chef service controle des engagements": {
         icon: "📋",
         desc: "Contrôle des engagements et garanties",
         category: "risque",
-        senior: true,
-        closed: true
+        senior: true
     },
     "Chef service IT (maintenance/support)": {
         icon: "🛠️",
         desc: "Maintenance et support informatique",
         category: "it",
         senior: true,
-        badge: "technique",
-        closed: true
+        badge: "technique"
     },
     "Chef service finance": {
         icon: "💵",
         desc: "Management de la fonction finance",
         category: "finance",
-        senior: true,
-        closed: true
+        senior: true
     },
     "Chef service risques de marche": {
         icon: "📉",
         desc: "Gestion des risques financiers et de marché",
         category: "risque",
-        senior: true,
-        closed: true
+        senior: true
     },
     "Chef service reporting reglementaire": {
         icon: "📑",
         desc: "Reporting prudentiel et réglementaire",
         category: "conformite",
-        senior: true,
-        closed: true
+        senior: true
     },
     "Chef de Section Compensation": {
         icon: "💳",
         desc: "Supervision des opérations de compensation interbancaire (BEAC/GIMAC)",
         category: "operations",
         senior: true,
-        highlight: "beac-gimac",
-        closed: true
+        highlight: "beac-gimac"
     },
     "Charge(e) d'Administration de Credit": {
         icon: "📑",
         desc: "Gestion du cycle de crédit, garanties, reporting IFRS 9 et COBAC",
         category: "credit",
+        senior: false
+    },
+    "Assistant(e) de manager - chef(fe) de cabinet": {
+        icon: "🎯",
+        desc: "Assistance à la direction générale, coordination du cabinet, suivi des décisions, gestion de l'agenda et des comités (CA, CODIR)",
+        category: "direction",
         senior: false,
-        closed: true
+        highlight: "gouvernance",
+        badge: "management"
     }
 };
 
@@ -379,7 +376,8 @@ const POSTES_SEUILS = {
     "Chef service finance": { max: 10, prioritaire: 8, potentiel: 6 },
     "Chef service risques de marche": { max: 10, prioritaire: 8, potentiel: 6 },
     "Chef service reporting reglementaire": { max: 10, prioritaire: 8, potentiel: 6 },
-    "Chef de Section Compensation": { max: 10, prioritaire: 8, potentiel: 6 }
+    "Chef de Section Compensation": { max: 10, prioritaire: 8, potentiel: 6 },
+    "Assistant(e) de manager - chef(fe) de cabinet": { max: 14, prioritaire: 11, potentiel: 7 }
 };
 
 function getScoreMax(poste) {
@@ -389,7 +387,7 @@ function getScoreMax(poste) {
 }
 
 // =====================================================================
-// ✅ FONCTION RÉUTILISABLE DE CHARGEMENT DES POSTES (synchronisée backend)
+// ✅ FONCTION loadPostes() CORRIGÉE - Synchronisation Supabase
 // =====================================================================
 function loadPostes() {
     return fetch(`${API}/postes`)
@@ -397,11 +395,23 @@ function loadPostes() {
     .then(data => {
         const postes = data.postes || [];
         const postesActifs = data.postes_actifs || [];
+        const details = {};
+        // ✅ Récupérer les descriptions depuis Supabase
+        (data.details || []).forEach(d => { details[d.poste] = d; });
+        
         const grid = document.getElementById("postes-list");
         const sel  = document.getElementById("poste-select");
         const infoBox = document.getElementById("info-postes-actifs");
         
         grid.innerHTML = "";
+        
+        // ✅ Alerte si le sync Supabase a échoué
+        if (data.sync && data.sync.ok === false) {
+            grid.innerHTML += `<div class="sync-alert">
+                ⚠️ Synchronisation Supabase en échec (${escHtml(data.sync.error || '')}). 
+                Les postes affichés peuvent être obsolètes.
+            </div>`;
+        }
         
         if (postesActifs.length > 0 && infoBox) {
             if (postesActifs.length === 1) {
@@ -415,8 +425,18 @@ function loadPostes() {
         }
         
         postes.forEach(p => {
-            const info = POSTES_INFO[p] || { icon:"💼", desc:"", category:"", closed: true };
+            const db = details[p] || {};
             const isActive = postesActifs.includes(p);
+            
+            // ✅ Fallback dynamique : description reprise de Supabase, statut basé sur is_actif
+            const info = POSTES_INFO[p] || {
+                icon: "💼",
+                desc: db.description || "Poste ouvert aux candidatures.",
+                category: "",
+                senior: false,
+                closed: !isActive
+            };
+            
             const isClosed = info.closed === true && !isActive;
             
             const catBadge = info.category ? `<span style="display:inline-block;font-size:.65rem;background:#e8f4fd;color:#1a3a5c;padding:2px 6px;border-radius:4px;margin-left:.4rem">${info.category}</span>` : "";
@@ -426,6 +446,7 @@ function loadPostes() {
             const mrcHighlight = info.highlight === "mrc-corporate" ? `<div style="font-size:.75rem;color:#5b21b6;margin-top:.3rem">🌍 <strong>Segment MNC / Corporate / Grandes Entreprises · Anglais obligatoire</strong></div>` : "";
             const dataFinanceHighlight = info.highlight === "data-finance" ? `<div style="font-size:.75rem;color:#1a3a5c;margin-top:.3rem">📊 <strong>Compétences Data & Finance requises</strong></div>` : "";
             const tradeHighlight = info.highlight === "trade" ? `<div style="font-size:.75rem;color:#065f46;margin-top:.3rem">💱 <strong>Expertise Trade Finance & Réglementation CEMAC requise</strong></div>` : "";
+            const gouvernanceHighlight = info.highlight === "gouvernance" ? `<div style="font-size:.75rem;color:#5b21b6;margin-top:.3rem">🎯 <strong>Gouvernance & Coordination de cabinet requises</strong></div>` : "";
             
             const techBadge = info.badge === "technique" ? `<span style="display:inline-block;font-size:.65rem;background:#d4edda;color:#155724;padding:2px 6px;border-radius:4px;margin-left:.4rem">Technique</span>` : "";
             const managementBadge = info.badge === "management" ? `<span class="badge-management">Management</span>` : "";
@@ -452,6 +473,7 @@ function loadPostes() {
                 ${mrcHighlight}
                 ${dataFinanceHighlight}
                 ${tradeHighlight}
+                ${gouvernanceHighlight}
                 ${seniorIndicator}
                 ${isActive ? `<a href="#postuler" class="poste-apply-btn" style="display:inline-block;margin-top:.8rem;font-size:.82rem;font-weight:600;color:var(--accent)">📝 Postuler →</a>` : ''}
             </div>`;
